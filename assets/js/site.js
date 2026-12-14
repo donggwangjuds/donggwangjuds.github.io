@@ -795,10 +795,36 @@ bindAsk();
 bindMaterials();
 initMusic();
 // 주소 끝 #이름 으로 들어오면, 나중에 그려지는 칸(예: events.html#igloo)으로 이동
+// 위에 붙어 따라오는 메뉴·배너(상단 메뉴, 프로그램 영역 배너, 행사 바로가기 줄)의 높이를 재서 그만큼 아래에 멈춤
+function coverHeight() {
+  let h = 0;
+  document.querySelectorAll('.top, .pg-bar, .jump-bar').forEach(el => {
+    const cs = getComputedStyle(el);
+    if (cs.position === 'sticky' || cs.position === 'fixed') h = Math.max(h, (parseFloat(cs.top) || 0) + el.offsetHeight);
+  });
+  return (h || 90) + 16;
+}
+function goTo(target, smooth) {
+  target.classList.add('in');
+  window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - coverHeight(), behavior: smooth ? 'smooth' : 'instant' });
+}
 if (location.hash.length > 1) {
   const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if (target) setTimeout(() => { target.classList.add('in'); window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 110, behavior: 'instant' }); }, 350);
+  if (target) {
+    setTimeout(() => goTo(target), 350);
+    setTimeout(() => goTo(target), 1000); // 그림이 늦게 뜨며 위치가 밀린 경우 한 번 더 맞춤
+  }
 }
+// 프로그램 페이지 안의 영역 배너(독서, 영어 ...)를 눌렀을 때도 배너에 가리지 않게
+document.addEventListener('click', e => {
+  const a = e.target.closest('.pg-cats a[href^="#"]');
+  if (!a) return;
+  const target = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+  if (!target) return;
+  e.preventDefault();
+  history.replaceState(null, '', a.getAttribute('href'));
+  goTo(target, true);
+});
 
 /* 페이지 안 바로가기: 지금 보고 있는 칸 표시, 상단 메뉴 높이 맞추기 */
 (function () {
