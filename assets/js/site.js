@@ -326,7 +326,7 @@ function renderProgramBits() {
   if (typeof PROGRAM_GROUPS === 'undefined') return;
   document.querySelectorAll('[data-program-shots]').forEach(box => {
     box.innerHTML = PROGRAM_GROUPS.map(g => `
-      <a class="shot rv" href="programs.html#${g.id}"><img src="${g.img}" alt="${esc(g.name)} 프로그램" loading="lazy">
+      <a class="shot tile rv" href="programs.html#${g.id}" style="--c:${g.color}"><img src="${g.img}" alt="${esc(g.name)} 프로그램" loading="lazy">
         <b>${esc(g.name)}<small>${g.items.map(i => esc(i.name)).slice(0, 3).join(' · ')}${g.items.length > 3 ? ' 외' : ''}</small></b><span class="go">↗</span></a>`).join('');
   });
   document.querySelectorAll('[data-program-pins]').forEach(box => {
