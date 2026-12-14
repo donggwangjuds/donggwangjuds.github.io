@@ -1,0 +1,817 @@
+/* =========================================================
+   동광주동심 홈페이지 공통 설정
+   - 연락처, 메뉴, 카카오톡 주소는 여기서만 고치면
+     모든 페이지에 똑같이 바뀝니다.
+   ========================================================= */
+const SITE = {
+  name: '동광주동심',
+  tagline: '유아교육 파트너 · 광주·전남',
+  since: 1999,
+  kakao: 'https://pf.kakao.com/_sYnYj',
+  office: '062-673-2187',
+  ceo: '박창욱',
+  address: '광주광역시 남구 대남대로 99',
+  biz: [
+    { name: '동광주동심', no: '410-04-69688' },
+    { name: '써니북스', no: '385-22-01353' },
+  ],
+  email: 'edpia114@hanmail.net',
+  // 배경음악: file 에 mp3 경로를 넣으면 그 노래를 틀고, 비워 두면 동광주동심 창작곡을 연주합니다.
+  //   예) music: { on: true, file: 'assets/audio/brand-song.mp3', volume: 0.5 }
+  //   음악을 아예 끄려면 on: false
+  music: { on: true, file: '', volume: 0.5 },
+  mapNaver: 'https://map.naver.com/p/search/' + encodeURIComponent('광주광역시 남구 대남대로 99'),
+  mapKakao: 'https://map.kakao.com/link/search/' + encodeURIComponent('광주광역시 남구 대남대로 99'),
+  staff: [
+    { role: '대표', name: '박창욱', tel: '010-3632-0935', color: 'navy' },
+    { role: '부장', name: '김용석', tel: '010-9338-0730', color: 'teal' },
+    { role: '과장', name: '박성혁', tel: '010-9928-2187', color: 'coral' },
+    { role: '실장', name: '이선희', tel: '010-3542-0200', color: 'violet' },
+  ],
+};
+
+const NAV = [
+  { href: 'programs.html', label: '교육 프로그램', icon: '🎓' },
+  { href: 'events.html', label: '원내행사', icon: '🎈' },
+  { href: 'parent-education.html', label: '부모교육행사', icon: '👨‍👩‍👧' },
+  { href: 'support.html', label: '원운영상품', small: '(교재·교구 포함)', icon: '🎁' },
+  // { href: 'resources.html', label: '자료실', icon: '📁' },  // 자료실 메뉴 숨김 (페이지는 그대로 있음)
+  { href: 'about.html', label: '대표인사말', icon: '💬' },
+];
+
+const telHref = (t) => 'tel:' + t.replace(/[^0-9]/g, '');
+const here = location.pathname.split('/').pop() || 'index.html';
+
+function renderHeader() {
+  const el = document.querySelector('[data-header]');
+  if (!el) return;
+  el.outerHTML = `
+  <div class="progress" id="progress"></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="동광주동심 홈">
+        <img src="assets/img/logo.png" alt="동광주동심 × 써니북스">
+        <span>${SITE.tagline} <em class="since">SINCE ${SITE.since}</em></span>
+      </a>
+      <nav class="main" aria-label="주 메뉴">
+        ${NAV.map(n => `<a href="${n.href}" class="${here === n.href ? 'on' : ''}"><i>${n.icon}</i><span>${n.label}${n.small ? `<small>${n.small}</small>` : ''}</span></a>`).join('')}
+      </nav>
+      <a class="btn btn-teal head-cta" href="contact.html">상담 문의</a>
+      <button class="menu-btn" aria-label="전체 메뉴 열기" data-open-menu>☰</button>
+    </div>
+  </header>`;
+}
+
+function renderContactBand() {
+  const el = document.querySelector('[data-contact-band]');
+  if (!el) return;
+  el.outerHTML = `
+  <section class="ctaband">
+    <div class="wrap">
+      <div class="contact-band rv">
+        <div>
+          <div class="eyebrow">CONTACT</div>
+          <h2>필요한 교육,<br>동광주동심과 함께 준비하세요</h2>
+          <p class="lead">프로그램 도입, 원내·부모 행사, 원복·가방·교재교구까지 편하게 물어보세요.</p>
+          <div class="btns">
+            <a class="btn btn-navy" href="contact.html">상담 안내 보기</a>
+            <a class="btn btn-kakao" href="${SITE.kakao}" target="_blank" rel="noopener"><b class="k-ico">💬</b> 카카오톡 채널 상담</a>
+          </div>
+        </div>
+        <div class="tel-list">
+          ${SITE.staff.map(s => `<a class="tel-row c-${s.color}" href="${telHref(s.tel)}"><span><small>${s.role}</small> ${s.name}</span><b>${s.tel}</b></a>`).join('')}
+          <a class="tel-row c-office" href="${telHref(SITE.office)}"><span>사무실</span><b>${SITE.office}</b></a>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderFooter() {
+  const el = document.querySelector('[data-footer]');
+  if (!el) return;
+  el.outerHTML = `
+  <footer class="foot">
+    <div class="snow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="fgrid">
+        <div>
+          <div class="flogo"><img src="assets/img/logo.png" alt="동광주동심 × 써니북스"></div>
+          <p>아이들의 배움부터 원 운영까지,<br>${SITE.since}년부터 광주·전남 유치원·어린이집과 함께해 온 유아교육 파트너</p>
+          <div class="fsns">
+            <span>동광주동심 채널</span>
+            <a class="sns-k" href="${SITE.kakao}" target="_blank" rel="noopener" aria-label="카카오톡 채널">💬</a>
+          </div>
+        </div>
+        <dl>
+          <dt>대표자</dt><dd>${SITE.ceo}</dd>
+          <dt>사무실</dt><dd><a href="${telHref(SITE.office)}">${SITE.office}</a></dd>
+          <dt>사업자</dt><dd>${SITE.biz.map(b => `${b.name} ${b.no}`).join('<br>')}</dd>
+          <dt>이메일</dt><dd><a href="mailto:${SITE.email}">${SITE.email}</a></dd>
+          <dt>영업담당</dt><dd>${SITE.staff.slice(1).map(s => `${s.name} ${s.role} <a href="${telHref(s.tel)}">${s.tel}</a>`).join('<br>')}</dd>
+          <dt>주소</dt><dd><a href="${SITE.mapNaver}" target="_blank" rel="noopener">${SITE.address}</a></dd>
+        </dl>
+      </div>
+      <div class="copy">© ${SITE.since}–${new Date().getFullYear()} 동광주동심 · 써니북스(키즈엠 동광주지사). All rights reserved. · 각 프로그램의 이름과 자료는 해당 공급사의 자산입니다.</div>
+      <div class="copy-note">사이트의 일부 그림은 AI로 만든 이미지입니다.</div>
+    </div>
+  </footer>
+  <nav class="dock" aria-label="빠른 메뉴">
+    <a href="index.html" class="${here === 'index.html' ? 'on' : ''}"><i>🏠</i><span>홈</span></a>
+    <a href="programs.html" class="${here === 'programs.html' ? 'on' : ''}"><i>🎓</i><span>프로그램</span></a>
+    <a href="events.html" class="${here === 'events.html' ? 'on' : ''}"><i>🎈</i><span>원내행사</span></a>
+    <a href="${telHref(SITE.office)}"><i>📞</i><span>전화</span></a>
+    <button data-open-menu><i>☰</i><span>전체메뉴</span></button>
+  </nav>
+  <div class="mm" id="mm" aria-hidden="true">
+    <div class="mm-box">
+      <div class="mm-head"><img src="assets/img/logo.png" alt="동광주동심"><button class="mm-x" aria-label="닫기" data-close-menu>×</button></div>
+      <div class="mm-grid">
+        <a href="index.html"><i>🏠</i>홈</a>
+        ${NAV.map(n => `<a href="${n.href}"><i>${n.icon}</i>${n.label}</a>`).join('')}
+        <a href="contact.html"><i>☎️</i>상담 문의</a>
+      </div>
+      <div class="mm-foot">
+        <a class="btn btn-kakao" href="${SITE.kakao}" target="_blank" rel="noopener">카카오톡 상담</a>
+        <a class="btn btn-navy" href="${telHref(SITE.office)}">사무실 ${SITE.office}</a>
+      </div>
+    </div>
+  </div>`;
+}
+
+function fillContactSlots() {
+  document.querySelectorAll('[data-kakao]').forEach(a => { a.href = SITE.kakao; a.target = '_blank'; a.rel = 'noopener'; });
+  document.querySelectorAll('[data-office]').forEach(a => { a.href = telHref(SITE.office); if (!a.textContent.trim()) a.textContent = SITE.office; });
+  const staffBox = document.querySelector('[data-staff-cards]');
+  if (staffBox) {
+    staffBox.innerHTML = SITE.staff.map(s => `
+      <a class="staff c-${s.color}" href="${telHref(s.tel)}">
+        <span class="role">${s.role}</span><b>${s.name}</b><em>${s.tel}</em><span class="call">전화 걸기 →</span>
+      </a>`).join('') + `
+      <a class="staff c-office" href="${telHref(SITE.office)}">
+        <span class="role">사무실</span><b>동광주동심</b><em>${SITE.office}</em><span class="call">전화 걸기 →</span>
+      </a>`;
+  }
+  document.querySelectorAll('[data-address]').forEach(e => { e.textContent = SITE.address; });
+  document.querySelectorAll('[data-email]').forEach(a => { a.href = 'mailto:' + SITE.email; a.textContent = SITE.email; });
+  document.querySelectorAll('[data-map-naver]').forEach(a => { a.href = SITE.mapNaver; a.target = '_blank'; a.rel = 'noopener'; });
+  document.querySelectorAll('[data-map-kakao]').forEach(a => { a.href = SITE.mapKakao; a.target = '_blank'; a.rel = 'noopener'; });
+}
+
+function bindUI() {
+  const mm = document.getElementById('mm');
+  document.querySelectorAll('[data-open-menu]').forEach(b => b.addEventListener('click', () => { mm.classList.add('open'); mm.setAttribute('aria-hidden', 'false'); }));
+  document.querySelectorAll('[data-close-menu]').forEach(b => b.addEventListener('click', () => { mm.classList.remove('open'); mm.setAttribute('aria-hidden', 'true'); }));
+  mm && mm.addEventListener('click', e => { if (e.target === mm) mm.classList.remove('open'); });
+
+  const bar = document.getElementById('progress');
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
+    document.body.classList.toggle('scrolled', scrollY > 10);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // 스크롤하면 살짝 떠오르는 효과
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 }) : null;
+  document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+  // 프로그램 필터
+  document.querySelectorAll('[data-filter]').forEach(btn => btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('on', b === btn));
+    document.querySelectorAll('[data-tags]').forEach(c => { c.style.display = (f === 'all' || c.dataset.tags.includes(f)) ? '' : 'none'; });
+  }));
+
+  // 자주 묻는 질문 열고 닫기
+  document.querySelectorAll('.faq button').forEach(b => b.addEventListener('click', () => b.parentElement.classList.toggle('open')));
+
+  // 눈 내리는 효과 (12월~2월에만 자동으로 나옵니다)
+  if (SEASON.snow) document.querySelectorAll('.snow').forEach(box => {
+    for (let i = 0; i < 40; i++) {
+      const s = document.createElement('i');
+      s.style.left = Math.random() * 100 + '%';
+      s.style.animationDuration = 6 + Math.random() * 8 + 's';
+      s.style.animationDelay = -Math.random() * 12 + 's';
+      s.style.opacity = .35 + Math.random() * .6;
+      s.style.transform = `scale(${.5 + Math.random()})`;
+      box.appendChild(s);
+    }
+  });
+}
+
+/* =========================================================
+   계절·시기 자동 설정
+   - 오늘 날짜에 맞춰 첫 화면 인사 문구, 배경 그림, 눈 효과,
+     공지 4칸, 원내행사 추천 표시가 저절로 바뀝니다.
+   - 설날·추석 날짜(양력)는 해마다 아래에 한 줄씩 추가하세요.
+   - 미리 보기: 주소 끝에 ?date=2027-04-10 처럼 붙이면 그날 모습이 보입니다.
+   ========================================================= */
+const HOLIDAYS = {
+  설날: ['2026-02-17', '2027-02-07', '2028-01-27', '2029-02-13', '2030-02-03', '2031-01-23'],
+  추석: ['2026-09-25', '2027-09-15', '2028-10-03', '2029-09-22', '2030-09-12', '2031-10-01'],
+};
+// 옛장터 예약이 이미 거의 찬 명절: 여기 적힌 날짜는 '빠른 예약' 공지를 띄우지 않습니다.
+const MARKET_FULL = ['2027-02-07'];
+// 명절 며칠 전부터 '빠른 예약' 공지를 띄울지
+const MARKET_NOTICE_DAYS = 90;
+
+const TODAY = (() => {
+  const q = new URLSearchParams(location.search).get('date');
+  const d = q ? new Date(q + 'T12:00:00') : new Date();
+  return isNaN(d) ? new Date() : d;
+})();
+const SEASON = (() => {
+  const d = TODAY, y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate(), md = m * 100 + day;
+  const t0 = Date.UTC(y, m - 1, day);
+  const daysTo = s => { const [a, b, c] = s.split('-').map(Number); return Math.round((Date.UTC(a, b - 1, c) - t0) / 864e5); };
+  // 가장 가까운 명절 (지난 지 3일 이내 포함)
+  const near = name => HOLIDAYS[name].map(s => ({ name, date: s, days: daysTo(s) })).filter(h => h.days >= -3).sort((a, b) => a.days - b.days)[0];
+  const seol = near('설날'), chuseok = near('추석');
+  const within = (h, before, after) => h && h.days <= before && h.days >= -after;
+  const between = (from, to) => from <= to ? md >= from && md <= to : md >= from || md <= to; // 월일(예: 1201) 범위
+  const season = between(1201, 229) ? 'winter' : m <= 5 ? 'spring' : m <= 8 ? 'summer' : 'autumn';
+  // 학년도: 10월부터는 다음 해 학년도 준비
+  const schoolYear = m >= 10 ? y + 1 : y;
+
+  // 첫 화면 인사 문구 + 배경 (위에서부터 먼저 맞는 것 하나)
+  const GREETS = [
+    [within(seol, 10, 2), 'Happy New Year', '설 명절, 새해 복 많이 받으세요', 'winter'],
+    [within(chuseok, 10, 2), 'Happy Chuseok', '풍성하고 넉넉한 한가위 보내세요', 'autumn'],
+    [between(1201, 1225), 'Merry Christmas', '따뜻하고 행복한 연말 보내세요', 'xmas'],
+    [between(1226, 1231), 'Happy New Year', '올 한 해 감사했습니다. 새해 복 많이 받으세요', 'winter'],
+    [m === 1, 'Happy New Year', `${y}년 새해, 건강하고 행복한 한 해 되세요`, 'winter'],
+    [m === 2, 'Congratulations', '졸업과 수료를 진심으로 축하합니다', 'winter'],
+    [m === 3, 'Welcome', '새 학기, 새 친구들의 입학을 축하합니다', 'spring'],
+    [m === 4, 'Hello Spring', '꽃 피는 봄, 즐거운 배움이 가득하길 바랍니다', 'spring'],
+    [between(501, 505), "Happy Children's Day", '세상의 모든 아이들, 어린이날을 축하합니다', 'spring'],
+    [between(511, 515), 'Thank you, Teachers', '스승의 날, 현장의 모든 선생님께 감사드립니다', 'spring'],
+    [m === 5, 'Happy May', '사랑이 가득한 가정의 달 보내세요', 'spring'],
+    [m === 6, 'Hello Summer', '싱그러운 초여름, 건강하게 보내세요', 'summer'],
+    [m <= 8, 'Hello Summer', '시원하고 즐거운 여름 보내세요', 'summer'],
+    [m === 11, 'Thank you', '한 해 동안 함께해 주셔서 감사합니다', 'autumn'],
+    [true, 'Hello Autumn', '풍성한 가을, 배움도 무르익는 계절입니다', 'autumn'],
+  ];
+  const [, greetEn, greetKo, bg] = GREETS.find(g => g[0]);
+
+  // 명절 전 옛장터 빠른 예약 안내 (명절 90일 전부터 전날까지, 예약이 찬 명절은 제외)
+  const rush = [seol, chuseok].filter(h => h && h.days >= 1 && h.days <= MARKET_NOTICE_DAYS && !MARKET_FULL.includes(h.date)).sort((a, b) => a.days - b.days)[0];
+
+  // 원내행사 추천 표시 (anchor 이름 기준). hot: true면 테두리 강조 + 맨 앞으로
+  const PICKS = {
+    igloo: season === 'winter' && { label: '❄ 겨울 추천 행사', c: 'winter', hot: true },
+    garden: between(301, 731) && { label: '🌷 봄·여름 추천 행사', c: 'spring', hot: true },
+    sea: between(601, 831) && { label: '🌊 여름 추천 행사', c: 'summer', hot: true },
+    camping: { label: '🏕 사계절 추천 행사', c: 'all', hot: season === 'autumn' },
+    market: { label: rush ? `🏮 ${rush.name} 전 빠른 예약` : '🏮 명절 전 예약 필수', c: 'holiday', hot: !!rush },
+  };
+  return { season, snow: season === 'winter', greetEn, greetKo, bg, schoolYear, rush, picks: PICKS, between, md, y };
+})();
+
+// 첫 화면 공지 4칸 후보. 날짜에 맞는 것 중 점수(p)가 높은 4개가 보입니다.
+function seasonNotices() {
+  const S = SEASON, b = S.between, list = [];
+  const add = (p, n) => { if (p) list.push({ p, ...n }); };
+  const inRange = (from, to) => { const t = `${TODAY.getFullYear()}-${String(TODAY.getMonth() + 1).padStart(2, '0')}-${String(TODAY.getDate()).padStart(2, '0')}`; return t >= from && t <= to; };
+  add(inRange('2026-10-01', '2027-05-31') && 90, { c: 'new', tag: '🆕 2027 신규 프로그램', title: '이야기모자 · 엉뚱한 과학이야기', text: '2027학년도 새로 선보이는 독서·과학 교재예요. 새 학기 도입 상담도 받고 있어요.', href: 'programs.html#reading', more: '신규 프로그램 보기' });
+  add(!inRange('2026-10-01', '2027-05-31') && b(1001, 228) && 72, { c: 'new', tag: `📚 ${S.schoolYear}학년도 준비`, title: `${S.schoolYear}학년도 교육 프로그램 상담`, text: '새 학년도 교육과정에 맞는 프로그램을 미리 비교해 보세요. 담당자가 직접 찾아가 안내해 드려요.', href: 'programs.html', more: '교육 프로그램 보기' });
+  if (S.rush) { const [, mm, dd] = S.rush.date.split('-').map(Number); add(88, { c: 'holiday', tag: '🏮 명절 행사 빠른 예약', title: `${S.rush.name} 맞이 옛장터 행사`, text: `${S.rush.name}(${mm}월 ${dd}일) 전에는 예약이 몰려요. 원하시는 날짜가 있다면 미리 문의해 주세요.`, href: 'events.html#market', more: '옛장터 행사 보기' }); }
+  else add(15, { c: 'holiday', tag: '🏮 전통 놀이 행사', title: '옛장터 시장놀이', text: '북청사자 놀이, 한약 만들기, 엽전 시장놀이까지. 명절 전에는 예약이 몰리니 미리 문의해 주세요.', href: 'events.html#market', more: '옛장터 행사 보기' });
+  add(S.season === 'winter' && 85, { c: 'winter', tag: '❄ 겨울 추천 행사', title: '이글루 겨울놀이', text: '이글루 만들기, 빙어낚시, 매운탕 놀이까지. 원 안에서 즐기는 겨울 체험이에요.', href: 'events.html#igloo', more: '이글루 행사 보기' });
+  add(b(301, 531) ? 85 : b(601, 731) ? 74 : 0, { c: 'spring', tag: '🌷 봄·여름 추천 행사', title: '가드닝 꽃심기 체험', text: '꽃 심기, 딸기 따기, 튤립 포토존까지. 우리 원만의 꽃밭을 만들어 보세요.', href: 'events.html#garden', more: '가드닝 행사 보기' });
+  add(b(601, 831) && 86, { c: 'summer', tag: '🌊 여름 추천 행사', title: '바다여행 물놀이 체험', text: '해저터널을 지나 바닷속으로! 물 없이 즐기는 시원한 물놀이 체험이에요.', href: 'events.html#sea', more: '바다여행 행사 보기' });
+  add(S.season === 'autumn' ? 80 : 20, { c: 'all', tag: '🏕 사계절 추천 행사', title: '룰루랄라 감성 캠핑', text: '우쿨렐레 선율, 바비큐 파티, 낚시터 체험까지. 계절 상관없이 즐기는 캠핑 놀이예요.', href: 'events.html#camping', more: '감성 캠핑 보기' });
+  add(b(1101, 1231) ? 78 : b(101, 220) ? 76 : 10, { c: '', tag: b(1101, 1231) ? '🎭 발표회 시즌' : b(101, 220) ? '🎓 수료·졸업 시즌' : '👗 무대의상 대여', title: '발표회·졸업식 의상 대여', text: '발표회와 졸업식에 필요한 의상을 대여해 드려요. 카탈로그를 보고 편하게 문의하세요.', href: 'events.html#costume', more: '의상 대여 보기' });
+  add(b(101, 310) ? 82 : b(1201, 1231) ? 70 : 0, { c: '', tag: '🎒 새 학기 준비', title: '원복·가방·교재교구 주문', text: '3월 입학 일정에 맞춰 원복과 가방, 교재교구를 미리 준비하세요.', href: 'support.html', more: '원운영상품 보기' });
+  add(b(1101, 1220) ? 77 : b(410, 505) ? 84 : b(115, 220) ? 60 : 0, { c: 'gift', tag: b(1101, 1220) ? '🎄 크리스마스 선물' : b(410, 505) ? '🎁 어린이날 선물' : '🎓 졸업·수료 선물', title: '동광주동심 추천 선물', text: '아이들이 좋아하는 선물을 미리 준비해 보세요. 가격과 수량은 편하게 문의해 주세요.', href: 'support.html#gifts', more: '추천 선물 보기' });
+  add(b(415, 531) && 79, { c: 'family', tag: '👨‍👩‍👧 가정의 달', title: '부모참여·초청 행사', text: '가정의 달, 부모님과 아이가 함께 웃는 시간을 준비해 드려요.', href: 'parent-education.html', more: '부모교육행사 보기' });
+  add(5, { c: '', tag: '💬 언제든 상담', title: '교육 프로그램 상담', text: '원에 맞는 프로그램과 행사를 담당자가 직접 찾아가 안내해 드려요.', href: 'contact.html', more: '상담 문의하기' });
+  return list.sort((a, b2) => b2.p - a.p).slice(0, 4);
+}
+
+function applySeason() {
+  const S = SEASON;
+  // 시간대: 보는 사람의 지금 시각 기준 (낮 · 노을 · 밤). 미리 보기는 주소 끝에 ?time=18 처럼
+  const tq = new URLSearchParams(location.search).get('time');
+  const hr = tq !== null && tq !== '' && !isNaN(+tq) ? +tq : new Date().getHours();
+  // [낮 시작, 노을 시작, 밤 시작] 시각 (계절마다 해 지는 시간에 맞춰)
+  const slot = { winter: [7, 16, 18], spring: [6, 17, 19], summer: [6, 18, 20], autumn: [6, 17, 19] }[S.season];
+  const tod = hr >= slot[0] && hr < slot[1] ? 'day' : hr >= slot[1] && hr < slot[2] ? 'dusk' : 'night';
+  const bgImg = tod === 'night' ? (S.bg === 'xmas' ? 'gen-hero.jpg' : `gen-hero-${S.bg}.jpg`) : `gen-hero-${S.bg}-${tod}.jpg`;
+  document.querySelectorAll('.hero').forEach(el => { el.dataset.tod = tod; });
+  document.querySelectorAll('.hero-bg').forEach(el => { el.style.backgroundImage = `url(assets/img/${bgImg})`; });
+  document.querySelectorAll('.hero .season').forEach(el => { el.innerHTML = `<b>${esc(S.greetEn)}</b> ${esc(S.greetKo)}`; });
+  document.body.dataset.season = S.season;
+  const box = document.querySelector('[data-notices]');
+  if (box) box.innerHTML = seasonNotices().map(n => `
+      <div class="notice rv ${n.c}">
+        <span class="tag">${n.tag}</span>
+        <h3>${esc(n.title)}</h3>
+        <p>${esc(n.text)}</p>
+        <a class="more" href="${n.href}">${n.more} →</a>
+      </div>`).join('');
+}
+
+/* ---------- 파비콘(브라우저 탭 아이콘) ---------- */
+function addFavicon() {
+  const l = document.createElement('link'); l.rel = 'icon'; l.href = 'assets/img/logo-mark.png'; document.head.appendChild(l);
+}
+
+const esc = (s = '') => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nl = (s = '') => esc(s).replace(/\n/g, '<br>');
+const ageText = (it) => it.age ? `만${it.age[0]}세~만${it.age[1]}세` : (it.step || '전 연령');
+
+/* ---------- 프로그램 (메인 바로가기 / 흐르는 띠 / 프로그램 페이지) ---------- */
+function renderProgramBits() {
+  if (typeof PROGRAM_GROUPS === 'undefined') return;
+  document.querySelectorAll('[data-program-shots]').forEach(box => {
+    box.innerHTML = PROGRAM_GROUPS.map(g => `
+      <a class="shot rv" href="programs.html#${g.id}"><img src="${g.img}" alt="${esc(g.name)} 프로그램" loading="lazy">
+        <b>${esc(g.name)}<small>${g.items.map(i => esc(i.name)).slice(0, 3).join(' · ')}${g.items.length > 3 ? ' 외' : ''}</small></b><span class="go">↗</span></a>`).join('');
+  });
+  document.querySelectorAll('[data-program-pins]').forEach(box => {
+    box.innerHTML = PROGRAM_GROUPS.map(g => `<a href="programs.html#${g.id}">${esc(g.name)}</a>`).join('');
+  });
+  document.querySelectorAll('[data-program-ticker]').forEach(box => {
+    const one = PROGRAM_GROUPS.flatMap(g => g.items.map(i => i.img ? `<a class="tk-logo" href="programs.html#${g.id}" title="${esc(i.name)}"><img src="${i.img}" alt="${esc(i.name)}"></a>` : `<span>${g.icon} ${esc(i.name)}</span>`)).join('');
+    box.innerHTML = one + one;
+  });
+  document.querySelectorAll('[data-program-count]').forEach(e => { e.textContent = PROGRAM_GROUPS.reduce((n, g) => n + g.items.length, 0) + '종'; });
+  document.querySelectorAll('[data-group-count]').forEach(e => { e.textContent = PROGRAM_GROUPS.length + '개 영역'; });
+
+  const page = document.querySelector('[data-programs]');
+  if (!page) return;
+  const isInfant = it => !it.age || it.age[0] <= 2;
+  const isKid = it => !it.age || it.age[1] >= 3;
+  page.innerHTML = `
+    <div class="pg-bar">
+      <div class="pg-cats">${PROGRAM_GROUPS.map(g => `<a href="#${g.id}" style="--c:${g.color}">${g.icon} ${esc(g.name)}</a>`).join('')}</div>
+      <div class="filters pg-age">
+        <button class="on" data-age="all">전체 연령</button>
+        <button data-age="infant">영아 (만0~2세)</button>
+        <button data-age="kid">유아 (만3~5세)</button>
+      </div>
+    </div>
+    ${PROGRAM_GROUPS.map(g => `
+    <div class="pg-group rv" id="${g.id}" style="--c:${g.color}">
+      <div class="pg-head">
+        <img src="${g.img}" alt="${esc(g.name)}" loading="lazy">
+        <div><span class="pg-tag">${g.icon} ${esc(g.name)}</span><h3>${esc(g.name)} 프로그램 <small>${g.items.length}종</small></h3><p>${esc(g.desc)}</p></div>
+      </div>
+      <div class="pg-items">
+        ${g.items.map(it => `
+        <div class="pg-item" data-infant="${isInfant(it)}" data-kid="${isKid(it)}">
+          <div class="pg-logo">${it.img ? `<img src="${it.img}" alt="${esc(it.name)} 로고" loading="lazy">` : `<span class="pg-ico">${g.icon}</span><em>${esc(it.name)}</em>`}</div>
+          <div class="pg-meta"><div><b>${esc(it.name)}</b>${it.sub ? `<small>${esc(it.sub)}</small>` : ''}<span class="age">${ageText(it)}</span>${it.badge ? `<span class="badge">${esc(it.badge)}</span>` : ''}${it.isNew ? `<span class="badge new">2027 신규</span>` : ''}</div>
+          <a class="ask" data-kakao href="#">문의</a></div>
+          ${matChips(it.name)}
+          ${pointsOf(it.name)}
+        </div>`).join('')}
+      </div>
+    </div>`).join('')}`;
+  page.querySelectorAll('[data-age]').forEach(b => b.addEventListener('click', () => {
+    const a = b.dataset.age;
+    page.querySelectorAll('[data-age]').forEach(x => x.classList.toggle('on', x === b));
+    page.querySelectorAll('.pg-item').forEach(it => { it.style.display = (a === 'all' || it.dataset[a] === 'true') ? '' : 'none'; });
+    page.querySelectorAll('.pg-group').forEach(gr => { gr.style.display = [...gr.querySelectorAll('.pg-item')].some(i => i.style.display !== 'none') ? '' : 'none'; });
+  }));
+}
+
+/* ---------- 행사 (영상 카드 / 사진 카드) ---------- */
+// 지금 계절 추천 행사(hot)를 맨 앞으로, 나머지는 원래 순서
+function seasonOrder(items) {
+  const hot = it => !!(it.anchor && SEASON.picks[it.anchor] && SEASON.picks[it.anchor].hot);
+  return [...items.filter(hot), ...items.filter(it => !hot(it))];
+}
+
+function eventCard(it, g) {
+  const meta = `${it.age ? `<span>${esc(it.age)}</span>` : ''}${it.tag ? `<span>${esc(it.tag)}</span>` : ''}`;
+  let media = '';
+  if (it.yt) media = `<button class="ev-media vid" data-yt="${it.yt}" data-title="${esc(it.title)}" aria-label="${esc(it.title)} 영상 보기"><img src="https://i.ytimg.com/vi/${it.yt}/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></button>`;
+  else if (it.img) media = `<button class="ev-media pic" data-zoom="${it.img}" data-cap="${esc(it.title)}"><img src="${it.img}" alt="${esc(it.title)}" loading="lazy"></button>`;
+  else if (it.gallery) media = `<div class="ev-gal">${it.gallery.map(s => `<button data-zoom="${s}" data-group="${esc(it.title)}" data-cap="${esc(it.title)}"><img src="${s}" alt="" loading="lazy"></button>`).join('')}</div>`;
+  const pk = (it.anchor && SEASON.picks[it.anchor]) || (it.pick ? { label: it.pick, c: 'winter', hot: true } : null);
+  return `
+  <article class="ev-card rv${pk && pk.hot ? ' pick' : ''}" data-tag="${esc(it.tag || '')}"${it.anchor ? ` id="${esc(it.anchor)}"` : ''}>
+    ${pk ? `<span class="ev-pick c-${pk.c}">${esc(pk.label)}</span>` : ''}${media}
+    <div class="bd">
+      ${meta ? `<div class="tags">${meta}</div>` : ''}
+      <h3>${esc(it.title)}</h3>
+      ${it.sub ? `<p class="sub">${esc(it.sub)}</p>` : ''}
+      ${it.desc ? `<p>${nl(it.desc)}</p>` : ''}
+      ${it.materials ? `<p class="mat"><b>구성</b> ${esc(it.materials)}</p>` : ''}
+      ${it.info && it.info.length ? `<ul class="info">${it.info.map(i => { const [k, ...v] = i.split(':'); return `<li><b>${esc(k)}</b>${esc(v.join(':'))}</li>`; }).join('')}</ul>` : ''}
+      ${it.note ? `<p class="nt">※ ${esc(it.note)}</p>` : ''}
+      ${it.yt ? `<a class="yt-link" href="https://www.youtube.com/watch?v=${it.yt}" target="_blank" rel="noopener">유튜브에서 보기 ↗</a>` : ''}
+    </div>
+  </article>`;
+}
+function renderEvents() {
+  if (typeof EVENT_GROUPS === 'undefined') return;
+  document.querySelectorAll('[data-events]').forEach(box => {
+    const ids = box.dataset.events.split(',');
+    const gs = ids.map(id => EVENT_GROUPS.find(g => g.id === id)).filter(Boolean);
+    const tabs = gs.length > 1;
+    box.innerHTML = (tabs ? `<div class="filters ev-tabs">${gs.map((g, i) => `<button class="${i ? '' : 'on'}" data-tab="${g.id}">${g.icon} ${esc(g.title)} <small>${g.items.length}</small></button>`).join('')}</div>` : '')
+      + gs.map((g, i) => `<div class="ev-grid" data-pane="${g.id}" ${tabs && i ? 'hidden' : ''}>${seasonOrder(g.items).map(it => eventCard(it, g)).join('')}</div>`).join('');
+    box.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
+      box.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b));
+      box.querySelectorAll('[data-pane]').forEach(p => { p.hidden = p.dataset.pane !== b.dataset.tab; p.querySelectorAll('.rv').forEach(e => e.classList.add('in')); });
+    }));
+    if (box.dataset.tagFilter !== undefined) {
+      const tags = [...new Set(gs.flatMap(g => g.items.map(i => i.tag)).filter(Boolean))];
+      const bar = document.createElement('div'); bar.className = 'filters';
+      bar.innerHTML = `<button class="on" data-t="">전체</button>` + tags.map(t => `<button data-t="${esc(t)}">${esc(t)}</button>`).join('');
+      box.prepend(bar);
+      bar.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        bar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+        box.querySelectorAll('.ev-card').forEach(c => { c.style.display = (!b.dataset.t || c.dataset.tag === b.dataset.t) ? '' : 'none'; });
+      }));
+    }
+  });
+}
+
+/* ---------- 의상 카탈로그 ---------- */
+const COSTUME = [
+  { name: '댄스의상', pages: [3, 6] }, { name: '표현율동의상', pages: [7, 9] }, { name: '스포츠율동의상', pages: [10, 10] },
+  { name: '세계민속의상', pages: [11, 12] }, { name: '캐롤합창의상', pages: [13, 13] }, { name: '클래식의상', pages: [14, 17] },
+  { name: '대한민국의상', pages: [18, 21] }, { name: '캐릭터의상', pages: [22, 32] }, { name: '동물의상', pages: [33, 36] },
+];
+function renderCostume() {
+  const box = document.querySelector('[data-costume]');
+  if (!box) return;
+  const pg = n => `assets/img/costume/p${String(n).padStart(2, '0')}.jpg`;
+  const range = ([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  box.innerHTML = `
+    <div class="filters"><button class="on" data-c="all">전체 보기</button>${COSTUME.map((c, i) => `<button data-c="${i}">${String(i + 1).padStart(2, '0')} ${c.name}</button>`).join('')}</div>
+    <div class="cos-grid">
+      <button class="cos" data-c="cover" data-zoom="${pg(1)}" data-group="costume" data-cap="2025 동광주동심 무대의상"><img src="${pg(1)}" alt="카탈로그 표지" loading="lazy"><span>표지</span></button>
+      ${COSTUME.map((c, i) => range(c.pages).map(n => `<button class="cos" data-c="${i}" data-zoom="${pg(n)}" data-group="costume" data-cap="${c.name} · ${n}쪽"><img src="${pg(n)}" alt="${c.name}" loading="lazy"><span>${c.name}</span></button>`).join('')).join('')}
+    </div>`;
+  box.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+    box.querySelectorAll('.filters button').forEach(x => x.classList.toggle('on', x === b));
+    box.querySelectorAll('.cos').forEach(c => { c.style.display = (b.dataset.c === 'all' || c.dataset.c === b.dataset.c) ? '' : 'none'; });
+  }));
+}
+
+
+/* ---------- 프로그램 자료 (카탈로그 · 리플렛 · 연간계획안 · 영상 · 사이트) ---------- */
+const MAT_TYPES = [
+  ['catalog', '📘', '카탈로그'], ['leaflet', '📄', '리플렛'], ['plan', '🔒', '연간계획안'], ['video', '▶', '홍보영상'],
+];
+function matOf(name) { return (typeof PROGRAM_MATERIALS !== 'undefined' && PROGRAM_MATERIALS[name]) || null; }
+function matChips(name, withSite = true) {
+  const m = matOf(name); if (!m) return '';
+  const chips = MAT_TYPES.filter(([k]) => m[k] && m[k].length)
+    .map(([k, ic, label]) => `<button type="button" class="mc mc-${k}" data-mat="${k}" data-prog="${esc(name)}">${ic} ${(m.labels && m.labels[k]) || label}${m[k].length > 1 ? ` <small>${m[k].length}</small>` : ''}</button>`);
+  if (withSite && m.site) chips.push(`<a class="mc mc-site" href="${m.site.url}" target="_blank" rel="noopener" title="${esc(m.site.name)}">↗ 공식 사이트</a>`);
+  return chips.length ? `<div class="pg-mat">${chips.join('')}</div>` : '';
+}
+function pointsOf(name) {
+  const p = typeof PROGRAM_POINTS !== 'undefined' && PROGRAM_POINTS[name];
+  if (!p) return '';
+  const lead = Array.isArray(p) ? '' : p.lead, pts = Array.isArray(p) ? p : (p.points || []);
+  return `<div class="pg-sum">${lead ? `<p class="pg-lead">${esc(lead)}</p>` : ''}${pts.length ? `<ul class="pg-points">${pts.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}</div>`;
+}
+function planUnlocked() { try { return sessionStorage.getItem('ds-plan') === 'ok'; } catch (e) { return false; } }
+function openMatItem(it, kind, all) {
+  const V = window.dsViewer;
+  if (it.pages || it.img) {
+    const src = all.filter(x => x.pages || x.img);
+    const pics = src.flatMap(x => (x.pages || [x.img]).map((p, i, a) => ({ src: p, cap: x.t + (a.length > 1 ? ` · ${i + 1}쪽` : '') })));
+    const first = pics.findIndex(p => p.src === (it.pages || [it.img])[0]);
+    V.gallery(pics, Math.max(0, first)); return;
+  }
+  if (it.yt) { V.youtube(it.yt, it.t); return; }
+  if (kind === 'video') { V.video(it.f, it.t); return; }
+  window.open(it.f, '_blank', 'noopener');
+}
+function openMat(kind, name) {
+  const m = matOf(name); if (!m || !m[kind]) return;
+  const items = m[kind], label = (MAT_TYPES.find(t => t[0] === kind) || [])[2] || '';
+  if (kind === 'leaflet') { openMatItem(items[0], kind, items); return; }
+  if (items.length === 1 && kind !== 'plan') { openMatItem(items[0], kind, items); return; }
+  window.dsViewer.panel(`<h4>${esc(name)} ${label}</h4>${kind === 'plan' ? '<p class="vp-note">연간계획안은 원 운영 참고용 자료입니다.</p>' : ''}<div class="vp-list">${items.map((it, i) => `<button type="button" data-mi="${i}">${it.f && /\.pdf$/i.test(it.f) ? '📑' : kind === 'video' ? '▶' : '🖼'} ${esc(it.t)}</button>`).join('')}</div>`, el => {
+    el.querySelectorAll('[data-mi]').forEach(b => b.addEventListener('click', () => openMatItem(items[+b.dataset.mi], kind, items)));
+  });
+}
+/* ---------- 문의 창: '문의' 버튼을 누르면 카카오톡 + 담당자 4명 연락처가 뜨는 창 ---------- */
+function openAsk(title) {
+  const staff = (SITE.staff || []).map(s => `<li class="c-${s.color}"><span><small>${esc(s.role)}</small> ${esc(s.name)}</span><a href="${telHref(s.tel)}">📞 ${esc(s.tel)}</a></li>`).join('');
+  window.dsViewer.panel(`<div class="ask-pop"><h4>${esc(title || '문의하기')}</h4><p class="vp-note">편한 방법으로 연락 주세요. 담당자가 빠르게 안내해 드립니다.</p>
+    <a class="btn btn-kakao ask-kakao" href="${SITE.kakao}" target="_blank" rel="noopener">💬 카카오톡으로 문의하기</a>
+    <p class="ask-sub">전화로 문의하기</p><ul class="vp-ask">${staff}</ul>
+    <p class="ask-office">사무실 <a href="${telHref(SITE.office)}">${esc(SITE.office)}</a></p></div>`);
+}
+function bindAsk() {
+  const clean = t => t.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, '').replace(/\s+/g, ' ').trim();
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a,button');
+    if (!a || a.closest('.vpanel')) return;
+    const label = clean(a.textContent || '');
+    // '문의'라고 적힌 짧은 버튼만 (공식 채널 카드처럼 긴 칸은 카카오톡으로 바로 이동)
+    const isAsk = a.hasAttribute('data-ask') || (label.includes('문의') && label.length <= 12 && (a.hasAttribute('data-kakao') || /(^|\/)contact\.html$/.test(a.getAttribute('href') || '')));
+    if (!isAsk) return;
+    e.preventDefault();
+    // 어떤 항목의 문의인지 제목에 보여 주기
+    const item = a.closest('.pg-item, .gift-card, .ev-card, .card');
+    const name = item && item.querySelector('b, h4, h3');
+    const title = name ? `${clean(name.textContent)} 문의` : (label.length <= 12 ? label : '문의하기');
+    document.querySelector('[data-close-menu]')?.click();
+    openAsk(title);
+  }, true);
+}
+
+function askPlanPassword(done) {
+  // 비밀번호 문의 담당자 (이름을 바꾸면 순서·사람이 바뀝니다)
+  const askNames = ['박성혁', '김용석', '이선희'];
+  const askList = askNames.map(n => (SITE.staff || []).find(s => s.name === n)).filter(Boolean)
+    .map(s => `<li><span>${esc(s.name)} ${esc(s.role)}</span><a href="${telHref(s.tel)}">📞 ${esc(s.tel)}</a></li>`).join('');
+  window.dsViewer.panel(`<h4>🔒 연간계획안</h4><p class="vp-note">연간계획안은 비밀번호를 입력하신 뒤 보실 수 있어요.<br>비밀번호는 아래 담당자에게 문의해 주세요.</p>${askList ? `<ul class="vp-ask">${askList}</ul>` : ''}
+    <form class="vp-pw"><input type="password" inputmode="numeric" autocomplete="off" placeholder="비밀번호" aria-label="비밀번호"><button type="submit">확인</button></form><p class="vp-err" hidden>비밀번호가 맞지 않아요.</p>`, el => {
+    const f = el.querySelector('form'), inp = f.querySelector('input'), err = el.querySelector('.vp-err');
+    setTimeout(() => inp.focus(), 50);
+    f.addEventListener('submit', e => { e.preventDefault();
+      if (inp.value.trim() === String(typeof PLAN_PASSWORD !== 'undefined' ? PLAN_PASSWORD : '')) { try { sessionStorage.setItem('ds-plan', 'ok'); } catch (x) {} done(); }
+      else { err.hidden = false; inp.value = ''; inp.focus(); }
+    });
+  });
+}
+function bindMaterials() {
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-mat]'); if (!b) return;
+    e.preventDefault();
+    const kind = b.dataset.mat, name = b.dataset.prog;
+    if (kind === 'plan' && !planUnlocked()) { askPlanPassword(() => openMat(kind, name)); return; }
+    openMat(kind, name);
+  });
+  const box = document.querySelector('[data-materials]');
+  if (!box || typeof PROGRAM_GROUPS === 'undefined') return;
+  box.innerHTML = PROGRAM_GROUPS.map(g => {
+    const rows = g.items.filter(it => matOf(it.name)).map(it => `<div class="mt-row"><div class="mt-name">${it.img ? `<img src="${it.img}" alt="" loading="lazy">` : ''}<b>${esc(it.name)}</b></div>${matChips(it.name)}</div>`).join('');
+    return rows ? `<div class="mt-group rv" style="--c:${g.color}"><h3>${g.icon} ${esc(g.name)}</h3>${rows}</div>` : '';
+  }).join('');
+}
+
+/* ---------- 영상 팝업 / 사진 크게 보기 ---------- */
+function bindViewer() {
+  const v = document.createElement('div'); v.className = 'viewer'; v.innerHTML = `<button class="vx" aria-label="닫기">×</button><button class="vn vp" aria-label="이전">‹</button><div class="vstage"></div><button class="vn vnx" aria-label="다음">›</button><p class="vcap"></p>`;
+  document.body.appendChild(v);
+  const stage = v.querySelector('.vstage'), cap = v.querySelector('.vcap');
+  let list = [], idx = 0;
+  const show = () => { const el = list[idx]; const src = el.src || el.dataset.zoom; stage.innerHTML = `<img src="${src}" alt="">`; cap.innerHTML = esc((el.cap ?? el.dataset.cap) || '') + (list.length > 1 ? `  (${idx + 1}/${list.length})` : '') + (el.src ? ` · <a href="${src}" target="_blank" rel="noopener">원본 크게 보기</a>` : ''); v.classList.toggle('multi', list.length > 1); };
+  const close = () => { v.classList.remove('open', 'pane'); stage.innerHTML = ''; };
+  const openYt = (id, title) => { list = []; v.classList.remove('multi', 'pane'); stage.innerHTML = `<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="${esc(title || '')}"></iframe></div>`; cap.innerHTML = `${esc(title || '')} · <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">유튜브에서 보기</a>`; v.classList.add('open'); };
+  window.dsViewer = {
+    gallery(items, i = 0) { list = items; idx = i; v.classList.remove('pane'); show(); v.classList.add('open'); },
+    video(src, title) { list = []; v.classList.remove('multi', 'pane'); stage.innerHTML = `<div class="vframe"><video src="${src}" controls autoplay playsinline preload="metadata"></video></div>`; cap.innerHTML = `${esc(title || '')} · <a href="${src}" target="_blank" rel="noopener">새 창에서 보기</a>`; v.classList.add('open'); },
+    youtube: openYt,
+    panel(html, init) { list = []; v.classList.remove('multi'); v.classList.add('pane'); stage.innerHTML = `<div class="vpanel">${html}</div>`; cap.textContent = ''; v.classList.add('open'); init && init(stage.querySelector('.vpanel')); },
+  };
+  document.addEventListener('click', e => {
+    const y = e.target.closest('[data-yt]');
+    if (y) { e.preventDefault();
+      if (location.protocol === 'file:') { window.open('https://www.youtube.com/watch?v=' + y.dataset.yt, '_blank', 'noopener'); return; }
+      list = []; v.classList.remove('multi'); stage.innerHTML = `<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="${y.dataset.title || ''}"></iframe></div>`; cap.innerHTML = `${esc(y.dataset.title || '')} · <a href="https://www.youtube.com/watch?v=${y.dataset.yt}" target="_blank" rel="noopener">유튜브에서 보기</a>`; v.classList.add('open'); return; }
+    const vd = e.target.closest('[data-video]');
+    if (vd) { e.preventDefault(); window.dsViewer.video(vd.dataset.video, vd.dataset.title || ''); return; }
+    const z = e.target.closest('[data-zoom]');
+    if (z) { e.preventDefault(); const gname = z.dataset.group; list = gname ? [...document.querySelectorAll(`[data-zoom][data-group="${gname}"]`)].filter(x => x.offsetParent !== null) : [z]; idx = Math.max(0, list.indexOf(z)); show(); v.classList.add('open'); }
+  });
+  v.querySelector('.vx').onclick = close;
+  v.addEventListener('click', e => { if (e.target === v) close(); });
+  v.querySelector('.vp').onclick = () => { idx = (idx - 1 + list.length) % list.length; show(); };
+  v.querySelector('.vnx').onclick = () => { idx = (idx + 1) % list.length; show(); };
+  document.addEventListener('keydown', e => { if (!v.classList.contains('open')) return; if (e.key === 'Escape') close(); if (list.length > 1 && e.key === 'ArrowRight') v.querySelector('.vnx').click(); if (list.length > 1 && e.key === 'ArrowLeft') v.querySelector('.vp').click(); });
+}
+
+/* ---------- 배경음악 (오른쪽 아래 ON/OFF 버튼) ----------
+   · 브라우저는 소리 자동 재생을 막기 때문에, 화면을 처음 누르는 순간 음악이 시작됩니다.
+   · OFF 를 누르면 기억해 두었다가 다음에 와도 조용히 있습니다.
+   · 다른 페이지로 옮겨도 듣던 곳부터 이어서 연주합니다.
+   · 계절마다 그 계절 연주곡 → 동광주동심 창작곡 순서로 연주합니다. (12월 1~25일은 징글벨 포함)
+     봄(3~5월) 「봄 소풍」, 여름(6~8월) 「여름 물놀이」, 가을(9~11월) 「가을 산책」, 겨울(12~2월) 「겨울 눈꽃」
+   · 「동광주동심 창작곡」과 계절 연주곡은 동광주동심을 위해 새로 만든 곡입니다.
+   · 악보 적는 법: 음이름+옥타브/박자 (예: C5/1 = 도 한 박, R/1 = 한 박 쉼), chords 는 마디마다 화음 하나 */
+const M_BOUNCE = [[0, 'r'], [1, 'f'], [2, 'o'], [3, 'f']];
+const M_PERC = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5].map(b => [b, 'shk']).concat([[1, 'clap'], [3, 'clap']]);
+const SONGS = {
+  dongsim: { title: '동광주동심 창작곡', bpm: 126, bpc: 4, bass: M_BOUNCE, stab: [1, 3], perc: M_PERC,
+    mel: [
+      // 인트로
+      'G5/0.5 C6/0.5 E6/0.5 C6/0.5 G5/0.5 C6/0.5 E6/1', 'D6/0.5 B5/0.5 G5/0.5 B5/0.5 D6/1 R/1',
+      // A
+      'E5/0.5 G5/0.5 C6/1 B5/0.5 C6/0.5 G5/1', 'A5/0.5 A5/0.5 C6/0.5 A5/0.5 G5/1 F5/1',
+      'D5/0.5 E5/0.5 F5/0.5 G5/0.5 A5/0.5 G5/0.5 F5/0.5 D5/0.5', 'E5/1 G5/1 C6/2',
+      'A5/0.5 B5/0.5 C6/0.5 E6/0.5 D6/1 C6/1', 'A5/0.5 C6/0.5 A5/0.5 F5/0.5 G5/1 A5/1',
+      'B5/0.5 A5/0.5 G5/0.5 F5/0.5 E5/0.5 F5/0.5 G5/0.5 D5/0.5', 'C5/1 E5/0.5 G5/0.5 C6/2',
+      // B
+      'C6/1.5 A5/0.5 F5/1 A5/1', 'B5/1.5 G5/0.5 D5/1 G5/1',
+      'E5/0.5 G5/0.5 B5/0.5 E6/0.5 D6/1 B5/1', 'C6/1.5 B5/0.5 A5/2',
+      'F5/0.5 G5/0.5 A5/0.5 C6/0.5 F6/1 E6/0.5 D6/0.5', 'D6/1 B5/0.5 G5/0.5 A5/0.5 B5/0.5 D6/1',
+      'C6/0.5 G5/0.5 E5/0.5 G5/0.5 C6/0.5 E6/0.5 D6/0.5 C6/0.5', 'D6/1 R/0.5 G5/0.5 G5/0.5 A5/0.5 B5/1',
+      // A'
+      'E5/0.5 G5/0.5 C6/1 B5/0.5 C6/0.5 G5/1', 'A5/0.5 A5/0.5 C6/0.5 A5/0.5 G5/1 F5/1',
+      'D5/0.5 E5/0.5 F5/0.5 G5/0.5 A5/0.5 G5/0.5 F5/0.5 D5/0.5', 'E5/1 G5/1 C6/2',
+      'A5/0.5 B5/0.5 C6/0.5 E6/0.5 D6/1 C6/1', 'A5/0.5 C6/0.5 A5/0.5 F5/0.5 G5/1 A5/1',
+      'B5/0.5 A5/0.5 G5/0.5 F5/0.5 E5/0.5 F5/0.5 G5/0.5 D5/0.5', 'C6/1 G5/0.5 E5/0.5 C5/2',
+    ].join(' '),
+    chords: 'C G  C F G C Am F G C  F G Em Am F G C G  C F G C Am F G C' },
+  // 봄 소풍: 가볍고 산뜻한 바 장조(F)
+  spring: { title: '봄 소풍 (동광주동심 창작곡)', bpm: 116, bpc: 4, bass: M_BOUNCE, stab: [1, 3], perc: M_PERC, repeat: 2,
+    mel: [
+      'C5/0.5 F5/0.5 A5/1 G5/0.5 F5/0.5 C5/1', 'D5/0.5 E5/0.5 G5/1 C6/1 Bb5/1', 'A5/0.5 G5/0.5 F5/0.5 A5/0.5 D6/1 C6/1', 'Bb5/0.5 A5/0.5 G5/0.5 F5/0.5 G5/2',
+      'C5/0.5 F5/0.5 A5/1 G5/0.5 F5/0.5 C6/1', 'D6/0.5 C6/0.5 Bb5/0.5 A5/0.5 Bb5/1 D6/1', 'C6/0.5 Bb5/0.5 A5/0.5 G5/0.5 E5/1 G5/1', 'F5/1 A5/0.5 C6/0.5 F5/2',
+      'D6/1.5 C6/0.5 Bb5/1 D6/1', 'C6/1.5 A5/0.5 F5/1 A5/1', 'Bb5/0.5 A5/0.5 G5/0.5 A5/0.5 Bb5/1 D6/1', 'C6/1 G5/1 E5/1 C5/1',
+      'D6/0.5 D6/0.5 C6/0.5 Bb5/0.5 A5/1 Bb5/1', 'C6/0.5 A5/0.5 F5/0.5 A5/0.5 C6/2', 'Bb5/0.5 A5/0.5 G5/0.5 F5/0.5 G5/1 A5/0.5 Bb5/0.5', 'C6/2 R/1 C5/1',
+      'C5/0.5 F5/0.5 A5/1 G5/0.5 F5/0.5 C5/1', 'D5/0.5 E5/0.5 G5/1 C6/1 Bb5/1', 'A5/0.5 G5/0.5 F5/0.5 A5/0.5 D6/1 C6/1', 'Bb5/0.5 A5/0.5 G5/0.5 F5/0.5 G5/2',
+      'C5/0.5 F5/0.5 A5/1 G5/0.5 F5/0.5 C6/1', 'D6/0.5 C6/0.5 Bb5/0.5 A5/0.5 Bb5/1 D6/1', 'C6/0.5 Bb5/0.5 A5/0.5 G5/0.5 E5/1 G5/1', 'F5/1 C5/1 F5/2',
+    ].join(' '),
+    chords: 'F C Dm C F Bb C F  Bb F Gm C Bb F Gm C  F C Dm C F Bb C F' },
+  // 여름 물놀이: 빠르고 신나는 사 장조(G)
+  summer: { title: '여름 물놀이 (동광주동심 창작곡)', bpm: 138, bpc: 4, bass: M_BOUNCE, stab: [1, 3], perc: M_PERC, repeat: 2,
+    mel: [
+      'D5/0.5 G5/0.5 B5/0.5 D6/1 B5/0.5 G5/1', 'E6/0.5 D6/0.5 C6/0.5 E6/1 C6/0.5 G5/1', 'F#5/0.5 A5/0.5 D6/0.5 F#6/1 E6/0.5 D6/1', 'B5/1 D6/0.5 B5/0.5 G5/2',
+      'E5/0.5 G5/0.5 B5/0.5 E6/1 D6/0.5 B5/1', 'C6/0.5 B5/0.5 A5/0.5 G5/0.5 E5/1 G5/1', 'A5/0.5 B5/0.5 C6/0.5 B5/0.5 A5/1 F#5/1', 'G5/1 R/0.5 D5/0.5 G5/2',
+      'E6/1 E6/0.5 D6/0.5 C6/1 E6/1', 'D6/1 D6/0.5 B5/0.5 G5/1 B5/1', 'C6/0.5 B5/0.5 A5/0.5 B5/0.5 C6/1 E6/1', 'D6/1.5 C6/0.5 B5/1 A5/1',
+      'G5/0.5 A5/0.5 C6/0.5 E6/0.5 G6/1 E6/1', 'D6/0.5 B5/0.5 G5/0.5 B5/0.5 D6/2', 'C6/0.5 B5/0.5 A5/0.5 G5/0.5 A5/1 B5/0.5 C6/0.5', 'D6/2 A5/1 F#5/1',
+      'D5/0.5 G5/0.5 B5/0.5 D6/1 B5/0.5 G5/1', 'E6/0.5 D6/0.5 C6/0.5 E6/1 C6/0.5 G5/1', 'F#5/0.5 A5/0.5 D6/0.5 F#6/1 E6/0.5 D6/1', 'B5/1 D6/0.5 B5/0.5 G5/2',
+      'E5/0.5 G5/0.5 B5/0.5 E6/1 D6/0.5 B5/1', 'C6/0.5 B5/0.5 A5/0.5 G5/0.5 E5/1 G5/1', 'A5/0.5 B5/0.5 C6/0.5 B5/0.5 A5/1 F#5/1', 'G5/1 D6/0.5 B5/0.5 G5/2',
+    ].join(' '),
+    chords: 'G C D G Em C D G  C G Am D C G Am D  G C D G Em C D G' },
+  // 가을 산책: 부드러운 3박자 왓츠
+  autumn: { title: '가을 산책 (동광주동심 창작곡)', bpm: 132, bpc: 3, tone: 'soft', bass: [[0, 'r']], stab: [1, 2], perc: [[1, 'shk'], [2, 'shk']],
+    mel: [
+      'E5/1 A5/1 C6/1', 'C6/2 A5/1', 'B5/1 D6/1 B5/1', 'G5/2 E5/1', 'F5/1 A5/1 D6/1', 'D6/1.5 C6/0.5 B5/1', 'C6/1 E6/1 C6/1', 'B5/2 G#5/1',
+      'A5/1 C6/1 E6/1', 'F6/1.5 E6/0.5 D6/1', 'D6/1 C6/1 A5/1', 'B5/1.5 A5/0.5 G5/1', 'E6/1 D6/1 C6/1', 'A5/1 C6/1 F6/1', 'E6/1.5 D6/0.5 B5/1', 'A5/3',
+      'A5/1 C6/1 F6/1', 'E6/2 C6/1', 'D6/1 B5/1 G5/1', 'C6/2 G5/1', 'A5/1 C6/1 F6/1', 'E6/1.5 D6/0.5 C6/1', 'D6/1 F6/1 A5/1', 'B5/2 R/1',
+      'E5/1 A5/1 C6/1', 'C6/2 A5/1', 'B5/1 D6/1 B5/1', 'G5/2 E5/1', 'F5/1 A5/1 D6/1', 'D6/1.5 C6/0.5 B5/1', 'C6/1 E6/1 C6/1', 'B5/2 G#5/1',
+      'A5/1 C6/1 E6/1', 'F6/1.5 E6/0.5 D6/1', 'D6/1 C6/1 A5/1', 'B5/1.5 A5/0.5 G5/1', 'E6/1 D6/1 C6/1', 'A5/1 C6/1 F6/1', 'E6/1.5 D6/0.5 B5/1', 'A5/3',
+    ].join(' '),
+    chords: 'Am F G C Dm G C E Am F Dm G C F E Am  F C G C F C Dm G  Am F G C Dm G C E Am F Dm G C F E Am' },
+  // 겨울 눈꽃: 느리고 따뜻한 오르골 소리
+  winter: { title: '겨울 눈꽃 (동광주동심 창작곡)', bpm: 100, bpc: 4, tone: 'bell', bass: [[0, 'r'], [2, 'f']], stab: [1, 3], perc: [[0, 'shk'], [1, 'shk'], [2, 'shk'], [3, 'shk']], repeat: 2,
+    mel: [
+      'E5/1 G5/1 C6/1.5 B5/0.5', 'A5/2 E5/2', 'F5/1 A5/1 C6/1 D6/1', 'D6/1.5 C6/0.5 B5/2', 'G5/1 B5/1 E6/1.5 D6/0.5', 'C6/2 A5/2', 'A5/1 C6/1 F6/1 E6/0.5 D6/0.5', 'D6/4',
+      'E6/1 D6/1 C6/1 G5/1', 'A5/1 C6/1 E6/2', 'F6/1.5 E6/0.5 D6/1 C6/1', 'B5/1 D6/1 G5/2', 'A5/1 C6/1 F6/1 E6/1', 'D6/1.5 B5/0.5 G5/2', 'C6/1 E6/1 A5/1 C6/1', 'B5/1 D6/1 G6/2',
+      'E5/1 G5/1 C6/1.5 B5/0.5', 'A5/2 E5/2', 'F5/1 A5/1 C6/1 D6/1', 'D6/1.5 C6/0.5 B5/2', 'G5/1 B5/1 E6/1.5 D6/0.5', 'C6/2 A5/2', 'A5/1 C6/1 F6/1 E6/0.5 D6/0.5', 'C6/4',
+    ].join(' '),
+    chords: 'C Am F G Em Am F G  C Am F G F G Am G  C Am F G Em Am F C' },
+  jingle: { title: '징글벨', bpm: 132, bpc: 4, bass: M_BOUNCE, stab: [1, 3], perc: M_PERC,
+    mel: 'E5/1 E5/1 E5/2 E5/1 E5/1 E5/2 E5/1 G5/1 C5/1.5 D5/0.5 E5/4 F5/1 F5/1 F5/1.5 F5/0.5 F5/1 E5/1 E5/1 E5/0.5 E5/0.5 E5/1 D5/1 D5/1 E5/1 D5/2 G5/2 E5/1 E5/1 E5/2 E5/1 E5/1 E5/2 E5/1 G5/1 C5/1.5 D5/0.5 E5/4 F5/1 F5/1 F5/1.5 F5/0.5 F5/1 E5/1 E5/1 E5/0.5 E5/0.5 G5/1 G5/1 F5/1 D5/1 C5/4',
+    chords: 'C C C C F C D G C C C C F C G C', repeat: 2 },
+};
+const M_NI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+function mMidi(n) { const m = n.match(/^([A-G])([#b]?)(\d)$/); return (+m[3] + 1) * 12 + M_NI[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0); }
+function mChord(ch, tr) {
+  const m = ch.match(/^([A-G][#b]?)(m?)/); let root = mMidi(m[1] + '3') + tr;
+  while (root > 52) root -= 12; while (root < 40) root += 12;
+  return { root, tri: [0, m[2] ? 3 : 4, 7].map(i => root + 12 + i) };
+}
+function buildSong(s, tr = 0) {
+  const ev = []; let base = 0;
+  for (let r = 0; r < (s.repeat || 1); r++) {
+    let b = base;
+    s.mel.trim().split(/\s+/).forEach(tok => { const [n, d] = tok.split('/'); if (n !== 'R') ev.push({ b, m: mMidi(n) + tr, d: +d, t: 'lead', tone: s.tone }); b += +d; });
+    let cb = base + (s.pickup || 0);
+    s.chords.trim().split(/\s+/).forEach(ch => {
+      const c = mChord(ch, tr);
+      (s.bass || []).forEach(([o, k]) => ev.push({ b: cb + o, m: c.root + (k === 'f' ? 7 : k === 'o' ? 12 : 0), d: 0.5, t: 'bass' }));
+      (s.stab || []).forEach(o => c.tri.forEach(m => ev.push({ b: cb + o, m, d: 0.25, t: 'stab' })));
+      (s.perc || []).forEach(([o, k]) => ev.push({ b: cb + o, m: 0, d: 0.1, t: k }));
+      cb += s.bpc;
+    });
+    base = Math.max(b, cb);
+  }
+  ev.sort((x, y) => x.b - y.b);
+  return { bpm: s.bpm, ev, total: base + 1 };
+}
+function musicVoice(ctx, out) {
+  const nb = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.2), ctx.sampleRate), nd = nb.getChannelData(0);
+  for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  const env = (g, t, peak, len) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + len); };
+  const osc = (type, f, t, peak, len) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = f; env(g, t, peak, len); o.connect(g); g.connect(out); o.start(t); o.stop(t + len + 0.05); };
+  const noise = (t, peak, len, type, freq) => { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = nb; f.type = type; f.frequency.value = freq; env(g, t, peak, len); s.connect(f); f.connect(g); g.connect(out); s.start(t); s.stop(t + len + 0.02); };
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  return (e, t, spb) => {
+    if (e.t === 'lead' && e.tone === 'bell') { const f = hz(e.m), len = Math.min(1.6, e.d * spb * 1.6 + 0.3); // 오르골 소리
+      osc('sine', f, t, 0.17, len); osc('sine', f * 2, t, 0.05, len * 0.5); osc('sine', f * 3, t, 0.025, len * 0.3); }
+    else if (e.t === 'lead' && e.tone === 'soft') { const f = hz(e.m), len = Math.min(1.1, e.d * spb + 0.25); // 부드러운 피리 소리
+      osc('sine', f, t, 0.19, len); osc('triangle', f * 2, t, 0.035, len * 0.5); }
+    else if (e.t === 'lead') { const f = hz(e.m), len = Math.min(0.9, e.d * spb + 0.18);
+      osc('triangle', f, t, 0.17, len); osc('sine', f * 2, t, 0.07, len * 0.6); osc('sine', f * 4, t, 0.03, len * 0.35); }
+    else if (e.t === 'bass') osc('triangle', hz(e.m), t, 0.22, Math.min(0.3, e.d * spb));
+    else if (e.t === 'stab') { osc('triangle', hz(e.m), t, 0.05, 0.16); osc('sine', hz(e.m) * 2, t, 0.02, 0.1); }
+    else if (e.t === 'shk') noise(t, 0.02, 0.045, 'highpass', 7000);
+    else if (e.t === 'clap') noise(t, 0.06, 0.08, 'bandpass', 1800);
+  };
+}
+function initMusic() {
+  const cfg = SITE.music || {};
+  if (cfg.on === false) return;
+  const vol = cfg.volume ?? 0.5;
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'music-btn';
+  document.body.appendChild(btn);
+  let wanted = localStorage.getItem('ds-music') !== 'off', playing = false, started = false;
+  const label = () => { btn.classList.toggle('on', playing); btn.classList.toggle('wait', wanted && !playing);
+    btn.innerHTML = `<span class="eq"><i></i><i></i><i></i></span><span>배경음악 <b>${playing ? 'ON' : 'OFF'}</b></span>`;
+    btn.setAttribute('aria-label', playing ? '배경음악 끄기' : '배경음악 켜기'); };
+  let engine;
+  if (cfg.file) {
+    const au = new Audio(cfg.file); au.loop = true; au.volume = vol;
+    try { const t = +sessionStorage.getItem('ds-music-t'); if (t) au.currentTime = t; } catch (e) {}
+    setInterval(() => { if (!au.paused) try { sessionStorage.setItem('ds-music-t', au.currentTime); } catch (e) {} }, 1000);
+    engine = { play: () => au.play(), pause: () => au.pause() };
+  } else engine = synthEngine(vol);
+  const start = () => Promise.resolve(engine.play()).then(() => { playing = true; started = true; label(); }).catch(() => {});
+  const stop = () => { engine.pause(); playing = false; label(); };
+  btn.addEventListener('click', () => {
+    if (playing) { wanted = false; localStorage.setItem('ds-music', 'off'); stop(); }
+    else { wanted = true; localStorage.removeItem('ds-music'); start(); }
+  });
+  const firstTouch = e => {
+    if (e.target.closest && e.target.closest('.music-btn')) return;
+    ['pointerdown', 'keydown', 'touchstart'].forEach(k => document.removeEventListener(k, firstTouch, true));
+    if (wanted && !started) start();
+  };
+  ['pointerdown', 'keydown', 'touchstart'].forEach(k => document.addEventListener(k, firstTouch, true));
+  label();
+  if (wanted) start(); // 소리를 허용한 브라우저에서는 바로 재생
+}
+function musicPlaylist() {
+  // 계절 연주곡 → 동광주동심 창작곡 순서. 12월 1~25일은 징글벨도 함께
+  const k = SEASON.season, xmas = SEASON.between(1201, 1225);
+  const order = xmas ? [['jingle', 0], [k, 0], ['dongsim', 0], ['jingle', 2]] : [[k, 0], ['dongsim', 0], [k, 2]];
+  return order.map(([k, tr]) => buildSong(SONGS[k], tr));
+}
+function synthEngine(vol) {
+  const list = musicPlaylist();
+  let ctx, bus, voice, si = 0, song, t0 = 0, spb = 0.5, ei = 0, timer;
+  try { const s = JSON.parse(sessionStorage.getItem('ds-music-pos') || 'null'); if (s && s.i < list.length) si = s.i; } catch (e) {}
+  const begin = (i, from = 0) => { si = i; song = list[i]; spb = 60 / song.bpm; t0 = ctx.currentTime + 0.15 - from * spb; ei = song.ev.findIndex(e => e.b >= from); if (ei < 0) ei = song.ev.length; };
+  const tick = () => {
+    const now = ctx.currentTime, ahead = now + (document.hidden ? 1.6 : 0.35);
+    while (ei < song.ev.length && t0 + song.ev[ei].b * spb < ahead) { const e = song.ev[ei++]; voice(e, Math.max(now, t0 + e.b * spb), spb); }
+    if (t0 + song.total * spb < now) begin((si + 1) % list.length, 0);
+    try { sessionStorage.setItem('ds-music-pos', JSON.stringify({ i: si, b: (now - t0) / spb })); } catch (e) {}
+  };
+  const setup = () => {
+    const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC();
+    const master = ctx.createGain(); master.gain.value = vol * 0.9;
+    const comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
+    bus = ctx.createGain(); bus.connect(master);
+    const dl = ctx.createDelay(), fb = ctx.createGain(), wet = ctx.createGain();
+    dl.delayTime.value = 0.24; fb.gain.value = 0.15; wet.gain.value = 0.1;
+    bus.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(master);
+    voice = musicVoice(ctx, bus);
+    let from = 0; try { const s = JSON.parse(sessionStorage.getItem('ds-music-pos') || 'null'); if (s && s.i === si && s.b > 0) from = s.b; } catch (e) {}
+    begin(si, from);
+  };
+  return {
+    play() {
+      if (!ctx) setup();
+      return ctx.resume().then(() => {
+        if (ctx.state !== 'running') throw new Error('blocked');
+        if (!timer) timer = setInterval(tick, 60);
+        tick();
+      });
+    },
+    pause() { if (timer) { clearInterval(timer); timer = null; } if (ctx) ctx.suspend(); },
+  };
+}
+
+applySeason(); // 로고 아이콘은 각 페이지 <head>에 직접 적혀 있습니다
+renderHeader();
+renderContactBand();
+renderFooter();
+renderProgramBits();
+renderEvents();
+renderCostume();
+fillContactSlots();
+bindUI();
+bindViewer();
+bindAsk();
+bindMaterials();
+initMusic();
+// 주소 끝 #이름 으로 들어오면, 나중에 그려지는 칸(예: events.html#igloo)으로 이동
+if (location.hash.length > 1) {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target) setTimeout(() => { target.classList.add('in'); window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 110, behavior: 'instant' }); }, 350);
+}
+
+/* 페이지 안 바로가기: 지금 보고 있는 칸 표시, 상단 메뉴 높이 맞추기 */
+(function () {
+  const bar = document.querySelector('.jump-bar'); if (!bar) return;
+  const top = document.querySelector('.top');
+  const fit = () => { if (top) document.documentElement.style.setProperty('--top-h', top.offsetHeight + 'px'); };
+  fit(); addEventListener('resize', fit);
+  const links = [...bar.querySelectorAll('a[href^="#"]')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const mark = () => {
+    const y = bar.getBoundingClientRect().bottom + 40; let cur = null;
+    secs.forEach(s => { if (s.getBoundingClientRect().top <= y) cur = s; });
+    links.forEach(a => a.classList.toggle('on', !!cur && a.getAttribute('href') === '#' + cur.id));
+  };
+  addEventListener('scroll', mark, { passive: true }); mark();
+})();
