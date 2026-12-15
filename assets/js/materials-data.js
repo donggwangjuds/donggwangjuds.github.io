@@ -22,7 +22,7 @@ const PROGRAM_MATERIALS = {
       { t: '이야기모자 책 놀이 연간 계획안', f: MD + 'iyagimoja/iyagimoja-plan.pdf' },
       { t: '이야기모자 연간 도서목록', f: MD + 'iyagimoja/iyagimoja-booklist.pdf' },
     ],
-    video: [{ t: '이야기모자 + 젤리아이 영상', f: MD + 'iyagimoja/iyagimoja-video.mp4' }],
+    video: [{ t: '이야기모자 + 젤리아이 영상', yt: '_GPwaWyBKaY' }],
   },
   '책보플러스': {
     site: KIZMEDU,
@@ -110,7 +110,7 @@ const PROGRAM_MATERIALS = {
     catalog: [{ t: '2026 매쓰캥거루 소개', f: MD + 'math-kangaroo/math-kangaroo-intro.pdf' }],
     leaflet: [{ t: '매쓰캥거루 리플렛', pages: [1, 2].map(p => MD + `math-kangaroo/math-kangaroo-leaflet-p${p}.jpg`) }],
     plan: [5, 6, 7].map(n => ({ t: `매쓰캥거루 ${n}세 연간 계획안`, f: MD + `math-kangaroo/math-kangaroo-plan${n}.pdf` })),
-    video: [{ t: '매쓰캥거루 소개 영상 (1분 30초)', f: MD + 'math-kangaroo/math-kangaroo-video.mp4' }],
+    video: [{ t: '매쓰캥거루 소개 영상 (1분 30초)', yt: '_KdqUuQSdoA' }],
   },
   '플레이콩': {
     site: KIZMEDU,
