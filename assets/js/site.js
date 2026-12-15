@@ -445,7 +445,7 @@ function renderCostume() {
   box.innerHTML = `
     <div class="filters"><button class="on" data-c="all">전체 보기</button>${COSTUME.map((c, i) => `<button data-c="${i}">${String(i + 1).padStart(2, '0')} ${c.name}</button>`).join('')}</div>
     <div class="cos-grid">
-      <button class="cos" data-c="cover" data-zoom="${pg(1)}" data-group="costume" data-cap="2025 동광주동심 무대의상"><img src="${pg(1)}" alt="카탈로그 표지" loading="lazy"><span>표지</span></button>
+      <button class="cos" data-c="cover" data-zoom="${pg(1)}" data-group="costume" data-cap="동광주동심 무대의상"><img src="${pg(1)}" alt="카탈로그 표지" loading="lazy"><span>표지</span></button>
       ${COSTUME.map((c, i) => range(c.pages).map(n => `<button class="cos" data-c="${i}" data-zoom="${pg(n)}" data-group="costume" data-cap="${c.name} · ${n}쪽"><img src="${pg(n)}" alt="${c.name}" loading="lazy"><span>${c.name}</span></button>`).join('')).join('')}
     </div>`;
   box.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {

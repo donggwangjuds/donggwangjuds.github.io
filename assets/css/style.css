@@ -590,7 +590,7 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.3;margin:8px 0 12px;letter-spa
 .jump-bar .j1:hover,.jump-bar .j1.on{border-color:var(--coral);background:#fff8f5}
 .jump-bar .j2:hover,.jump-bar .j2.on{border-color:var(--teal);background:#f4fbf8}
 .jump-bar .j3:hover,.jump-bar .j3.on{border-color:var(--violet);background:#f8f5fe}
-#play,#sense,#costume{scroll-margin-top:170px}
+#play,#sense,#costume,#join,#edu,#invite{scroll-margin-top:170px}
 @media (max-width:640px){
   .jump-bar{top:var(--top-h,64px)}
   .jump-bar .wrap{gap:6px;padding-top:8px;padding-bottom:8px}
@@ -598,7 +598,7 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.3;margin:8px 0 12px;letter-spa
   .jump-bar .ic{width:32px;height:32px;font-size:18px;border-radius:10px}
   .jump-bar b{font-size:13px;line-height:1.25;word-break:keep-all}
   .jump-bar small{display:none}
-  #play,#sense,#costume{scroll-margin-top:150px}
+  #play,#sense,#costume,#join,#edu,#invite{scroll-margin-top:150px}
 }
 
 /* 2026-12-14 메인 바로가기: 그림 아래 흰 칸에 글씨 (글씨가 그림에 묻히지 않게, 색은 최소로) */
