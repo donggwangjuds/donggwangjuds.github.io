@@ -303,13 +303,23 @@ function applySeason() {
   document.querySelectorAll('.hero .season').forEach(el => { el.innerHTML = `<b>${esc(S.greetEn)}</b> ${esc(S.greetKo)}`; });
   document.body.dataset.season = S.season;
   const box = document.querySelector('[data-notices]');
-  if (box) box.innerHTML = seasonNotices().map(n => `
-      <div class="notice rv ${n.c}">
-        <span class="tag">${n.tag}</span>
+  if (box) {
+    // 바로가기 문구: "○○ 알아보러 가기"처럼 짧고 분명하게
+    const GO = { 'programs.html#reading': '2027 신규 프로그램 알아보러 가기', 'programs.html': `${S.schoolYear}학년도 프로그램 알아보러 가기`, 'events.html#market': '옛장터 시장놀이 알아보러 가기', 'events.html#igloo': '이글루 겨울놀이 알아보러 가기', 'events.html#garden': '가드닝 꽃심기 알아보러 가기', 'events.html#sea': '바다여행 물놀이 알아보러 가기', 'events.html#camping': '감성 캠핑 알아보러 가기', 'events.html#costume': '발표회·졸업식 의상 알아보러 가기', 'support.html': '원복·가방·교재교구 알아보러 가기', 'parent-education.html': '부모참여·초청 행사 알아보러 가기', 'contact.html': '상담 문의하러 가기' };
+    box.innerHTML = seasonNotices().map((n, i) => {
+      const sp = n.tag.indexOf(' '); const ic = n.tag.slice(0, sp); const tg = n.tag.slice(sp + 1);
+      const go = GO[n.href] || `${tg} 알아보러 가기`;
+      return `
+      <a class="notice rv ${n.c}${i === 0 ? ' first' : ''}" href="${n.href}">
+        <span class="ic">${ic}</span>
+        <span class="tag">${esc(tg)}</span>
         <h3>${esc(n.title)}</h3>
         <p>${esc(n.text)}</p>
-        <a class="more" href="${n.href}">${n.more} →</a>
-      </div>`).join('');
+        <span class="more">${n.more} →</span>
+        <span class="go"><b>${esc(go)}</b><i>→</i></span>
+      </a>`;
+    }).join('');
+  }
 }
 
 /* ---------- 파비콘(브라우저 탭 아이콘) ---------- */
