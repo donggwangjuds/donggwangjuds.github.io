@@ -295,7 +295,7 @@ function seasonNotices() {
   add(S.season === 'autumn' ? 80 : 20, { c: 'all', tag: '🏕 사계절 추천 행사', title: '룰루랄라 감성 캠핑', text: '우쿨렐레 선율, 바비큐 파티, 낚시터 체험까지. 계절 상관없이 즐기는 캠핑 놀이예요.', href: 'events.html#camping', more: '감성 캠핑 보기' });
   // 아이쿡 월별 주문 안내: 아래 ICOOK_ORDERS 에서 오늘 날짜에 맞는 달이 자동으로 나옵니다
   const io = icookOrderNow();
-  if (io) add(88, { c: 'cook', tag: '🍳 아이쿡 주문 안내', title: `${io.m} 아이쿡 요리 주문 안내`, text: `${io.menu}. 행사일 2주 전 월·화에 주문해 주세요.`, href: 'programs.html#cooking', zoom: io.img, go: `${io.m} 아이쿡 주문 안내 알아보러 가기`, more: '주문 안내 보기' });
+  if (io) add(88, { c: 'cook', tag: '🍳 아이쿡 주문 안내', title: `${io.m} 아이쿡 요리 주문 안내`, text: `${io.menu}. 행사일 2주 전 월·화에 주문해 주세요.`, href: 'programs.html#cooking', zoom: io.img, go: `${io.m} 요리활동 아이쿡 주문 안내 알아보러 가기`, more: '주문 안내 보기' });
   add(b(101, 310) ? 82 : b(1201, 1231) ? 70 : 0, { c: '', tag: '🎒 새 학기 준비', title: '원복·가방·교재교구 주문', text: '3월 입학 일정에 맞춰 원복과 가방, 교재교구를 미리 준비하세요.', href: 'support.html', more: '원운영상품 보기' });
   add(b(1101, 1220) ? 77 : b(410, 505) ? 84 : b(115, 220) ? 60 : 0, { c: 'gift', tag: b(1101, 1220) ? '🎄 크리스마스 선물' : b(410, 505) ? '🎁 어린이날 선물' : '🎓 졸업·수료 선물', title: '동광주동심 추천 선물', text: '아이들이 좋아하는 선물을 미리 준비해 보세요. 가격과 수량은 편하게 문의해 주세요.', href: 'support.html#gifts', more: '추천 선물 보기' });
   add(b(415, 531) && 79, { c: 'family', tag: '👨‍👩‍👧 가정의 달', title: '부모참여·초청 행사', text: '가정의 달, 부모님과 아이가 함께 웃는 시간을 준비해 드려요.', href: 'parent-education.html', more: '부모교육행사 보기' });
