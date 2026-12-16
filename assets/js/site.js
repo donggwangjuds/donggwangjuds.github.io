@@ -297,7 +297,7 @@ function seasonNotices() {
   const io = icookOrderNow();
   if (io) add(88, { c: 'cook', tag: '🍳 아이쿡 주문 안내', title: `${io.m} 아이쿡 요리 주문 안내`, text: `${io.menu}. 행사일 2주 전 월·화에 주문해 주세요.`, href: 'programs.html#cooking', zoom: io.img, go: `${io.m} 요리활동 아이쿡 주문 안내 알아보러 가기`, more: '주문 안내 보기' });
   // 교구 주문 (두손아이 쇼핑몰, 새 창)
-  add(87, { c: 'tools', tag: '🧩 교구 주문', title: '한 해 마무리·새 학기 준비, 교구 주문', text: '한 해 마무리부터 새 학기 교실 준비까지, 두손아이 쇼핑몰에서 교재·교구를 한 번에 주문하세요.', href: 'https://dooson-i.com/', ext: true, go: '한 해 마무리·새 학기 준비, 교구 주문하기', more: '두손아이 바로가기' });
+  add(87, { c: 'tools', tag: '🧩 교구 주문', title: '한 해 마무리·새 학기 준비, 교구 주문', text: '한 해 마무리부터 새 학기 교실 준비까지, 두손아이 쇼핑몰에서 교재·교구를 한 번에 주문하세요.', href: 'support.html#dooson', order: true, go: '한 해 마무리·새 학기 준비, 교구 주문하기', more: '두손아이 바로가기' });
   add(b(101, 310) ? 82 : b(1201, 1231) ? 70 : 0, { c: '', tag: '🎒 새 학기 준비', title: '원복·가방·교재교구 주문', text: '3월 입학 일정에 맞춰 원복과 가방, 교재교구를 미리 준비하세요.', href: 'support.html', more: '원운영상품 보기' });
   add(b(410, 505) ? 84 : b(115, 220) ? 60 : 0, { c: 'gift', tag: b(410, 505) ? '🎁 어린이날 선물' : '🎓 졸업·수료 선물', title: '동광주동심 추천 선물', text: '아이들이 좋아하는 선물을 미리 준비해 보세요. 가격과 수량은 편하게 문의해 주세요.', href: 'support.html#gifts', more: '추천 선물 보기' });
   add(b(415, 531) && 79, { c: 'family', tag: '👨‍👩‍👧 가정의 달', title: '부모참여·초청 행사', text: '가정의 달, 부모님과 아이가 함께 웃는 시간을 준비해 드려요.', href: 'parent-education.html', more: '부모교육행사 보기' });
@@ -326,7 +326,7 @@ function applySeason() {
       const sp = n.tag.indexOf(' '); const ic = n.tag.slice(0, sp); const tg = n.tag.slice(sp + 1);
       const go = n.go || GO[n.href] || `${tg} 알아보러 가기`;
       return `
-      <a class="notice rv ${n.c}${i === 0 ? ' first' : ''}" href="${n.href}"${n.ext ? ' target="_blank" rel="noopener"' : ''}${n.zoom ? ` data-zoom="${n.zoom}" data-cap="${esc(n.title)}"` : ''}>
+      <a class="notice rv ${n.c}${i === 0 ? ' first' : ''}" href="${n.href}"${n.ext ? ' target="_blank" rel="noopener"' : ''}${n.order ? ' data-tool-order' : ''}${n.zoom ? ` data-zoom="${n.zoom}" data-cap="${esc(n.title)}"` : ''}>
         <span class="ic">${ic}</span>
         <span class="tag">${esc(tg)}</span>
         <h3>${esc(n.title)}</h3>
@@ -338,6 +338,69 @@ function applySeason() {
   }
 }
 
+/* ---------- 교구 주문 요청서 ----------
+   두손아이에서 품목을 고른 뒤, 그 목록을 담당자에게 보내는 창입니다.
+   (두손아이에서 바로 결제하지 않고 동광주동심을 통해 주문하도록 안내) */
+const DOOSON_URL = 'https://dooson-i.com/';
+function openToolOrder() {
+  const touch = window.matchMedia('(pointer:coarse)').matches;
+  const opts = (SITE.staff || []).map((s, i) => `<option value="${i}">${esc(s.name)} ${esc(s.role)} (${esc(s.tel)})</option>`).join('');
+  window.dsViewer.panel(`<div class="to-pop"><h4>🧩 교구 주문 요청</h4>
+    <p class="vp-note">교구 주문은 <b>동광주동심 담당자를 통해</b> 진행돼요. 두손아이 쇼핑몰에서 품목을 골라 보내 주시면, 확인 후 주문을 도와드립니다.</p>
+    <ol class="to-steps">
+      <li><b>품목 고르기</b><span>두손아이에서 원하시는 교구의 상품번호(예: DS279112)와 이름, 수량을 적어 두세요.</span><a class="to-mall" href="${DOOSON_URL}" target="_blank" rel="noopener">두손아이 쇼핑몰 열기 ↗</a></li>
+      <li><b>담당자에게 보내기</b><span>아래 요청서에 품목을 적어 담당자에게 보내 주세요.</span></li>
+      <li><b>확인 후 주문</b><span>담당자가 품목과 가격을 확인해 연락드리고 주문을 진행해요.</span></li>
+    </ol>
+    <p class="to-warn">쇼핑몰에서 바로 결제하지 마시고, 고르신 품목을 담당자에게 먼저 보내 주세요.</p>
+    <form class="to-form">
+      <label>원 이름<input name="org" placeholder="예) 햇살어린이집" autocomplete="organization"></label>
+      <label>연락처<input name="tel" placeholder="예) 010-0000-0000" inputmode="tel" autocomplete="tel"></label>
+      <label>품목 (상품번호 · 이름 · 수량)<textarea name="items" rows="4" placeholder="예) DS279112 우리반이야기놀이종합세트 1개&#10;DS227184 젤리듀젤리블록스어드밴스200p 2개"></textarea></label>
+      <label>받을 담당자<select name="who"><option value="">평소 연락하시는 담당자를 골라 주세요</option>${opts}</select></label>
+      <p class="to-err" hidden></p>
+      <div class="to-btns">
+        ${touch ? '<button type="button" data-send="sms" class="to-main">✉️ 문자로 보내기</button>' : ''}
+        <button type="button" data-send="copy"${touch ? '' : ' class="to-main"'}>📋 내용 복사 (카톡에 붙여 넣기)</button>
+        <button type="button" data-send="mail">📧 메일로 보내기</button>
+      </div>
+      <p class="to-ok" hidden></p>
+    </form></div>`, el => {
+    const f = el.querySelector('form'), err = el.querySelector('.to-err'), ok = el.querySelector('.to-ok');
+    const msg = () => {
+      const v = n => f.elements[n].value.trim();
+      return `[교구 주문 요청]\n원 이름: ${v('org') || '-'}\n연락처: ${v('tel') || '-'}\n품목:\n${v('items')}\n\n(동광주동심 홈페이지에서 보냄)`;
+    };
+    el.addEventListener('click', e => {
+      const b = e.target.closest('[data-send]'); if (!b) return;
+      err.hidden = true; ok.hidden = true;
+      if (!f.elements.items.value.trim()) { err.textContent = '품목을 적어 주세요.'; err.hidden = false; f.elements.items.focus(); return; }
+      const s = (SITE.staff || [])[f.elements.who.value];
+      const kind = b.dataset.send, body = msg();
+      if (kind === 'sms') {
+        if (!s) { err.textContent = '받을 담당자를 골라 주세요.'; err.hidden = false; f.elements.who.focus(); return; }
+        location.href = `sms:${s.tel.replace(/[^0-9]/g, '')}?&body=${encodeURIComponent(body)}`;
+      } else if (kind === 'copy') {
+        const done = () => { ok.textContent = `복사했어요. ${s ? s.name + ' ' + s.role + '님' : '담당자'} 카카오톡 대화창에 붙여 넣어 보내 주세요.`; ok.hidden = false; };
+        (navigator.clipboard ? navigator.clipboard.writeText(body) : Promise.reject()).then(done).catch(() => {
+          const ta = document.createElement('textarea'); ta.value = body; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch (x) { err.textContent = '복사가 안 돼요. 문자나 메일로 보내 주세요.'; err.hidden = false; }
+          ta.remove();
+        });
+      } else {
+        const subj = `[교구 주문 요청] ${f.elements.org.value.trim()}${s ? ' (' + s.name + ' ' + s.role + ' 담당)' : ''}`;
+        location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+      }
+    });
+  });
+}
+function bindToolOrder() {
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-tool-order]'); if (!a) return;
+    e.preventDefault(); e.stopPropagation();
+    openToolOrder();
+  }, true);
+}
 /* ---------- 첫 화면 팝업: 이번 달 아이쿡 주문 안내 ----------
    '일주일간 보지 않기'를 누르면 7일 동안 안 뜹니다.
    다음 달 안내로 바뀌면(ICOOK_ORDERS) 다시 뜹니다. */
@@ -851,6 +914,7 @@ bindUI();
 bindViewer();
 bindAsk();
 bindMaterials();
+bindToolOrder();
 icookPopup();
 initMusic();
 // 주소 끝 #이름 으로 들어오면, 나중에 그려지는 칸(예: events.html#igloo)으로 이동
