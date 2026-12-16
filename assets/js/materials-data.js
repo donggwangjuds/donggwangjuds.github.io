@@ -189,10 +189,9 @@ const PROGRAM_MATERIALS = {
     video: [{ t: '누리나래 OT 영상', yt: 'we-n4Dj607s' }],
   },
   '아이쿡': {
-    labels: { catalog: '요리활동 안내', leaflet: '월별 메뉴' },
+    labels: { catalog: '요리활동 안내', leaflet: '2027년 3월~ 월별 메뉴' },
     catalog: [
       { t: '2027 아이쿡 요리활동 안내', pages: [1, 2, 3, 4].map(n => MD + `icook/icook-2027-guide-${n}.jpg`) },
-      { t: '1월 아이쿡 주문 안내 (요리활동 일정)', pages: [MD + 'icook/icook-2027-01-order.jpg'] },
     ],
     leaflet: [{ t: '2027 아이쿡 월별 메뉴 (3월~2월)', pages: [1, 2, 3, 4].map(n => MD + `icook/icook-2027-menu-${n}.jpg`) }],
   },

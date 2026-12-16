@@ -221,6 +221,18 @@ const TODAY = (() => {
   const d = q ? new Date(q + 'T12:00:00') : new Date();
   return isNaN(d) ? new Date() : d;
 })();
+/* ---------- 아이쿡 월별 주문 안내 ----------
+   매달 새 주문 안내표가 나오면 한 줄 추가하세요.
+   from: 이 날부터 첫 화면·아이쿡 카드에 이 달 안내가 보입니다 (다음 달 줄의 from 전날까지)
+   to  : 이 날이 지나면 안내를 숨깁니다 (다음 달 안내가 아직 없을 때 대비) */
+const ICOOK_ORDERS = [
+  { m: '1월', from: '2026-12-01', to: '2027-01-31', img: 'assets/docs/icook/icook-2027-01-order.jpg', menu: '버섯 잡채 밀전병, 꿀떡 당고, 스틱 강정, 부엉이 라이스 칩' },
+  { m: '2월', from: '2027-01-13', to: '2027-02-28', img: 'assets/docs/icook/icook-2027-02-order.jpg', menu: '동글 찹떡 경단, 약과 샌드, 라이스페이퍼 만두, 프레첼 초콜릿' },
+];
+function icookOrderNow() {
+  const t = `${TODAY.getFullYear()}-${String(TODAY.getMonth() + 1).padStart(2, '0')}-${String(TODAY.getDate()).padStart(2, '0')}`;
+  return ICOOK_ORDERS.filter(o => o.from <= t && t <= o.to).pop() || null;
+}
 const SEASON = (() => {
   const d = TODAY, y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate(), md = m * 100 + day;
   const t0 = Date.UTC(y, m - 1, day);
@@ -281,8 +293,9 @@ function seasonNotices() {
   add(b(301, 531) ? 85 : b(601, 731) ? 74 : 0, { c: 'spring', tag: '🌷 봄·여름 추천 행사', title: '가드닝 꽃심기 체험', text: '꽃 심기, 딸기 따기, 튤립 포토존까지. 우리 원만의 꽃밭을 만들어 보세요.', href: 'events.html#garden', more: '가드닝 행사 보기' });
   add(b(601, 831) && 86, { c: 'summer', tag: '🌊 여름 추천 행사', title: '바다여행 물놀이 체험', text: '해저터널을 지나 바닷속으로! 물 없이 즐기는 시원한 물놀이 체험이에요.', href: 'events.html#sea', more: '바다여행 행사 보기' });
   add(S.season === 'autumn' ? 80 : 20, { c: 'all', tag: '🏕 사계절 추천 행사', title: '룰루랄라 감성 캠핑', text: '우쿨렐레 선율, 바비큐 파티, 낚시터 체험까지. 계절 상관없이 즐기는 캠핑 놀이예요.', href: 'events.html#camping', more: '감성 캠핑 보기' });
-  // 아이쿡 월별 주문 안내 (달이 바뀌면 그림 파일과 날짜만 새로 바꾸면 됩니다)
-  add(inRange('2026-12-01', '2027-01-31') && 88, { c: 'cook', tag: '🍳 아이쿡 주문 안내', title: '1월 아이쿡 요리 주문 안내', text: '버섯 잡채 밀전병, 꿀떡 당고, 스틱 강정, 부엉이 라이스 칩. 행사일 2주 전 월·화에 주문해 주세요.', href: 'programs.html#cooking', zoom: 'assets/docs/icook/icook-2027-01-order.jpg', go: '1월 아이쿡 주문 안내 알아보러 가기', more: '주문 안내 보기' });
+  // 아이쿡 월별 주문 안내: 아래 ICOOK_ORDERS 에서 오늘 날짜에 맞는 달이 자동으로 나옵니다
+  const io = icookOrderNow();
+  if (io) add(88, { c: 'cook', tag: '🍳 아이쿡 주문 안내', title: `${io.m} 아이쿡 요리 주문 안내`, text: `${io.menu}. 행사일 2주 전 월·화에 주문해 주세요.`, href: 'programs.html#cooking', zoom: io.img, go: `${io.m} 아이쿡 주문 안내 알아보러 가기`, more: '주문 안내 보기' });
   add(b(101, 310) ? 82 : b(1201, 1231) ? 70 : 0, { c: '', tag: '🎒 새 학기 준비', title: '원복·가방·교재교구 주문', text: '3월 입학 일정에 맞춰 원복과 가방, 교재교구를 미리 준비하세요.', href: 'support.html', more: '원운영상품 보기' });
   add(b(1101, 1220) ? 77 : b(410, 505) ? 84 : b(115, 220) ? 60 : 0, { c: 'gift', tag: b(1101, 1220) ? '🎄 크리스마스 선물' : b(410, 505) ? '🎁 어린이날 선물' : '🎓 졸업·수료 선물', title: '동광주동심 추천 선물', text: '아이들이 좋아하는 선물을 미리 준비해 보세요. 가격과 수량은 편하게 문의해 주세요.', href: 'support.html#gifts', more: '추천 선물 보기' });
   add(b(415, 531) && 79, { c: 'family', tag: '👨‍👩‍👧 가정의 달', title: '부모참여·초청 행사', text: '가정의 달, 부모님과 아이가 함께 웃는 시간을 준비해 드려요.', href: 'parent-education.html', more: '부모교육행사 보기' });
@@ -468,9 +481,16 @@ function renderCostume() {
 
 /* ---------- 프로그램 자료 (카탈로그 · 리플렛 · 연간계획안 · 영상 · 사이트) ---------- */
 const MAT_TYPES = [
-  ['catalog', '📘', '카탈로그'], ['leaflet', '📄', '리플렛'], ['plan', '🔒', '연간계획안'], ['video', '▶', '홍보영상'],
+  ['order', '🗓', '주문 안내'], ['catalog', '📘', '카탈로그'], ['leaflet', '📄', '리플렛'], ['plan', '🔒', '연간계획안'], ['video', '▶', '홍보영상'],
 ];
-function matOf(name) { return (typeof PROGRAM_MATERIALS !== 'undefined' && PROGRAM_MATERIALS[name]) || null; }
+// 아이쿡 카드에 이번 달 주문 안내 버튼을 따로 붙임
+(function () {
+  if (typeof PROGRAM_MATERIALS === 'undefined' || !PROGRAM_MATERIALS['아이쿡']) return;
+  const o = icookOrderNow(); if (!o) return;
+  const m = PROGRAM_MATERIALS['아이쿡'];
+  m.order = [{ t: `${o.m} 아이쿡 주문 안내 (요리활동 일정)`, pages: [o.img] }];
+  m.labels = Object.assign({}, m.labels, { order: `${o.m} 주문 안내` });
+})();function matOf(name) { return (typeof PROGRAM_MATERIALS !== 'undefined' && PROGRAM_MATERIALS[name]) || null; }
 function matChips(name, withSite = true) {
   const m = matOf(name); if (!m) return '';
   const chips = MAT_TYPES.filter(([k]) => m[k] && m[k].length)
