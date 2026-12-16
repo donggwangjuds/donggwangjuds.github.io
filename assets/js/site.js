@@ -75,7 +75,7 @@ function renderContactBand() {
           <p class="lead">프로그램 도입, 원내·부모 행사, 원복·가방·교재교구까지 편하게 물어보세요.</p>
           <div class="btns">
             <a class="btn btn-navy" href="contact.html">상담 안내 보기</a>
-            <a class="btn btn-kakao" href="${SITE.kakao}" target="_blank" rel="noopener"><b class="k-ico">💬</b> 카카오톡 채널 상담</a>
+            <a class="btn btn-kakao" data-ask href="contact.html"><b class="k-ico">💬</b> 담당자 카톡·전화 상담</a>
           </div>
         </div>
         <div class="tel-list">
@@ -132,7 +132,7 @@ function renderFooter() {
         <a href="contact.html"><i>☎️</i>상담 문의</a>
       </div>
       <div class="mm-foot">
-        <a class="btn btn-kakao" href="${SITE.kakao}" target="_blank" rel="noopener">카카오톡 상담</a>
+        <a class="btn btn-kakao" data-ask href="contact.html">💬 담당자 상담</a>
         <a class="btn btn-navy" href="${telHref(SITE.office)}">사무실 ${SITE.office}</a>
       </div>
     </div>
@@ -140,7 +140,7 @@ function renderFooter() {
 }
 
 function fillContactSlots() {
-  document.querySelectorAll('[data-kakao]').forEach(a => { a.href = SITE.kakao; a.target = '_blank'; a.rel = 'noopener'; });
+  document.querySelectorAll('[data-kakao]').forEach(a => { a.href = 'contact.html'; a.removeAttribute('target'); });
   document.querySelectorAll('[data-office]').forEach(a => { a.href = telHref(SITE.office); if (!a.textContent.trim()) a.textContent = SITE.office; });
   const staffBox = document.querySelector('[data-staff-cards]');
   if (staffBox) {
@@ -526,28 +526,27 @@ function openMat(kind, name) {
     el.querySelectorAll('[data-mi]').forEach(b => b.addEventListener('click', () => openMatItem(items[+b.dataset.mi], kind, items)));
   });
 }
-/* ---------- 문의 창: '문의' 버튼을 누르면 카카오톡 + 담당자 4명 연락처가 뜨는 창 ---------- */
+/* ---------- 문의 창: 상담·문의 버튼을 누르면 담당자 4명 연락처(전화·문자)가 뜨는 창 ---------- */
 function openAsk(title) {
-  const staff = (SITE.staff || []).map(s => `<li class="c-${s.color}"><span><small>${esc(s.role)}</small> ${esc(s.name)}</span><a href="${telHref(s.tel)}">📞 ${esc(s.tel)}</a></li>`).join('');
-  window.dsViewer.panel(`<div class="ask-pop"><h4>${esc(title || '문의하기')}</h4><p class="vp-note">편한 방법으로 연락 주세요. 담당자가 빠르게 안내해 드립니다.</p>
-    <a class="btn btn-kakao ask-kakao" href="${SITE.kakao}" target="_blank" rel="noopener">💬 카카오톡으로 문의하기</a>
-    <p class="ask-sub">전화로 문의하기</p><ul class="vp-ask">${staff}</ul>
+  const staff = (SITE.staff || []).map(s => `<li class="c-${s.color}"><span><small>${esc(s.role)}</small> ${esc(s.name)}<em>${esc(s.tel)}</em></span><span class="ask-btns"><a href="${telHref(s.tel)}">📞 전화</a><a href="sms:${s.tel.replace(/[^0-9]/g, '')}">✉️ 문자</a></span></li>`).join('');
+  window.dsViewer.panel(`<div class="ask-pop"><h4>${esc(title || '담당자 상담')}</h4><p class="vp-note">담당자에게 직접 전화나 문자, 카카오톡으로 연락 주세요. 빠르게 안내해 드립니다.</p>
+    <ul class="vp-ask">${staff}</ul>
+    <p class="ask-tip">💬 카카오톡 상담은 담당자 번호를 휴대폰에 저장하신 뒤 메시지를 보내 주세요.</p>
     <p class="ask-office">사무실 <a href="${telHref(SITE.office)}">${esc(SITE.office)}</a></p></div>`);
-}
-function bindAsk() {
+}function bindAsk() {
   const clean = t => t.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, '').replace(/\s+/g, ' ').trim();
   document.addEventListener('click', e => {
     const a = e.target.closest('a,button');
     if (!a || a.closest('.vpanel')) return;
     const label = clean(a.textContent || '');
-    // '문의'라고 적힌 짧은 버튼만 (공식 채널 카드처럼 긴 칸은 카카오톡으로 바로 이동)
-    const isAsk = a.hasAttribute('data-ask') || (label.includes('문의') && label.length <= 12 && (a.hasAttribute('data-kakao') || /(^|\/)contact\.html$/.test(a.getAttribute('href') || '')));
+    // 상담 버튼(data-ask, data-kakao)과 '문의'라고 적힌 짧은 버튼은 담당자 연락처 창을 띄움
+    const isAsk = a.hasAttribute('data-ask') || a.hasAttribute('data-kakao') || (label.includes('문의') && label.length <= 12 && /(^|\/)contact\.html$/.test(a.getAttribute('href') || ''));
     if (!isAsk) return;
     e.preventDefault();
     // 어떤 항목의 문의인지 제목에 보여 주기
     const item = a.closest('.pg-item, .gift-card, .ev-card, .card');
     const name = item && item.querySelector('b, h4, h3');
-    const title = name ? `${clean(name.textContent)} 문의` : (label.length <= 12 ? label : '문의하기');
+    const title = name && !a.classList.contains('chcard') ? `${clean(name.textContent)} 문의` : (label.includes('문의') && label.length <= 12 ? label : '담당자 상담');
     document.querySelector('[data-close-menu]')?.click();
     openAsk(title);
   }, true);
