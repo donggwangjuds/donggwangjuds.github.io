@@ -296,8 +296,10 @@ function seasonNotices() {
   // 아이쿡 월별 주문 안내: 아래 ICOOK_ORDERS 에서 오늘 날짜에 맞는 달이 자동으로 나옵니다
   const io = icookOrderNow();
   if (io) add(88, { c: 'cook', tag: '🍳 아이쿡 주문 안내', title: `${io.m} 아이쿡 요리 주문 안내`, text: `${io.menu}. 행사일 2주 전 월·화에 주문해 주세요.`, href: 'programs.html#cooking', zoom: io.img, go: `${io.m} 요리활동 아이쿡 주문 안내 알아보러 가기`, more: '주문 안내 보기' });
+  // 교구 주문 (두손아이 쇼핑몰, 새 창)
+  add(87, { c: 'tools', tag: '🧩 교구 주문', title: '한 해 마무리·새 학기 준비, 교구 주문', text: '한 해 마무리부터 새 학기 교실 준비까지, 두손아이 쇼핑몰에서 교재·교구를 한 번에 주문하세요.', href: 'https://dooson-i.com/', ext: true, go: '한 해 마무리·새 학기 준비, 교구 주문하기', more: '두손아이 바로가기' });
   add(b(101, 310) ? 82 : b(1201, 1231) ? 70 : 0, { c: '', tag: '🎒 새 학기 준비', title: '원복·가방·교재교구 주문', text: '3월 입학 일정에 맞춰 원복과 가방, 교재교구를 미리 준비하세요.', href: 'support.html', more: '원운영상품 보기' });
-  add(b(1101, 1220) ? 77 : b(410, 505) ? 84 : b(115, 220) ? 60 : 0, { c: 'gift', tag: b(1101, 1220) ? '🎄 크리스마스 선물' : b(410, 505) ? '🎁 어린이날 선물' : '🎓 졸업·수료 선물', title: '동광주동심 추천 선물', text: '아이들이 좋아하는 선물을 미리 준비해 보세요. 가격과 수량은 편하게 문의해 주세요.', href: 'support.html#gifts', more: '추천 선물 보기' });
+  add(b(410, 505) ? 84 : b(115, 220) ? 60 : 0, { c: 'gift', tag: b(410, 505) ? '🎁 어린이날 선물' : '🎓 졸업·수료 선물', title: '동광주동심 추천 선물', text: '아이들이 좋아하는 선물을 미리 준비해 보세요. 가격과 수량은 편하게 문의해 주세요.', href: 'support.html#gifts', more: '추천 선물 보기' });
   add(b(415, 531) && 79, { c: 'family', tag: '👨‍👩‍👧 가정의 달', title: '부모참여·초청 행사', text: '가정의 달, 부모님과 아이가 함께 웃는 시간을 준비해 드려요.', href: 'parent-education.html', more: '부모교육행사 보기' });
   add(5, { c: '', tag: '💬 언제든 상담', title: '교육 프로그램 상담', text: '원에 맞는 프로그램과 행사를 담당자가 직접 찾아가 안내해 드려요.', href: 'contact.html', more: '상담 문의하기' });
   return list.sort((a, b2) => b2.p - a.p).slice(0, 4);
@@ -324,7 +326,7 @@ function applySeason() {
       const sp = n.tag.indexOf(' '); const ic = n.tag.slice(0, sp); const tg = n.tag.slice(sp + 1);
       const go = n.go || GO[n.href] || `${tg} 알아보러 가기`;
       return `
-      <a class="notice rv ${n.c}${i === 0 ? ' first' : ''}" href="${n.href}"${n.zoom ? ` data-zoom="${n.zoom}" data-cap="${esc(n.title)}"` : ''}>
+      <a class="notice rv ${n.c}${i === 0 ? ' first' : ''}" href="${n.href}"${n.ext ? ' target="_blank" rel="noopener"' : ''}${n.zoom ? ` data-zoom="${n.zoom}" data-cap="${esc(n.title)}"` : ''}>
         <span class="ic">${ic}</span>
         <span class="tag">${esc(tg)}</span>
         <h3>${esc(n.title)}</h3>
@@ -334,6 +336,32 @@ function applySeason() {
       </a>`;
     }).join('');
   }
+}
+
+/* ---------- 첫 화면 팝업: 이번 달 아이쿡 주문 안내 ----------
+   '일주일간 보지 않기'를 누르면 7일 동안 안 뜹니다.
+   다음 달 안내로 바뀌면(ICOOK_ORDERS) 다시 뜹니다. */
+function icookPopup() {
+  if (here !== 'index.html') return;
+  const io = icookOrderNow(); if (!io) return;
+  const key = 'ds-pop-icook-' + io.from, DAYS = 7;
+  try { if (Date.now() < +(localStorage.getItem(key) || 0)) return; } catch (e) {}
+  const w = document.createElement('div');
+  w.className = 'ds-pop';
+  w.innerHTML = `<div class="ds-pop-box" role="dialog" aria-label="${esc(io.m)} 아이쿡 주문 안내">
+      <div class="ds-pop-head"><span>🍳 ${esc(io.m)} 요리활동</span><b>아이쿡 주문 안내</b></div>
+      <button class="ds-pop-img" data-zoom="${io.img}" data-cap="${esc(io.m)} 아이쿡 주문 안내"><img src="${io.img}" alt="${esc(io.m)} 아이쿡 주문 안내표"></button>
+      <div class="ds-pop-act"><p>그림을 누르면 크게 볼 수 있어요</p><a href="programs.html#cooking">아이쿡 자세히 보기 →</a></div>
+      <div class="ds-pop-foot"><button data-pop-week>일주일간 보지 않기</button><button data-pop-x>닫기 ✕</button></div>
+    </div>`;
+  const close = () => { w.classList.remove('on'); setTimeout(() => w.remove(), 250); };
+  w.addEventListener('click', e => {
+    if (e.target === w || e.target.closest('[data-pop-x]')) close();
+    else if (e.target.closest('[data-pop-week]')) { try { localStorage.setItem(key, String(Date.now() + DAYS * 864e5)); } catch (x) {} close(); }
+    else if (e.target.closest('[data-zoom]')) setTimeout(close, 50);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && w.isConnected) close(); });
+  setTimeout(() => { document.body.appendChild(w); requestAnimationFrame(() => w.classList.add('on')); }, 700);
 }
 
 /* ---------- 파비콘(브라우저 탭 아이콘) ---------- */
@@ -823,6 +851,7 @@ bindUI();
 bindViewer();
 bindAsk();
 bindMaterials();
+icookPopup();
 initMusic();
 // 주소 끝 #이름 으로 들어오면, 나중에 그려지는 칸(예: events.html#igloo)으로 이동
 // 위에 붙어 따라오는 메뉴·배너(상단 메뉴, 프로그램 영역 배너, 행사 바로가기 줄)의 높이를 재서 그만큼 아래에 멈춤

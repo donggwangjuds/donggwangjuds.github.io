@@ -670,3 +670,21 @@ a.notice:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(20,33,61,.
 .ask-pop .vp-ask em{white-space:nowrap}
 @media(max-width:420px){.ask-pop .vp-ask li{padding:10px 10px 10px 12px}.ask-pop .ask-btns{gap:4px}.ask-pop .ask-btns a{padding:6px 8px;font-size:13px}}
 @media(max-width:420px){.staff{padding:18px 14px}.staff em{font-size:15.5px;white-space:nowrap}}
+.notice.tools{--nc:#2f9e5b}
+/* 첫 화면 팝업 */
+.ds-pop{position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .25s}
+.ds-pop.on{opacity:1}
+.ds-pop-box{width:min(420px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35);transform:translateY(12px);transition:transform .25s}
+.ds-pop.on .ds-pop-box{transform:none}
+.ds-pop-head{padding:16px 20px 12px;text-align:center}
+.ds-pop-head span{display:block;font-size:14px;font-weight:800;color:#e8692c}
+.ds-pop-head b{font-size:21px;color:var(--navy)}
+.ds-pop-img{display:block;border:0;padding:0 14px;background:none;cursor:zoom-in;overflow:auto;min-height:0;flex:1}
+.ds-pop-img img{display:block;width:100%;height:auto;border-radius:12px}
+.ds-pop-act{padding:12px 14px 14px}
+.ds-pop-act a{display:block;text-align:center;padding:12px;border-radius:12px;background:#e8692c;color:#fff;font-weight:800;text-decoration:none}
+.ds-pop-foot{display:flex;border-top:1px solid #eceff4;background:#f7f8fa}
+.ds-pop-foot button{flex:1;border:0;background:none;padding:13px 10px;font:inherit;font-size:14px;font-weight:700;color:#4a5568;cursor:pointer}
+.ds-pop-foot button+button{border-left:1px solid #eceff4}
+.ds-pop-foot button:hover{background:#eef0f4}
+.ds-pop-act p{margin:0 0 10px;text-align:center;font-size:13px;color:var(--muted)}
