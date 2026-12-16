@@ -659,3 +659,4 @@ a.notice:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(20,33,61,.
   .notices[data-nv="b"] .notice .go b{font-size:16px}
   .notices[data-nv="b"] .notice .go i{width:32px;height:32px}
 }
+.notice.cook{--nc:#e8692c}

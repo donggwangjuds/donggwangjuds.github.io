@@ -281,7 +281,8 @@ function seasonNotices() {
   add(b(301, 531) ? 85 : b(601, 731) ? 74 : 0, { c: 'spring', tag: '🌷 봄·여름 추천 행사', title: '가드닝 꽃심기 체험', text: '꽃 심기, 딸기 따기, 튤립 포토존까지. 우리 원만의 꽃밭을 만들어 보세요.', href: 'events.html#garden', more: '가드닝 행사 보기' });
   add(b(601, 831) && 86, { c: 'summer', tag: '🌊 여름 추천 행사', title: '바다여행 물놀이 체험', text: '해저터널을 지나 바닷속으로! 물 없이 즐기는 시원한 물놀이 체험이에요.', href: 'events.html#sea', more: '바다여행 행사 보기' });
   add(S.season === 'autumn' ? 80 : 20, { c: 'all', tag: '🏕 사계절 추천 행사', title: '룰루랄라 감성 캠핑', text: '우쿨렐레 선율, 바비큐 파티, 낚시터 체험까지. 계절 상관없이 즐기는 캠핑 놀이예요.', href: 'events.html#camping', more: '감성 캠핑 보기' });
-  add(b(1101, 1231) ? 78 : b(101, 220) ? 76 : 10, { c: '', tag: b(1101, 1231) ? '🎭 발표회 시즌' : b(101, 220) ? '🎓 수료·졸업 시즌' : '👗 무대의상 대여', title: '발표회·졸업식 의상 대여', text: '발표회와 졸업식에 필요한 의상을 대여해 드려요. 카탈로그를 보고 편하게 문의하세요.', href: 'events.html#costume', more: '의상 대여 보기' });
+  // 아이쿡 월별 주문 안내 (달이 바뀌면 그림 파일과 날짜만 새로 바꾸면 됩니다)
+  add(inRange('2026-12-01', '2027-01-31') && 88, { c: 'cook', tag: '🍳 아이쿡 주문 안내', title: '1월 아이쿡 요리 주문 안내', text: '버섯 잡채 밀전병, 꿀떡 당고, 스틱 강정, 부엉이 라이스 칩. 행사일 2주 전 월·화에 주문해 주세요.', href: 'programs.html#cooking', zoom: 'assets/docs/icook/icook-2027-01-order.jpg', go: '1월 아이쿡 주문 안내 알아보러 가기', more: '주문 안내 보기' });
   add(b(101, 310) ? 82 : b(1201, 1231) ? 70 : 0, { c: '', tag: '🎒 새 학기 준비', title: '원복·가방·교재교구 주문', text: '3월 입학 일정에 맞춰 원복과 가방, 교재교구를 미리 준비하세요.', href: 'support.html', more: '원운영상품 보기' });
   add(b(1101, 1220) ? 77 : b(410, 505) ? 84 : b(115, 220) ? 60 : 0, { c: 'gift', tag: b(1101, 1220) ? '🎄 크리스마스 선물' : b(410, 505) ? '🎁 어린이날 선물' : '🎓 졸업·수료 선물', title: '동광주동심 추천 선물', text: '아이들이 좋아하는 선물을 미리 준비해 보세요. 가격과 수량은 편하게 문의해 주세요.', href: 'support.html#gifts', more: '추천 선물 보기' });
   add(b(415, 531) && 79, { c: 'family', tag: '👨‍👩‍👧 가정의 달', title: '부모참여·초청 행사', text: '가정의 달, 부모님과 아이가 함께 웃는 시간을 준비해 드려요.', href: 'parent-education.html', more: '부모교육행사 보기' });
@@ -308,9 +309,9 @@ function applySeason() {
     const GO = { 'programs.html#reading': '2027 신규 프로그램 알아보러 가기', 'programs.html': `${S.schoolYear}학년도 프로그램 알아보러 가기`, 'events.html#market': '옛장터 시장놀이 알아보러 가기', 'events.html#igloo': '이글루 겨울놀이 알아보러 가기', 'events.html#garden': '가드닝 꽃심기 알아보러 가기', 'events.html#sea': '바다여행 물놀이 알아보러 가기', 'events.html#camping': '감성 캠핑 알아보러 가기', 'events.html#costume': '발표회·졸업식 의상 알아보러 가기', 'support.html': '원복·가방·교재교구 알아보러 가기', 'parent-education.html': '부모참여·초청 행사 알아보러 가기', 'contact.html': '상담 문의하러 가기' };
     box.innerHTML = seasonNotices().map((n, i) => {
       const sp = n.tag.indexOf(' '); const ic = n.tag.slice(0, sp); const tg = n.tag.slice(sp + 1);
-      const go = GO[n.href] || `${tg} 알아보러 가기`;
+      const go = n.go || GO[n.href] || `${tg} 알아보러 가기`;
       return `
-      <a class="notice rv ${n.c}${i === 0 ? ' first' : ''}" href="${n.href}">
+      <a class="notice rv ${n.c}${i === 0 ? ' first' : ''}" href="${n.href}"${n.zoom ? ` data-zoom="${n.zoom}" data-cap="${esc(n.title)}"` : ''}>
         <span class="ic">${ic}</span>
         <span class="tag">${esc(tg)}</span>
         <h3>${esc(n.title)}</h3>
@@ -498,7 +499,7 @@ function openMatItem(it, kind, all) {
 }
 function openMat(kind, name) {
   const m = matOf(name); if (!m || !m[kind]) return;
-  const items = m[kind], label = (MAT_TYPES.find(t => t[0] === kind) || [])[2] || '';
+  const items = m[kind], label = (m.labels && m.labels[kind]) || (MAT_TYPES.find(t => t[0] === kind) || [])[2] || '';
   if (kind === 'leaflet') { openMatItem(items[0], kind, items); return; }
   if (items.length === 1 && kind !== 'plan') { openMatItem(items[0], kind, items); return; }
   window.dsViewer.panel(`<h4>${esc(name)} ${label}</h4>${kind === 'plan' ? '<p class="vp-note">연간계획안은 원 운영 참고용 자료입니다.</p>' : ''}<div class="vp-list">${items.map((it, i) => `<button type="button" data-mi="${i}">${it.f && /\.pdf$/i.test(it.f) ? '📑' : kind === 'video' ? '▶' : '🖼'} ${esc(it.t)}</button>`).join('')}</div>`, el => {
