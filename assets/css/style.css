@@ -748,3 +748,25 @@ a.notice:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(20,33,61,.
 .res-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
 @media (max-width:900px){ .pm-box{grid-template-columns:1fr;padding:22px} .res-docs{grid-template-columns:1fr} }
 @media (max-width:640px){ .res-btns .btn,.pm-btn{width:100%;justify-content:center} }
+/* 첫 화면 그림 칸 높이 줄이기 (아래 내용이 더 빨리 보이도록) */
+.hero{min-height:0;padding:0 !important}
+.hero .wrap{padding:44px 0 84px}
+.hero .pins{max-width:960px}
+.hero .season{margin-bottom:0}
+.hero .eyebrow{margin:16px 0 8px}
+.hero h1{font-size:clamp(32px,3.9vw,48px);line-height:1.2;margin:0 0 14px}
+.hero .sub{font-size:17px;margin:0 0 20px}
+.hero .cta{margin-bottom:0}
+.hero .pins{margin-top:16px}
+@media (max-width:640px){
+  .hero .wrap{padding:60px 0 70px}
+  .hero h1{font-size:30px}
+  .hero .sub{font-size:15px}
+}
+/* 첫 화면 그림: 정사각형 그림이 잘리지 않게 오른쪽에 높이에 맞춰 통째로 보여 주고, 왼쪽은 부드럽게 이어지게 */
+@media (min-width:641px){
+  .hero{min-height:650px}
+  .hero-bg{background-size:auto 100% !important;background-position:right center !important}
+  .hero-bg::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,var(--navy) 0,var(--navy) calc(100% - 640px),rgba(15,26,51,0) calc(100% - 420px))}
+  .hero-bg::after{z-index:1}
+}
