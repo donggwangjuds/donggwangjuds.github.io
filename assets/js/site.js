@@ -373,8 +373,8 @@ function renderResources() {
         if (w) { try { w.opener = null; } catch (x) {} document.querySelector('.viewer.open .vx')?.click(); }
         else window.dsViewer.panel(`<h4>🔓 프롬프트 메이커</h4><p class="vp-note">아래 버튼을 누르면 새 창으로 열려요.</p><a class="btn btn-navy" style="width:100%;justify-content:center" href="${PROMPT_MAKER.url}" target="_blank" rel="noopener">프롬프트 메이커 열기 ↗</a>`);
       };
-      let ok = false; try { ok = sessionStorage.getItem('ds-pm') === 'ok'; } catch (x) {}
-      if (ok) go(); else askPassword({ title: '프롬프트 메이커', note: '프롬프트 메이커는 비밀번호를 입력하신 뒤 쓰실 수 있어요.', pass: PROMPT_MAKER.pass, key: 'ds-pm', done: go });
+      // 들어갈 때마다 비밀번호를 묻습니다 (기억하지 않음)
+      askPassword({ title: '프롬프트 메이커', note: '프롬프트 메이커는 비밀번호를 입력하신 뒤 쓰실 수 있어요.', pass: PROMPT_MAKER.pass, key: '', done: go });
     }
   });
 }
@@ -699,7 +699,7 @@ function askPassword(o) {
     const f = el.querySelector('form'), inp = f.querySelector('input'), err = el.querySelector('.vp-err');
     setTimeout(() => inp.focus(), 50);
     f.addEventListener('submit', e => { e.preventDefault();
-      if (inp.value.trim() === String(o.pass)) { try { sessionStorage.setItem(o.key, 'ok'); } catch (x) {} o.done(); }
+      if (inp.value.trim() === String(o.pass)) { if (o.key) { try { sessionStorage.setItem(o.key, 'ok'); } catch (x) {} } o.done(); }
       else { err.hidden = false; inp.value = ''; inp.focus(); }
     });
   });
