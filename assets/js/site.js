@@ -35,8 +35,8 @@ const NAV = [
   { href: 'events.html', label: '원내행사', icon: '🎈' },
   { href: 'parent-education.html', label: '부모교육행사', icon: '👨‍👩‍👧' },
   { href: 'support.html', label: '원운영상품', small: '(교재·교구 포함)', icon: '🎁' },
-  // { href: 'resources.html', label: '자료실', icon: '📁' },  // 자료실 메뉴 숨김 (페이지는 그대로 있음)
-  { href: 'about.html', label: '대표인사말', icon: '💬' },
+  { href: 'resources.html', label: '자료실', icon: '📁' },
+  // { href: 'about.html', label: '대표인사말', icon: '💬' },  // 대표인사말 메뉴 숨김 (페이지는 그대로 있음)
 ];
 
 const telHref = (t) => 'tel:' + t.replace(/[^0-9]/g, '');
@@ -338,6 +338,47 @@ function applySeason() {
   }
 }
 
+/* ---------- 자료실 ----------
+   · 프롬프트 메이커: 비밀번호를 넣으면 새 창으로 열림
+   · RES_DOCS: 자료 묶음. pages 는 쪽 그림, pdf 는 내려받기 파일 */
+const PROMPT_MAKER = { url: 'https://empower-promptmaker1.netlify.app/', pass: '2187' };
+const RES_DOCS = [
+  { id: 'ot-proposal', t: '2027학년도 오리엔테이션 제안서', sub: 'AI시대, 실력 있는 원은 OT부터 다릅니다', by: '임파워먼트연구소',
+    text: '신입·재원·예비 부모님이 모두 안심하는 체험형 오리엔테이션 제안서예요. 4가지 OT 컨셉과 진행 순서, 영상·음원, 컨셉별 키트, 2027 연간 운영까지 담았어요.',
+    tags: ['무럭무럭 마을', '우리원 집들이', '나는야 꼬마 능력자', '두근두근 러닝 페스티벌'],
+    pages: Array.from({ length: 13 }, (_, i) => `assets/docs/ot2027/ot-proposal-${i + 1}.jpg`), pdf: 'assets/docs/ot2027/2027-ot-proposal.pdf' },
+  { id: 'headline', t: 'AI시대 끝까지 남는 실력, 배움의 헤드라인', sub: 'AI 시대, 아이들에게 정말 필요한 네 가지 배움', by: '임파워먼트연구소',
+    text: '올해 OT 컨셉 네 가지가 왜 필요한지, 연구 근거와 함께 정리한 자료예요. 부모님 설명회나 원장님 인사말을 준비할 때 참고하기 좋아요.',
+    tags: ['#함께 [연결]', '#평생 [배움]', '#나를 [이해]', '#깊이 [생각]'],
+    pages: Array.from({ length: 8 }, (_, i) => `assets/docs/ot2027/headline-${i + 1}.jpg`), pdf: 'assets/docs/ot2027/ai-headline.pdf' },
+];
+function renderResources() {
+  const box = document.querySelector('[data-res-docs]');
+  if (box) box.innerHTML = RES_DOCS.map(d => `
+    <article class="res-doc rv">
+      <button class="res-cover" data-res-open="${d.id}" aria-label="${esc(d.t)} 넘겨 보기"><img src="${d.pages[0]}" alt="${esc(d.t)} 표지" loading="lazy"><span>${d.pages.length}쪽 · 눌러서 넘겨 보기</span></button>
+      <div class="res-bd"><small>${esc(d.by)}</small><h3>${esc(d.t)}</h3><p class="res-sub">${esc(d.sub)}</p><p>${esc(d.text)}</p>
+        <div class="res-tags">${d.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+        <div class="res-btns"><button class="btn btn-navy" data-res-open="${d.id}">📖 자료 넘겨 보기</button><a class="btn btn-line" href="${d.pdf}" target="_blank" rel="noopener" download>⬇ PDF 내려받기</a></div>
+      </div>
+    </article>`).join('');
+  document.addEventListener('click', e => {
+    const o = e.target.closest('[data-res-open]');
+    if (o) { e.preventDefault(); const d = RES_DOCS.find(x => x.id === o.dataset.resOpen); if (d) window.dsViewer.gallery(d.pages.map((p, i) => ({ src: p, cap: `${d.t} · ${i + 1}쪽` })), 0); return; }
+    const pm = e.target.closest('[data-prompt-maker]');
+    if (pm) {
+      e.preventDefault();
+      const go = () => {
+        const w = window.open(PROMPT_MAKER.url, '_blank');
+        if (w) { try { w.opener = null; } catch (x) {} document.querySelector('.viewer.open .vx')?.click(); }
+        else window.dsViewer.panel(`<h4>🔓 프롬프트 메이커</h4><p class="vp-note">아래 버튼을 누르면 새 창으로 열려요.</p><a class="btn btn-navy" style="width:100%;justify-content:center" href="${PROMPT_MAKER.url}" target="_blank" rel="noopener">프롬프트 메이커 열기 ↗</a>`);
+      };
+      let ok = false; try { ok = sessionStorage.getItem('ds-pm') === 'ok'; } catch (x) {}
+      if (ok) go(); else askPassword({ title: '프롬프트 메이커', note: '프롬프트 메이커는 비밀번호를 입력하신 뒤 쓰실 수 있어요.', pass: PROMPT_MAKER.pass, key: 'ds-pm', done: go });
+    }
+  });
+}
+
 /* ---------- 교구 주문 요청서 ----------
    두손아이에서 품목을 고른 뒤, 그 목록을 담당자에게 보내는 창입니다.
    (두손아이에서 바로 결제하지 않고 동광주동심을 통해 주문하도록 안내) */
@@ -624,7 +665,8 @@ function openAsk(title) {
     <ul class="vp-ask">${staff}</ul>
     <p class="ask-tip">💬 카카오톡 상담은 담당자 번호를 휴대폰에 저장하신 뒤 메시지를 보내 주세요.</p>
     <p class="ask-office">사무실 <a href="${telHref(SITE.office)}">${esc(SITE.office)}</a></p></div>`);
-}function bindAsk() {
+}
+function bindAsk() {
   const clean = t => t.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, '').replace(/\s+/g, ' ').trim();
   document.addEventListener('click', e => {
     const a = e.target.closest('a,button');
@@ -644,16 +686,20 @@ function openAsk(title) {
 }
 
 function askPlanPassword(done) {
+  askPassword({ title: '연간계획안', note: '연간계획안은 비밀번호를 입력하신 뒤 보실 수 있어요.', pass: typeof PLAN_PASSWORD !== 'undefined' ? PLAN_PASSWORD : '', key: 'ds-plan', done });
+}
+/* 비밀번호 창 (연간계획안 · 자료실 프롬프트 메이커 공통) */
+function askPassword(o) {
   // 비밀번호 문의 담당자 (이름을 바꾸면 순서·사람이 바뀝니다)
   const askNames = ['박성혁', '김용석', '이선희'];
   const askList = askNames.map(n => (SITE.staff || []).find(s => s.name === n)).filter(Boolean)
     .map(s => `<li><span>${esc(s.name)} ${esc(s.role)}</span><a href="${telHref(s.tel)}">📞 ${esc(s.tel)}</a></li>`).join('');
-  window.dsViewer.panel(`<h4>🔒 연간계획안</h4><p class="vp-note">연간계획안은 비밀번호를 입력하신 뒤 보실 수 있어요.<br>비밀번호는 아래 담당자에게 문의해 주세요.</p>${askList ? `<ul class="vp-ask">${askList}</ul>` : ''}
+  window.dsViewer.panel(`<h4>🔒 ${esc(o.title)}</h4><p class="vp-note">${esc(o.note)}<br>비밀번호는 아래 담당자에게 문의해 주세요.</p>${askList ? `<ul class="vp-ask">${askList}</ul>` : ''}
     <form class="vp-pw"><input type="password" inputmode="numeric" autocomplete="off" placeholder="비밀번호" aria-label="비밀번호"><button type="submit">확인</button></form><p class="vp-err" hidden>비밀번호가 맞지 않아요.</p>`, el => {
     const f = el.querySelector('form'), inp = f.querySelector('input'), err = el.querySelector('.vp-err');
     setTimeout(() => inp.focus(), 50);
     f.addEventListener('submit', e => { e.preventDefault();
-      if (inp.value.trim() === String(typeof PLAN_PASSWORD !== 'undefined' ? PLAN_PASSWORD : '')) { try { sessionStorage.setItem('ds-plan', 'ok'); } catch (x) {} done(); }
+      if (inp.value.trim() === String(o.pass)) { try { sessionStorage.setItem(o.key, 'ok'); } catch (x) {} o.done(); }
       else { err.hidden = false; inp.value = ''; inp.focus(); }
     });
   });
@@ -676,11 +722,11 @@ function bindMaterials() {
 
 /* ---------- 영상 팝업 / 사진 크게 보기 ---------- */
 function bindViewer() {
-  const v = document.createElement('div'); v.className = 'viewer'; v.innerHTML = `<button class="vx" aria-label="닫기">×</button><button class="vn vp" aria-label="이전">‹</button><div class="vstage"></div><button class="vn vnx" aria-label="다음">›</button><p class="vcap"></p>`;
+  const v = document.createElement('div'); v.className = 'viewer'; v.innerHTML = `<button class="vx" aria-label="닫기">×</button><button class="vn vp" aria-label="이전">‹</button><div class="vstage"></div><button class="vn vnx" aria-label="다음">›</button><p class="vcap"></p><div class="vbar"><button class="vb vb-p" aria-label="이전 장">‹ 이전</button><span class="vb-n"></span><button class="vb vb-x" aria-label="다음 장">다음 ›</button></div>`;
   document.body.appendChild(v);
   const stage = v.querySelector('.vstage'), cap = v.querySelector('.vcap');
   let list = [], idx = 0;
-  const show = () => { const el = list[idx]; const src = el.src || el.dataset.zoom; stage.innerHTML = `<img src="${src}" alt="">`; cap.innerHTML = esc((el.cap ?? el.dataset.cap) || '') + (list.length > 1 ? `  (${idx + 1}/${list.length})` : '') + (el.src ? ` · <a href="${src}" target="_blank" rel="noopener">원본 크게 보기</a>` : ''); v.classList.toggle('multi', list.length > 1); };
+  const show = () => { const el = list[idx]; const src = el.src || el.dataset.zoom; stage.innerHTML = `<img src="${src}" alt="">`; cap.innerHTML = esc((el.cap ?? el.dataset.cap) || '') + (list.length > 1 ? `  (${idx + 1}/${list.length})` : '') + (el.src ? ` · <a href="${src}" target="_blank" rel="noopener">원본 크게 보기</a>` : ''); v.classList.toggle('multi', list.length > 1); v.querySelector('.vb-n').textContent = list.length > 1 ? `${idx + 1} / ${list.length}` : ''; };
   const close = () => { v.classList.remove('open', 'pane'); stage.innerHTML = ''; };
   const openYt = (id, title) => { list = []; v.classList.remove('multi', 'pane'); stage.innerHTML = `<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="${esc(title || '')}"></iframe></div>`; cap.innerHTML = `${esc(title || '')} · <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">유튜브에서 보기</a>`; v.classList.add('open'); };
   window.dsViewer = {
@@ -703,6 +749,12 @@ function bindViewer() {
   v.addEventListener('click', e => { if (e.target === v) close(); });
   v.querySelector('.vp').onclick = () => { idx = (idx - 1 + list.length) % list.length; show(); };
   v.querySelector('.vnx').onclick = () => { idx = (idx + 1) % list.length; show(); };
+  // 휴대폰: 아래 큰 버튼 줄 + 옆으로 밀어서 넘기기
+  v.querySelector('.vb-p').onclick = () => v.querySelector('.vp').click();
+  v.querySelector('.vb-x').onclick = () => v.querySelector('.vnx').click();
+  let tx = null, ty = 0;
+  stage.addEventListener('touchstart', e => { if (list.length > 1 && e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } else tx = null; }, { passive: true });
+  stage.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) v.querySelector(dx < 0 ? '.vnx' : '.vp').click(); }, { passive: true });
   document.addEventListener('keydown', e => { if (!v.classList.contains('open')) return; if (e.key === 'Escape') close(); if (list.length > 1 && e.key === 'ArrowRight') v.querySelector('.vnx').click(); if (list.length > 1 && e.key === 'ArrowLeft') v.querySelector('.vp').click(); });
 }
 
@@ -909,6 +961,7 @@ renderFooter();
 renderProgramBits();
 renderEvents();
 renderCostume();
+renderResources();
 fillContactSlots();
 bindUI();
 bindViewer();
