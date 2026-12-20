@@ -663,6 +663,7 @@ function openMatItem(it, kind, all) {
   }
   if (it.yt) { V.youtube(it.yt, it.t); return; }
   if (kind === 'video') { V.video(it.f, it.t); return; }
+  const pg = pdfGallery(it.f, it.t); if (pg) { V.gallery(pg, 0); return; }
   window.open(it.f, '_blank', 'noopener');
 }
 function openMat(kind, name) {
@@ -736,13 +737,24 @@ function bindMaterials() {
   }).join('');
 }
 
+/* ---------- PDF 를 내려받지 않고 쪽 그림으로 넘겨 보기 ----------
+   assets/js/pdf-pages.js 의 PDF_PAGES 목록에 있는 PDF 는 보기 창에서 바로 열립니다. (PDF 내려받기 버튼은 그대로 둠) */
+function pdfGallery(href, title) {
+  if (typeof PDF_PAGES === 'undefined' || !href) return null;
+  const key = decodeURI(String(href)).replace(/^\.?\//, '').split(/[?#]/)[0];
+  const n = PDF_PAGES[key]; if (!n) return null;
+  const dir = key.replace(/\.pdf$/i, '');
+  return Array.from({ length: n }, (_, i) => ({ src: `${dir}/${i + 1}.jpg`, cap: `${title || ''}${n > 1 ? ` · ${i + 1}쪽` : ''}`.replace(/^ · /, ''), pdf: key }));
+}
+
 /* ---------- 영상 팝업 / 사진 크게 보기 ---------- */
 function bindViewer() {
   const v = document.createElement('div'); v.className = 'viewer'; v.innerHTML = `<button class="vx" aria-label="닫기">×</button><button class="vn vp" aria-label="이전">‹</button><div class="vstage"></div><button class="vn vnx" aria-label="다음">›</button><p class="vcap"></p><div class="vbar"><button class="vb vb-p" aria-label="이전 장">‹ 이전</button><span class="vb-n"></span><button class="vb vb-x" aria-label="다음 장">다음 ›</button></div>`;
   document.body.appendChild(v);
   const stage = v.querySelector('.vstage'), cap = v.querySelector('.vcap');
   let list = [], idx = 0;
-  const show = () => { const el = list[idx]; const src = el.src || el.dataset.zoom; stage.innerHTML = `<img src="${src}" alt="">`; cap.innerHTML = esc((el.cap ?? el.dataset.cap) || '') + (list.length > 1 ? `  (${idx + 1}/${list.length})` : '') + (el.src ? ` · <a href="${src}" target="_blank" rel="noopener">원본 크게 보기</a>` : ''); v.classList.toggle('multi', list.length > 1); v.querySelector('.vb-n').textContent = list.length > 1 ? `${idx + 1} / ${list.length}` : ''; };
+  const show = () => { const el = list[idx]; const src = el.src || el.dataset.zoom; stage.innerHTML = `<img src="${src}" alt="">`; cap.innerHTML = esc((el.cap ?? el.dataset.cap) || '') + (list.length > 1 ? `  (${idx + 1}/${list.length})` : '') + (el.src ? ` · <a href="${src}" target="_blank" rel="noopener">원본 크게 보기</a>` : '') + (el.pdf ? ` · <a href="${el.pdf}" target="_blank" rel="noopener" download>PDF 내려받기</a>` : ''); v.classList.toggle('multi', list.length > 1);
+    /* 다음 쪽 미리 불러오기 */ if (el.pdf) [1, 2].forEach(k => { const nx = list[idx + k]; if (nx && nx.src) (new Image()).src = nx.src; }); v.querySelector('.vb-n').textContent = list.length > 1 ? `${idx + 1} / ${list.length}` : ''; };
   const close = () => { v.classList.remove('open', 'pane'); stage.innerHTML = ''; };
   const openYt = (id, title) => { list = []; v.classList.remove('multi', 'pane'); stage.innerHTML = `<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="${esc(title || '')}"></iframe></div>`; cap.innerHTML = `${esc(title || '')} · <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">유튜브에서 보기</a>`; v.classList.add('open'); };
   window.dsViewer = {
@@ -756,6 +768,9 @@ function bindViewer() {
     if (y) { e.preventDefault();
       if (location.protocol === 'file:') { window.open('https://www.youtube.com/watch?v=' + y.dataset.yt, '_blank', 'noopener'); return; }
       list = []; v.classList.remove('multi'); stage.innerHTML = `<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="${y.dataset.title || ''}"></iframe></div>`; cap.innerHTML = `${esc(y.dataset.title || '')} · <a href="https://www.youtube.com/watch?v=${y.dataset.yt}" target="_blank" rel="noopener">유튜브에서 보기</a>`; v.classList.add('open'); return; }
+    const pa = e.target.closest('a[href$=".pdf"]:not([download])');
+    if (pa) { const t = [...pa.childNodes].filter(n => !(n.nodeType === 1 && (n.matches('small, .pdf')))).map(n => n.textContent).join('').replace(/카탈로그 PDF 보기/, '').trim();
+      const pg = pdfGallery(pa.getAttribute('href'), pa.dataset.title || t || '카탈로그'); if (pg) { e.preventDefault(); window.dsViewer.gallery(pg, 0); return; } }
     const vd = e.target.closest('[data-video]');
     if (vd) { e.preventDefault(); window.dsViewer.video(vd.dataset.video, vd.dataset.title || ''); return; }
     const z = e.target.closest('[data-zoom]');
