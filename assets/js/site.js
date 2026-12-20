@@ -19,7 +19,7 @@ const SITE = {
   // 배경음악: file 에 mp3 경로를 넣으면 그 노래를 틀고, 비워 두면 동광주동심 창작곡을 연주합니다.
   //   예) music: { on: true, file: 'assets/audio/brand-song.mp3', volume: 0.5 }
   //   음악을 아예 끄려면 on: false
-  music: { on: true, file: '', volume: 0.5 },
+  music: { on: false, file: '', volume: 0.5 },
   mapNaver: 'https://map.naver.com/p/search/' + encodeURIComponent('광주광역시 남구 대남대로 99'),
   mapKakao: 'https://map.kakao.com/link/search/' + encodeURIComponent('광주광역시 남구 대남대로 99'),
   staff: [
@@ -31,16 +31,16 @@ const SITE = {
 };
 
 const NAV = [
-  { href: 'programs.html', label: '교육 프로그램', icon: '🎓' },
-  { href: 'events.html', label: '원내행사', icon: '🎈' },
-  { href: 'parent-education.html', label: '부모교육행사', icon: '👨‍👩‍👧' },
-  { href: 'support.html', label: '원운영상품', small: '(교재·교구 포함)', icon: '🎁' },
-  { href: 'resources.html', label: '자료실', icon: '📁' },
-  // { href: 'about.html', label: '대표인사말', icon: '💬' },  // 대표인사말 메뉴 숨김 (페이지는 그대로 있음)
+  { href: 'programs.html', label: '교육 프로그램', icon: '<img src="img/do-program.webp" alt="">' },
+  { href: 'events.html', label: '원내행사', icon: '<img src="img/do-event.webp" alt="">' },
+  { href: 'parent-education.html', label: '부모교육행사', icon: '<img src="img/do-parent.webp" alt="">' },
+  { href: 'support.html', label: '원운영상품', small: '(교재·교구 포함)', icon: '<img src="img/do-goods.webp" alt="">' },
+  { href: 'resources.html', label: '자료실', icon: '<img src="img/prog-reading.webp" alt="">' },
+  // { href: 'about.html', label: '대표인사말', icon: '' },  // 대표인사말 메뉴 숨김 (페이지는 그대로 있음)
 ];
 
 const telHref = (t) => 'tel:' + t.replace(/[^0-9]/g, '');
-const here = location.pathname.split('/').pop() || 'index.html';
+const here = document.body.dataset.page || location.pathname.split('/').pop() || 'index.html';
 
 function renderHeader() {
   const el = document.querySelector('[data-header]');
@@ -49,15 +49,12 @@ function renderHeader() {
   <div class="progress" id="progress"></div>
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="index.html" aria-label="동광주동심 홈">
-        <img src="assets/img/logo.png" alt="동광주동심 × 써니북스">
-        <span>${SITE.tagline} <em class="since">SINCE ${SITE.since}</em></span>
-      </a>
+      <a class="brand" href="index.html"><img src="img/logo.svg" alt="동광주동심 × 써니북스"></a>
       <nav class="main" aria-label="주 메뉴">
-        ${NAV.map(n => `<a href="${n.href}" class="${here === n.href ? 'on' : ''}"><i>${n.icon}</i><span>${n.label}${n.small ? `<small>${n.small}</small>` : ''}</span></a>`).join('')}
+        ${NAV.map(n => `<a href="${n.href}" class="${here === n.href ? 'on' : ''}"${here === n.href ? ' aria-current="page"' : ''}>${n.label}</a>`).join('')}
       </nav>
-      <a class="btn btn-teal head-cta" href="contact.html">상담 문의</a>
-      <button class="menu-btn" aria-label="전체 메뉴 열기" data-open-menu>☰</button>
+      <a class="btn btn-navy head-cta" href="contact.html">상담 문의</a>
+      <button class="menu-btn" aria-label="전체 메뉴 열기" data-open-menu><i></i><i></i></button>
     </div>
   </header>`;
 }
@@ -75,12 +72,15 @@ function renderContactBand() {
           <p class="lead">프로그램 도입, 원내·부모 행사, 원복·가방·교재교구까지 편하게 물어보세요.</p>
           <div class="btns">
             <a class="btn btn-navy" href="contact.html">상담 안내 보기</a>
-            <a class="btn btn-kakao" data-ask href="contact.html"><b class="k-ico">💬</b> 담당자 카톡·전화 상담</a>
+            <a class="btn btn-kakao" data-ask href="contact.html">담당자 카톡·전화 상담</a>
           </div>
         </div>
-        <div class="tel-list">
-          ${SITE.staff.map(s => `<a class="tel-row c-${s.color}" href="${telHref(s.tel)}"><span><small>${s.role}</small> ${s.name}</span><b>${s.tel}</b></a>`).join('')}
-          <a class="tel-row c-office" href="${telHref(SITE.office)}"><span>사무실</span><b>${SITE.office}</b></a>
+        <div class="tel-box">
+          <img src="img/char-ball.webp" alt="">
+          <div class="tel-list">
+            ${SITE.staff.map(s => `<a class="tel-row" href="${telHref(s.tel)}"><small>${s.role}</small><span>${s.name}</span><b>${s.tel}</b></a>`).join('')}
+            <a class="tel-row" href="${telHref(SITE.office)}"><small>사무실</small><span></span><b>${SITE.office}</b></a>
+          </div>
         </div>
       </div>
     </div>
@@ -96,12 +96,9 @@ function renderFooter() {
     <div class="wrap">
       <div class="fgrid">
         <div>
-          <div class="flogo"><img src="assets/img/logo.png" alt="동광주동심 × 써니북스"></div>
+          <div class="flogo"><img src="img/logo-white.svg" alt="동광주동심 × 써니북스"></div>
           <p>아이들의 배움부터 원 운영까지,<br>${SITE.since}년부터 광주·전남 유치원·어린이집과 함께해 온 유아교육 파트너</p>
-          <div class="fsns">
-            <span>동광주동심 채널</span>
-            <a class="sns-k" href="${SITE.kakao}" target="_blank" rel="noopener" aria-label="카카오톡 채널">💬</a>
-          </div>
+          <div class="fsns"><a href="${SITE.kakao}" target="_blank" rel="noopener">동광주동심 채널</a></div>
         </div>
         <dl>
           <dt>대표자</dt><dd>${SITE.ceo}</dd>
@@ -117,22 +114,22 @@ function renderFooter() {
     </div>
   </footer>
   <nav class="dock" aria-label="빠른 메뉴">
-    <a href="index.html" class="${here === 'index.html' ? 'on' : ''}"><i>🏠</i><span>홈</span></a>
-    <a href="programs.html" class="${here === 'programs.html' ? 'on' : ''}"><i>🎓</i><span>프로그램</span></a>
-    <a href="events.html" class="${here === 'events.html' ? 'on' : ''}"><i>🎈</i><span>원내행사</span></a>
-    <a href="${telHref(SITE.office)}"><i>📞</i><span>전화</span></a>
+    <a href="index.html" class="${here === 'index.html' ? 'on' : ''}"><i><img src="img/char-house-edu.webp" alt=""></i><span>홈</span></a>
+    <a href="programs.html" class="${here === 'programs.html' ? 'on' : ''}"><i><img src="img/do-program.webp" alt=""></i><span>프로그램</span></a>
+    <a href="events.html" class="${here === 'events.html' ? 'on' : ''}"><i><img src="img/do-event.webp" alt=""></i><span>원내행사</span></a>
+    <a href="${telHref(SITE.office)}"><i><img src="img/ch-tel.webp" alt=""></i><span>전화</span></a>
     <button data-open-menu><i>☰</i><span>전체메뉴</span></button>
   </nav>
   <div class="mm" id="mm" aria-hidden="true">
     <div class="mm-box">
-      <div class="mm-head"><img src="assets/img/logo.png" alt="동광주동심"><button class="mm-x" aria-label="닫기" data-close-menu>×</button></div>
+      <div class="mm-head"><img src="img/logo.svg" alt="동광주동심"><button class="mm-x" aria-label="닫기" data-close-menu>×</button></div>
       <div class="mm-grid">
-        <a href="index.html"><i>🏠</i>홈</a>
+        <a href="index.html"><i><img src="img/char-house-edu.webp" alt=""></i>홈</a>
         ${NAV.map(n => `<a href="${n.href}"><i>${n.icon}</i>${n.label}</a>`).join('')}
-        <a href="contact.html"><i>☎️</i>상담 문의</a>
+        <a href="contact.html"><i><img src="img/ch-staff.webp" alt=""></i>상담 문의</a>
       </div>
       <div class="mm-foot">
-        <a class="btn btn-kakao" data-ask href="contact.html">💬 담당자 상담</a>
+        <a class="btn btn-kakao" data-ask href="contact.html">담당자 상담</a>
         <a class="btn btn-navy" href="${telHref(SITE.office)}">사무실 ${SITE.office}</a>
       </div>
     </div>
@@ -271,11 +268,11 @@ const SEASON = (() => {
 
   // 원내행사 추천 표시 (anchor 이름 기준). hot: true면 테두리 강조 + 맨 앞으로
   const PICKS = {
-    igloo: season === 'winter' && { label: '❄ 겨울 추천 행사', c: 'winter', hot: true },
-    garden: between(301, 731) && { label: '🌷 봄·여름 추천 행사', c: 'spring', hot: true },
-    sea: between(601, 831) && { label: '🌊 여름 추천 행사', c: 'summer', hot: true },
-    camping: { label: '🏕 사계절 추천 행사', c: 'all', hot: season === 'autumn' },
-    market: { label: rush ? `🏮 ${rush.name} 전 빠른 예약` : '🏮 명절 전 예약 필수', c: 'holiday', hot: !!rush },
+    igloo: season === 'winter' && { label: '겨울 추천 행사', c: 'winter', hot: true },
+    garden: between(301, 731) && { label: '봄·여름 추천 행사', c: 'spring', hot: true },
+    sea: between(601, 831) && { label: '여름 추천 행사', c: 'summer', hot: true },
+    camping: { label: '사계절 추천 행사', c: 'all', hot: season === 'autumn' },
+    market: { label: rush ? `${rush.name} 전 빠른 예약` : '명절 전 예약 필수', c: 'holiday', hot: !!rush },
   };
   return { season, snow: season === 'winter', greetEn, greetKo, bg, schoolYear, rush, picks: PICKS, between, md, y };
 })();
@@ -285,24 +282,42 @@ function seasonNotices() {
   const S = SEASON, b = S.between, list = [];
   const add = (p, n) => { if (p) list.push({ p, ...n }); };
   const inRange = (from, to) => { const t = `${TODAY.getFullYear()}-${String(TODAY.getMonth() + 1).padStart(2, '0')}-${String(TODAY.getDate()).padStart(2, '0')}`; return t >= from && t <= to; };
-  add(inRange('2026-10-01', '2027-05-31') && 90, { c: 'new', tag: '🆕 2027 신규 프로그램', title: '이야기모자 · 엉뚱한 과학이야기', text: '2027학년도 새로 선보이는 독서·과학 교재예요. 새 학기 도입 상담도 받고 있어요.', href: 'programs.html#reading', more: '신규 프로그램 보기' });
-  add(!inRange('2026-10-01', '2027-05-31') && b(1001, 228) && 72, { c: 'new', tag: `📚 ${S.schoolYear}학년도 준비`, title: `${S.schoolYear}학년도 교육 프로그램 상담`, text: '새 학년도 교육과정에 맞는 프로그램을 미리 비교해 보세요. 담당자가 직접 찾아가 안내해 드려요.', href: 'programs.html', more: '교육 프로그램 보기' });
-  if (S.rush) { const [, mm, dd] = S.rush.date.split('-').map(Number); add(88, { c: 'holiday', tag: '🏮 명절 행사 빠른 예약', title: `${S.rush.name} 맞이 옛장터 행사`, text: `${S.rush.name}(${mm}월 ${dd}일) 전에는 예약이 몰려요. 원하시는 날짜가 있다면 미리 문의해 주세요.`, href: 'events.html#market', more: '옛장터 행사 보기' }); }
-  else add(15, { c: 'holiday', tag: '🏮 전통 놀이 행사', title: '옛장터 시장놀이', text: '북청사자 놀이, 한약 만들기, 엽전 시장놀이까지. 명절 전에는 예약이 몰리니 미리 문의해 주세요.', href: 'events.html#market', more: '옛장터 행사 보기' });
-  add(S.season === 'winter' && 85, { c: 'winter', tag: '❄ 겨울 추천 행사', title: '이글루 겨울놀이', text: '이글루 만들기, 빙어낚시, 매운탕 놀이까지. 원 안에서 즐기는 겨울 체험이에요.', href: 'events.html#igloo', more: '이글루 행사 보기' });
-  add(b(301, 531) ? 85 : b(601, 731) ? 74 : 0, { c: 'spring', tag: '🌷 봄·여름 추천 행사', title: '가드닝 꽃심기 체험', text: '꽃 심기, 딸기 따기, 튤립 포토존까지. 우리 원만의 꽃밭을 만들어 보세요.', href: 'events.html#garden', more: '가드닝 행사 보기' });
-  add(b(601, 831) && 86, { c: 'summer', tag: '🌊 여름 추천 행사', title: '바다여행 물놀이 체험', text: '해저터널을 지나 바닷속으로! 물 없이 즐기는 시원한 물놀이 체험이에요.', href: 'events.html#sea', more: '바다여행 행사 보기' });
-  add(S.season === 'autumn' ? 80 : 20, { c: 'all', tag: '🏕 사계절 추천 행사', title: '룰루랄라 감성 캠핑', text: '우쿨렐레 선율, 바비큐 파티, 낚시터 체험까지. 계절 상관없이 즐기는 캠핑 놀이예요.', href: 'events.html#camping', more: '감성 캠핑 보기' });
+  add(inRange('2026-10-01', '2027-05-31') && 90, { c: 'new', tag: '2027 신규 프로그램', title: '이야기모자 · 엉뚱한 과학이야기', text: '2027학년도 새로 선보이는 독서·과학 교재예요. 새 학기 도입 상담도 받고 있어요.', href: 'programs.html#reading', more: '신규 프로그램 보기' });
+  add(!inRange('2026-10-01', '2027-05-31') && b(1001, 228) && 72, { c: 'new', tag: `${S.schoolYear}학년도 준비`, title: `${S.schoolYear}학년도 교육 프로그램 상담`, text: '새 학년도 교육과정에 맞는 프로그램을 미리 비교해 보세요. 담당자가 직접 찾아가 안내해 드려요.', href: 'programs.html', more: '교육 프로그램 보기' });
+  if (S.rush) { const [, mm, dd] = S.rush.date.split('-').map(Number); add(88, { c: 'holiday', tag: '명절 행사 빠른 예약', title: `${S.rush.name} 맞이 옛장터 행사`, text: `${S.rush.name}(${mm}월 ${dd}일) 전에는 예약이 몰려요. 원하시는 날짜가 있다면 미리 문의해 주세요.`, href: 'events.html#market', more: '옛장터 행사 보기' }); }
+  else add(15, { c: 'holiday', tag: '전통 놀이 행사', title: '옛장터 시장놀이', text: '북청사자 놀이, 한약 만들기, 엽전 시장놀이까지. 명절 전에는 예약이 몰리니 미리 문의해 주세요.', href: 'events.html#market', more: '옛장터 행사 보기' });
+  add(S.season === 'winter' && 85, { c: 'winter', tag: '겨울 추천 행사', title: '이글루 겨울놀이', text: '이글루 만들기, 빙어낚시, 매운탕 놀이까지. 원 안에서 즐기는 겨울 체험이에요.', href: 'events.html#igloo', more: '이글루 행사 보기' });
+  add(b(301, 531) ? 85 : b(601, 731) ? 74 : 0, { c: 'spring', tag: '봄·여름 추천 행사', title: '가드닝 꽃심기 체험', text: '꽃 심기, 딸기 따기, 튤립 포토존까지. 우리 원만의 꽃밭을 만들어 보세요.', href: 'events.html#garden', more: '가드닝 행사 보기' });
+  add(b(601, 831) && 86, { c: 'summer', tag: '여름 추천 행사', title: '바다여행 물놀이 체험', text: '해저터널을 지나 바닷속으로! 물 없이 즐기는 시원한 물놀이 체험이에요.', href: 'events.html#sea', more: '바다여행 행사 보기' });
+  add(S.season === 'autumn' ? 80 : 20, { c: 'all', tag: '사계절 추천 행사', title: '룰루랄라 감성 캠핑', text: '우쿨렐레 선율, 바비큐 파티, 낚시터 체험까지. 계절 상관없이 즐기는 캠핑 놀이예요.', href: 'events.html#camping', more: '감성 캠핑 보기' });
   // 아이쿡 월별 주문 안내: 아래 ICOOK_ORDERS 에서 오늘 날짜에 맞는 달이 자동으로 나옵니다
   const io = icookOrderNow();
-  if (io) add(88, { c: 'cook', tag: '🍳 아이쿡 주문 안내', title: `${io.m} 아이쿡 요리 주문 안내`, text: `${io.menu}. 행사일 2주 전 월·화에 주문해 주세요.`, href: 'programs.html#cooking', zoom: io.img, go: `${io.m} 요리활동 아이쿡 주문 안내 알아보러 가기`, more: '주문 안내 보기' });
+  if (io) add(88, { c: 'cook', tag: '아이쿡 주문 안내', title: `${io.m} 아이쿡 요리 주문 안내`, text: `${io.menu}. 행사일 2주 전 월·화에 주문해 주세요.`, href: 'programs.html#cooking', zoom: io.img, go: `${io.m} 요리활동 아이쿡 주문 안내 알아보러 가기`, more: '주문 안내 보기' });
   // 교구 주문 (두손아이 쇼핑몰, 새 창)
-  add(87, { c: 'tools', tag: '🧩 교구 주문', title: '한 해 마무리·새 학기 준비, 교구 주문', text: '한 해 마무리부터 새 학기 교실 준비까지, 두손아이 쇼핑몰에서 교재·교구를 한 번에 주문하세요.', href: 'support.html#dooson', order: true, go: '한 해 마무리·새 학기 준비, 교구 주문하기', more: '두손아이 바로가기' });
-  add(b(101, 310) ? 82 : b(1201, 1231) ? 70 : 0, { c: '', tag: '🎒 새 학기 준비', title: '원복·가방·교재교구 주문', text: '3월 입학 일정에 맞춰 원복과 가방, 교재교구를 미리 준비하세요.', href: 'support.html', more: '원운영상품 보기' });
-  add(b(410, 505) ? 84 : b(115, 220) ? 60 : 0, { c: 'gift', tag: b(410, 505) ? '🎁 어린이날 선물' : '🎓 졸업·수료 선물', title: '동광주동심 추천 선물', text: '아이들이 좋아하는 선물을 미리 준비해 보세요. 가격과 수량은 편하게 문의해 주세요.', href: 'support.html#gifts', more: '추천 선물 보기' });
-  add(b(415, 531) && 79, { c: 'family', tag: '👨‍👩‍👧 가정의 달', title: '부모참여·초청 행사', text: '가정의 달, 부모님과 아이가 함께 웃는 시간을 준비해 드려요.', href: 'parent-education.html', more: '부모교육행사 보기' });
-  add(5, { c: '', tag: '💬 언제든 상담', title: '교육 프로그램 상담', text: '원에 맞는 프로그램과 행사를 담당자가 직접 찾아가 안내해 드려요.', href: 'contact.html', more: '상담 문의하기' });
+  add(87, { c: 'tools', tag: '교구 주문', title: '한 해 마무리·새 학기 준비, 교구 주문', text: '한 해 마무리부터 새 학기 교실 준비까지, 두손아이 쇼핑몰에서 교재·교구를 한 번에 주문하세요.', href: 'support.html#dooson', order: true, go: '한 해 마무리·새 학기 준비, 교구 주문하기', more: '두손아이 바로가기' });
+  add(b(101, 310) ? 82 : b(1201, 1231) ? 70 : 0, { c: '', tag: '새 학기 준비', title: '원복·가방·교재교구 주문', text: '3월 입학 일정에 맞춰 원복과 가방, 교재교구를 미리 준비하세요.', href: 'support.html', more: '원운영상품 보기' });
+  add(b(410, 505) ? 84 : b(115, 220) ? 60 : 0, { c: 'gift', tag: b(410, 505) ? '어린이날 선물' : '졸업·수료 선물', title: '동광주동심 추천 선물', text: '아이들이 좋아하는 선물을 미리 준비해 보세요. 가격과 수량은 편하게 문의해 주세요.', href: 'support.html#gifts', more: '추천 선물 보기' });
+  add(b(415, 531) && 79, { c: 'family', tag: '가정의 달', title: '부모참여·초청 행사', text: '가정의 달, 부모님과 아이가 함께 웃는 시간을 준비해 드려요.', href: 'parent-education.html', more: '부모교육행사 보기' });
+  add(5, { c: '', tag: '언제든 상담', title: '교육 프로그램 상담', text: '원에 맞는 프로그램과 행사를 담당자가 직접 찾아가 안내해 드려요.', href: 'contact.html', more: '상담 문의하기' });
   return list.sort((a, b2) => b2.p - a.p).slice(0, 4);
+}
+
+/* 메인 파스텔 카드 4칸: 위 seasonNotices() 에서 오늘 날짜에 맞는 4개를 받아 짧은 글로 보여 줍니다.
+   카드 색과 캐릭터는 자리마다 고정이고, 글과 연결만 바뀝니다. */
+function quickText(n) {
+  const S = SEASON, io = icookOrderNow();
+  if (n.zoom) return [`${io.m} 요리활동 아이쿡`, '주문 안내 보기'];
+  if (n.order) return [...(S.between(1101, 310) ? ['새 학기 준비', '교구 주문하기'] : ['교재·교구 주문', '주문 요청하기'])];
+  const T = { 'programs.html#reading': '2027 신규 프로그램', 'programs.html': `${S.schoolYear}학년도 프로그램`, 'events.html#market': '옛장터 시장놀이', 'events.html#igloo': '이글루 겨울놀이', 'events.html#garden': '가드닝 꽃심기', 'events.html#sea': '바다여행 물놀이', 'events.html#camping': '룰루랄라 감성 캠핑', 'support.html': '원복·가방 준비', 'parent-education.html': '부모참여·초청 행사', 'contact.html': '프로그램 상담' };
+  return [T[n.href] || n.tag, n.href === 'contact.html' ? '상담 문의하기' : '알아보러 가기'];
+}
+function renderQuickCards(box) {
+  const look = [['#e3f4db', 'half', 93], ['#ffe3de', 'ball', 112], ['#e1eaff', 'cube', 112], ['#fff1c4', 'tri', 112]];
+  // 신규 → 아이쿡 → 교구 → 나머지 순서로, 점수가 높은 4개
+  box.innerHTML = seasonNotices().map((n, i) => {
+    const [t, go] = quickText(n), [bg, ch, w] = look[i];
+    return `<a href="${n.href}" style="background:${bg}"${n.order ? ' data-tool-order' : ''}${n.zoom ? ` data-zoom="${n.zoom}" data-cap="${esc(n.title)}"` : ''}><strong>${esc(t)}</strong><span>${go} →</span><img src="img/char-${ch}.webp" style="width:${w}px" alt=""></a>`;
+  }).join('');
 }
 
 function applySeason() {
@@ -319,11 +334,12 @@ function applySeason() {
   document.querySelectorAll('.hero .season').forEach(el => { el.innerHTML = `<b>${esc(S.greetEn)}</b> ${esc(S.greetKo)}`; });
   document.body.dataset.season = S.season;
   const box = document.querySelector('[data-notices]');
-  if (box) {
+  if (box && box.dataset.notices === 'card') renderQuickCards(box);
+  else if (box) {
     // 바로가기 문구: "○○ 알아보러 가기"처럼 짧고 분명하게
     const GO = { 'programs.html#reading': '2027 신규 프로그램 알아보러 가기', 'programs.html': `${S.schoolYear}학년도 프로그램 알아보러 가기`, 'events.html#market': '옛장터 시장놀이 알아보러 가기', 'events.html#igloo': '이글루 겨울놀이 알아보러 가기', 'events.html#garden': '가드닝 꽃심기 알아보러 가기', 'events.html#sea': '바다여행 물놀이 알아보러 가기', 'events.html#camping': '감성 캠핑 알아보러 가기', 'events.html#costume': '발표회·졸업식 의상 알아보러 가기', 'support.html': '원복·가방·교재교구 알아보러 가기', 'parent-education.html': '부모참여·초청 행사 알아보러 가기', 'contact.html': '상담 문의하러 가기' };
     box.innerHTML = seasonNotices().map((n, i) => {
-      const sp = n.tag.indexOf(' '); const ic = n.tag.slice(0, sp); const tg = n.tag.slice(sp + 1);
+      const ic = ''; const tg = n.tag;
       const go = n.go || GO[n.href] || `${tg} 알아보러 가기`;
       return `
       <a class="notice rv ${n.c}${i === 0 ? ' first' : ''}" href="${n.href}"${n.ext ? ' target="_blank" rel="noopener"' : ''}${n.order ? ' data-tool-order' : ''}${n.zoom ? ` data-zoom="${n.zoom}" data-cap="${esc(n.title)}"` : ''}>
@@ -359,7 +375,7 @@ function renderResources() {
       <button class="res-cover" data-res-open="${d.id}" aria-label="${esc(d.t)} 넘겨 보기"><img src="${d.pages[0]}" alt="${esc(d.t)} 표지" loading="lazy"><span>${d.pages.length}쪽 · 눌러서 넘겨 보기</span></button>
       <div class="res-bd"><small>${esc(d.by)}</small><h3>${esc(d.t)}</h3><p class="res-sub">${esc(d.sub)}</p><p>${esc(d.text)}</p>
         <div class="res-tags">${d.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
-        <div class="res-btns"><button class="btn btn-navy" data-res-open="${d.id}">📖 자료 넘겨 보기</button><a class="btn btn-line" href="${d.pdf}" target="_blank" rel="noopener" download>⬇ PDF 내려받기</a></div>
+        <div class="res-btns"><button class="btn btn-navy" data-res-open="${d.id}">자료 넘겨 보기</button><a class="btn btn-line" href="${d.pdf}" target="_blank" rel="noopener" download>PDF 내려받기</a></div>
       </div>
     </article>`).join('');
   document.addEventListener('click', e => {
@@ -371,7 +387,7 @@ function renderResources() {
       const go = () => {
         const w = window.open(PROMPT_MAKER.url, '_blank');
         if (w) { try { w.opener = null; } catch (x) {} document.querySelector('.viewer.open .vx')?.click(); }
-        else window.dsViewer.panel(`<h4>🔓 프롬프트 메이커</h4><p class="vp-note">아래 버튼을 누르면 새 창으로 열려요.</p><a class="btn btn-navy" style="width:100%;justify-content:center" href="${PROMPT_MAKER.url}" target="_blank" rel="noopener">프롬프트 메이커 열기 ↗</a>`);
+        else window.dsViewer.panel(`<h4>프롬프트 메이커</h4><p class="vp-note">아래 버튼을 누르면 새 창으로 열려요.</p><a class="btn btn-navy" style="width:100%;justify-content:center" href="${PROMPT_MAKER.url}" target="_blank" rel="noopener">프롬프트 메이커 열기 ↗</a>`);
       };
       // 들어갈 때마다 비밀번호를 묻습니다 (기억하지 않음)
       askPassword({ title: '프롬프트 메이커', note: '프롬프트 메이커는 비밀번호를 입력하신 뒤 쓰실 수 있어요.', pass: PROMPT_MAKER.pass, key: '', done: go });
@@ -386,7 +402,7 @@ const DOOSON_URL = 'https://dooson-i.com/';
 function openToolOrder() {
   const touch = window.matchMedia('(pointer:coarse)').matches;
   const opts = (SITE.staff || []).map((s, i) => `<option value="${i}">${esc(s.name)} ${esc(s.role)} (${esc(s.tel)})</option>`).join('');
-  window.dsViewer.panel(`<div class="to-pop"><h4>🧩 교구 주문 요청</h4>
+  window.dsViewer.panel(`<div class="to-pop"><h4>교구 주문 요청</h4>
     <p class="vp-note">교구 주문은 <b>동광주동심 담당자를 통해</b> 진행돼요. 두손아이 쇼핑몰에서 품목을 골라 보내 주시면, 확인 후 주문을 도와드립니다.</p>
     <ol class="to-steps">
       <li><b>품목 고르기</b><span>두손아이에서 원하시는 교구의 상품번호(예: DS279112)와 이름, 수량을 적어 두세요.</span><a class="to-mall" href="${DOOSON_URL}" target="_blank" rel="noopener">두손아이 쇼핑몰 열기 ↗</a></li>
@@ -401,9 +417,9 @@ function openToolOrder() {
       <label>받을 담당자<select name="who"><option value="">평소 연락하시는 담당자를 골라 주세요</option>${opts}</select></label>
       <p class="to-err" hidden></p>
       <div class="to-btns">
-        ${touch ? '<button type="button" data-send="sms" class="to-main">✉️ 문자로 보내기</button>' : ''}
-        <button type="button" data-send="copy"${touch ? '' : ' class="to-main"'}>📋 내용 복사 (카톡에 붙여 넣기)</button>
-        <button type="button" data-send="mail">📧 메일로 보내기</button>
+        ${touch ? '<button type="button" data-send="sms" class="to-main">문자로 보내기</button>' : ''}
+        <button type="button" data-send="copy"${touch ? '' : ' class="to-main"'}>내용 복사 (카톡에 붙여 넣기)</button>
+        <button type="button" data-send="mail">메일로 보내기</button>
       </div>
       <p class="to-ok" hidden></p>
     </form></div>`, el => {
@@ -453,7 +469,7 @@ function icookPopup() {
   const w = document.createElement('div');
   w.className = 'ds-pop';
   w.innerHTML = `<div class="ds-pop-box" role="dialog" aria-label="${esc(io.m)} 아이쿡 주문 안내">
-      <div class="ds-pop-head"><span>🍳 ${esc(io.m)} 요리활동</span><b>아이쿡 주문 안내</b></div>
+      <div class="ds-pop-head"><span>${esc(io.m)} 요리활동</span><b>아이쿡 주문 안내</b></div>
       <button class="ds-pop-img" data-zoom="${io.img}" data-cap="${esc(io.m)} 아이쿡 주문 안내"><img src="${io.img}" alt="${esc(io.m)} 아이쿡 주문 안내표"></button>
       <div class="ds-pop-act"><p>그림을 누르면 크게 볼 수 있어요</p><a href="programs.html#cooking">아이쿡 자세히 보기 →</a></div>
       <div class="ds-pop-foot"><button data-pop-week>일주일간 보지 않기</button><button data-pop-x>닫기 ✕</button></div>
@@ -501,7 +517,7 @@ function renderProgramBits() {
   const isKid = it => !it.age || it.age[1] >= 3;
   page.innerHTML = `
     <div class="pg-bar">
-      <div class="pg-cats">${PROGRAM_GROUPS.map(g => `<a href="#${g.id}" style="--c:${g.color}">${g.icon} ${esc(g.name)}</a>`).join('')}</div>
+      <div class="pg-cats">${PROGRAM_GROUPS.map(g => `<a href="#${g.id}" style="--c:${g.color}"><img src="img/prog-${g.id}.webp" alt="">${esc(g.name)}</a>`).join('')}</div>
       <div class="filters pg-age">
         <button class="on" data-age="all">전체 연령</button>
         <button data-age="infant">영아 (만0~2세)</button>
@@ -512,12 +528,12 @@ function renderProgramBits() {
     <div class="pg-group rv" id="${g.id}" style="--c:${g.color}">
       <div class="pg-head">
         <img src="${g.img}" alt="${esc(g.name)}" loading="lazy">
-        <div><span class="pg-tag">${g.icon} ${esc(g.name)}</span><h3>${esc(g.name)} 프로그램 <small>${g.items.length}종</small></h3><p>${esc(g.desc)}</p></div>
+        <div><h3>${esc(g.name)} 프로그램 <small>${g.items.length}종</small></h3><p>${esc(g.desc)}</p></div>
       </div>
       <div class="pg-items">
         ${g.items.map(it => `
         <div class="pg-item" data-infant="${isInfant(it)}" data-kid="${isKid(it)}">
-          <div class="pg-logo">${it.img ? `<img src="${it.img}" alt="${esc(it.name)} 로고" loading="lazy">` : `<span class="pg-ico">${g.icon}</span><em>${esc(it.name)}</em>`}</div>
+          <div class="pg-logo">${it.img ? `<img src="${it.img}" alt="${esc(it.name)} 로고" loading="lazy">` : `<em>${esc(it.name)}</em>`}</div>
           <div class="pg-meta"><div><b>${esc(it.name)}</b>${it.sub ? `<small>${esc(it.sub)}</small>` : ''}<span class="age">${ageText(it)}</span>${it.badge ? `<span class="badge">${esc(it.badge)}</span>` : ''}${it.isNew ? `<span class="badge new">2027 신규</span>` : ''}</div>
           <a class="ask" data-kakao href="#">문의</a></div>
           ${matChips(it.name)}
@@ -568,7 +584,7 @@ function renderEvents() {
     const ids = box.dataset.events.split(',');
     const gs = ids.map(id => EVENT_GROUPS.find(g => g.id === id)).filter(Boolean);
     const tabs = gs.length > 1;
-    box.innerHTML = (tabs ? `<div class="filters ev-tabs">${gs.map((g, i) => `<button class="${i ? '' : 'on'}" data-tab="${g.id}">${g.icon} ${esc(g.title)} <small>${g.items.length}</small></button>`).join('')}</div>` : '')
+    box.innerHTML = (tabs ? `<div class="filters ev-tabs">${gs.map((g, i) => `<button class="${i ? '' : 'on'}" data-tab="${g.id}">${esc(g.title)} <small>${g.items.length}</small></button>`).join('')}</div>` : '')
       + gs.map((g, i) => `<div class="ev-grid" data-pane="${g.id}" ${tabs && i ? 'hidden' : ''}>${seasonOrder(g.items).map(it => eventCard(it, g)).join('')}</div>`).join('');
     box.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
       box.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b));
@@ -613,7 +629,7 @@ function renderCostume() {
 
 /* ---------- 프로그램 자료 (카탈로그 · 리플렛 · 연간계획안 · 영상 · 사이트) ---------- */
 const MAT_TYPES = [
-  ['order', '🗓', '주문 안내'], ['catalog', '📘', '카탈로그'], ['leaflet', '📄', '리플렛'], ['plan', '🔒', '연간계획안'], ['video', '▶', '홍보영상'],
+  ['order', '', '주문 안내'], ['catalog', '', '카탈로그'], ['leaflet', '', '리플렛'], ['plan', '', '연간계획안'], ['video', '▶', '홍보영상'],
 ];
 // 아이쿡 카드에 이번 달 주문 안내 버튼을 따로 붙임
 (function () {
@@ -626,7 +642,7 @@ const MAT_TYPES = [
 function matChips(name, withSite = true) {
   const m = matOf(name); if (!m) return '';
   const chips = MAT_TYPES.filter(([k]) => m[k] && m[k].length)
-    .map(([k, ic, label]) => `<button type="button" class="mc mc-${k}" data-mat="${k}" data-prog="${esc(name)}">${ic} ${(m.labels && m.labels[k]) || label}${m[k].length > 1 ? ` <small>${m[k].length}</small>` : ''}</button>`);
+    .map(([k, ic, label]) => `<button type="button" class="mc mc-${k}" data-mat="${k}" data-prog="${esc(name)}">${(m.labels && m.labels[k]) || label}${m[k].length > 1 ? ` <small>${m[k].length}</small>` : ''}</button>`);
   if (withSite && m.site) chips.push(`<a class="mc mc-site" href="${m.site.url}" target="_blank" rel="noopener" title="${esc(m.site.name)}">↗ 공식 사이트</a>`);
   return chips.length ? `<div class="pg-mat">${chips.join('')}</div>` : '';
 }
@@ -654,16 +670,16 @@ function openMat(kind, name) {
   const items = m[kind], label = (m.labels && m.labels[kind]) || (MAT_TYPES.find(t => t[0] === kind) || [])[2] || '';
   if (kind === 'leaflet') { openMatItem(items[0], kind, items); return; }
   if (items.length === 1 && kind !== 'plan') { openMatItem(items[0], kind, items); return; }
-  window.dsViewer.panel(`<h4>${esc(name)} ${label}</h4>${kind === 'plan' ? '<p class="vp-note">연간계획안은 원 운영 참고용 자료입니다.</p>' : ''}<div class="vp-list">${items.map((it, i) => `<button type="button" data-mi="${i}">${it.f && /\.pdf$/i.test(it.f) ? '📑' : kind === 'video' ? '▶' : '🖼'} ${esc(it.t)}</button>`).join('')}</div>`, el => {
+  window.dsViewer.panel(`<h4>${esc(name)} ${label}</h4>${kind === 'plan' ? '<p class="vp-note">연간계획안은 원 운영 참고용 자료입니다.</p>' : ''}<div class="vp-list">${items.map((it, i) => `<button type="button" data-mi="${i}">${esc(it.t)}</button>`).join('')}</div>`, el => {
     el.querySelectorAll('[data-mi]').forEach(b => b.addEventListener('click', () => openMatItem(items[+b.dataset.mi], kind, items)));
   });
 }
 /* ---------- 문의 창: 상담·문의 버튼을 누르면 담당자 4명 연락처(전화·문자)가 뜨는 창 ---------- */
 function openAsk(title) {
-  const staff = (SITE.staff || []).map(s => `<li class="c-${s.color}"><span><small>${esc(s.role)}</small> ${esc(s.name)}<em>${esc(s.tel)}</em></span><span class="ask-btns"><a href="${telHref(s.tel)}">📞 전화</a><a href="sms:${s.tel.replace(/[^0-9]/g, '')}">✉️ 문자</a></span></li>`).join('');
+  const staff = (SITE.staff || []).map(s => `<li class="c-${s.color}"><span><small>${esc(s.role)}</small> ${esc(s.name)}<em>${esc(s.tel)}</em></span><span class="ask-btns"><a href="${telHref(s.tel)}">전화</a><a href="sms:${s.tel.replace(/[^0-9]/g, '')}">문자</a></span></li>`).join('');
   window.dsViewer.panel(`<div class="ask-pop"><h4>${esc(title || '담당자 상담')}</h4><p class="vp-note">담당자에게 직접 전화나 문자, 카카오톡으로 연락 주세요. 빠르게 안내해 드립니다.</p>
     <ul class="vp-ask">${staff}</ul>
-    <p class="ask-tip">💬 카카오톡 상담은 담당자 번호를 휴대폰에 저장하신 뒤 메시지를 보내 주세요.</p>
+    <p class="ask-tip">카카오톡 상담은 담당자 번호를 휴대폰에 저장하신 뒤 메시지를 보내 주세요.</p>
     <p class="ask-office">사무실 <a href="${telHref(SITE.office)}">${esc(SITE.office)}</a></p></div>`);
 }
 function bindAsk() {
@@ -693,8 +709,8 @@ function askPassword(o) {
   // 비밀번호 문의 담당자 (이름을 바꾸면 순서·사람이 바뀝니다)
   const askNames = ['박성혁', '김용석', '이선희'];
   const askList = askNames.map(n => (SITE.staff || []).find(s => s.name === n)).filter(Boolean)
-    .map(s => `<li><span>${esc(s.name)} ${esc(s.role)}</span><a href="${telHref(s.tel)}">📞 ${esc(s.tel)}</a></li>`).join('');
-  window.dsViewer.panel(`<h4>🔒 ${esc(o.title)}</h4><p class="vp-note">${esc(o.note)}<br>비밀번호는 아래 담당자에게 문의해 주세요.</p>${askList ? `<ul class="vp-ask">${askList}</ul>` : ''}
+    .map(s => `<li><span>${esc(s.name)} ${esc(s.role)}</span><a href="${telHref(s.tel)}">${esc(s.tel)}</a></li>`).join('');
+  window.dsViewer.panel(`<h4>${esc(o.title)}</h4><p class="vp-note">${esc(o.note)}<br>비밀번호는 아래 담당자에게 문의해 주세요.</p>${askList ? `<ul class="vp-ask">${askList}</ul>` : ''}
     <form class="vp-pw"><input type="password" inputmode="numeric" autocomplete="off" placeholder="비밀번호" aria-label="비밀번호"><button type="submit">확인</button></form><p class="vp-err" hidden>비밀번호가 맞지 않아요.</p>`, el => {
     const f = el.querySelector('form'), inp = f.querySelector('input'), err = el.querySelector('.vp-err');
     setTimeout(() => inp.focus(), 50);
@@ -716,7 +732,7 @@ function bindMaterials() {
   if (!box || typeof PROGRAM_GROUPS === 'undefined') return;
   box.innerHTML = PROGRAM_GROUPS.map(g => {
     const rows = g.items.filter(it => matOf(it.name)).map(it => `<div class="mt-row"><div class="mt-name">${it.img ? `<img src="${it.img}" alt="" loading="lazy">` : ''}<b>${esc(it.name)}</b></div>${matChips(it.name)}</div>`).join('');
-    return rows ? `<div class="mt-group rv" style="--c:${g.color}"><h3>${g.icon} ${esc(g.name)}</h3>${rows}</div>` : '';
+    return rows ? `<div class="mt-group rv" style="--c:${g.color}"><h3><img src="img/prog-${g.id}.webp" alt="" loading="lazy">${esc(g.name)}</h3>${rows}</div>` : '';
   }).join('');
 }
 
@@ -969,7 +985,7 @@ bindAsk();
 bindMaterials();
 bindToolOrder();
 icookPopup();
-initMusic();
+try { initMusic(); } catch (e) {} // 저장 공간을 막은 브라우저에서도 멈추지 않게
 // 주소 끝 #이름 으로 들어오면, 나중에 그려지는 칸(예: events.html#igloo)으로 이동
 // 위에 붙어 따라오는 메뉴·배너(상단 메뉴, 프로그램 영역 배너, 행사 바로가기 줄)의 높이를 재서 그만큼 아래에 멈춤
 function coverHeight() {

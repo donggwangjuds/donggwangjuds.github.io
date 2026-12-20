@@ -20,148 +20,272 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"동광주동심","alternateName":"동광주동심 · 써니북스","url":"https://donggwangjuds.co.kr/","logo":"https://donggwangjuds.co.kr/assets/img/favicon-192.png","image":"https://donggwangjuds.co.kr/assets/img/og-main.jpg","foundingDate":"1999","telephone":"062-673-2187","email":"edpia114@hanmail.net","address":{"@type":"PostalAddress","streetAddress":"대남대로 99","addressLocality":"남구","addressRegion":"광주광역시","addressCountry":"KR"}}</script>
 <!-- /검색·공유용 정보 -->
 <meta name="description" content="교육 프로그램, 원내·부모 행사, 교사 연수, 원복·가방·교재교구까지. 광주·전남 유치원·어린이집과 함께하는 유아교육 파트너 동광주동심.">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/popup.css?v=20261219">
+<link rel="stylesheet" href="assets/css/main.css?v=20261219">
 </head>
-<body>
-<a class="sr" href="#main">본문 바로가기</a>
-<div data-header></div>
+<body data-page="index.html">
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="index.html"><img src="img/logo.svg" width="332" height="65" alt="동광주동심 × 써니북스"></a>
+    <nav id="menu" aria-label="주 메뉴"><a href="programs.html">교육 프로그램</a><a href="events.html">원내행사</a><a href="parent-education.html">부모교육행사</a><a href="support.html">원운영상품</a><a href="resources.html">자료실</a></nav>
+    <a class="btn dark" href="contact.html">상담 문의</a>
+    <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="메뉴 열기"><i></i><i></i></button>
+  </div>
+</header>
 
 <main id="main">
-  <!-- 메인 큰 배너 -->
+  <!-- 01 히어로 : 계절이 바뀌면 아래 season-bg 이미지만 교체 (1840x852 비율, 왼쪽은 밝고 비어 있게)
+       겨울 소품(모자·목도리·귀마개)은 class="season-item" 이미지 세 줄을 지우면 됩니다. -->
   <section class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="snow" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="season"><b>Merry Christmas</b> 따뜻하고 행복한 연말 보내세요</div>
-      <div class="eyebrow">SINCE 1999 · DONGGWANGJU DONGSIM</div>
-      <h1>아이들의 배움부터<br>원 운영까지<br><em>함께 고민하는 교육파트너</em><br>동광주동심</h1>
-      <p class="sub">교육 프로그램과 원내·부모 행사, 교사 연수, 원복·가방·교재교구까지. 광주·전남 현장을 잘 아는 담당자가 직접 찾아가 안내합니다.</p>
-      <div class="cta">
-        <a class="btn btn-yellow" href="programs.html">교육 프로그램 보기</a>
-        <a class="btn btn-kakao" data-kakao href="#">💬 담당자 상담</a>
+    <div class="panel">
+      <img class="season-bg" src="img/season-winter.webp" width="1840" height="860" alt="" fetchpriority="high">
+      <div class="copy">
+        <p class="eye">SINCE 1999 · DONGGWANGJU DONGSIM</p>
+        <h1><span>아이들의 배움부터 원 운영까지</span> <span>함께 고민하는 교육파트너 동광주동심</span></h1>
+        <p class="lead"><span>교육 프로그램과 원내·부모 행사, 교사 연수, 원복·가방·교재교구까지.</span> <span>광주·전남 현장을 잘 아는 담당자가 직접 찾아가 안내합니다.</span></p>
+        <p class="cta"><a class="btn blue-btn" href="programs.html">교육 프로그램 보기</a><a class="btn white" href="#contact">담당자 상담</a></p>
+        <p class="tags"><a href="programs.html#reading" style="--r:-7deg">#독서</a><a href="programs.html#english" style="--r:5deg">#영어</a><a href="programs.html#science" style="--r:-5deg">#과학</a><a href="programs.html#cooking" style="--r:6deg">#요리</a><a href="programs.html#character" style="--r:-6deg">#인성</a><a href="programs.html#multi" style="--r:5deg">#코딩</a></p>
       </div>
-      <div class="pins" data-program-pins></div>
+      <div class="cast" aria-hidden="true">
+        <i style="left:0.91%;top:81.32%;width:21.48%"></i>
+        <img class="" src="img/char-half.webp" style="left:0.00%;top:23.00%;width:24.43%" alt="">
+        <i style="left:17.84%;top:89.21%;width:31.36%"></i>
+        <img class="" src="img/char-tri.webp" style="left:16.48%;top:19.21%;width:34.09%" alt="">
+        <img class="season-item" src="img/season-hat.webp" style="left:24.43%;top:2.11%;width:14.55%" alt="">
+        <i style="left:68.86%;top:85.79%;width:27.39%"></i>
+        <img class="" src="img/char-cube.webp" style="left:67.50%;top:21.68%;width:30.68%" alt="">
+        <img class="season-item" src="img/season-scarf.webp" style="left:66.02%;top:64.74%;width:33.64%" alt="">
+        <i style="left:49.55%;top:88.42%;width:22.16%"></i>
+        <img class="" src="img/char-ball.webp" style="left:48.64%;top:39.18%;width:24.09%" alt="">
+        <img class="season-item" src="img/season-muff.webp" style="left:47.27%;top:33.21%;width:26.82%" alt="">
+      </div>
+    </div>
+    <!-- 카드 4칸: 날짜에 맞춰 자동으로 바뀝니다 (assets/js/site.js 의 seasonNotices) -->
+    <div class="quick wrap" data-notices="card">
+      <a href="programs.html#reading" style="background:#e3f4db"><strong>2027 신규 프로그램</strong><span>알아보러 가기 →</span><img src="img/char-half.webp" style="width:93px" alt=""></a>
+      <a href="programs.html#cooking" style="background:#ffe3de"><strong>1월 요리활동 아이쿡</strong><span>주문 안내 보기 →</span><img src="img/char-ball.webp" style="width:112px" alt=""></a>
+      <a href="support.html" style="background:#e1eaff"><strong>새 학기 준비</strong><span>교구 주문하기 →</span><img src="img/char-cube.webp" style="width:112px" alt=""></a>
+      <a href="events.html#igloo" style="background:#fff1c4"><strong>이글루 겨울놀이</strong><span>알아보러 가기 →</span><img src="img/char-tri.webp" style="width:112px" alt=""></a>
     </div>
   </section>
 
-  <!-- 공지 카드 -->
-  <div class="wrap">
-    <div class="notices" data-notices data-nv="b">
-      <div class="notice rv new">
-        <span class="tag">🆕 2027 신규 프로그램</span>
-        <h3>이야기모자 · 엉뚱한 과학이야기</h3>
-        <p>2027학년도 새로 선보이는 독서·과학 교재예요. 새 학기 도입 상담도 받고 있어요.</p>
-        <a class="more" href="programs.html#reading">신규 프로그램 보기 →</a>
-      </div>
-      <div class="notice rv winter">
-        <span class="tag">❄ 겨울 추천 행사</span>
-        <h3>이글루 겨울놀이</h3>
-        <p>이글루 만들기, 빙어낚시, 매운탕 놀이까지. 원 안에서 즐기는 겨울 체험이에요.</p>
-        <a class="more" href="events.html#igloo">이글루 행사 보기 →</a>
-      </div>
-      <div class="notice rv cook">
-        <span class="tag">🍳 아이쿡 주문 안내</span>
-        <h3>1월 아이쿡 요리 주문 안내</h3>
-        <p>버섯 잡채 밀전병, 꿀떡 당고, 스틱 강정, 부엉이 라이스 칩. 행사일 2주 전 월·화에 주문해 주세요.</p>
-        <a class="more" href="programs.html#cooking">주문 안내 보기 →</a>
-      </div>
-      <div class="notice rv">
-        <span class="tag">🎒 새 학기 준비</span>
-        <h3>원복·가방·교재교구 주문</h3>
-        <p>3월 입학 일정에 맞춰 원복과 가방, 교재교구를 미리 준비하세요.</p>
-        <a class="more" href="support.html">원운영상품 보기 →</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- 프로그램 바로가기 -->
-  <section>
+  <!-- 02 교육 프로그램 -->
+  <section class="sec">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="eyebrow">PROGRAMS</div>
-          <h2>교육 프로그램 바로가기</h2>
-          <p class="lead">독서부터 코딩·요리까지, 영역을 누르면 교재 안내로 이동합니다.</p>
-        </div>
-        <a href="programs.html">전체 프로그램 보기 →</a>
-      </div>
-      <div class="shots six" data-program-shots></div>
-    </div>
-  </section>
-
-  <!-- 행사 바로가기 -->
-  <section class="bg-warm">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="eyebrow" style="color:var(--coral)">EVENTS</div>
-          <h2>교육행사 바로가기</h2>
-          <p class="lead">원으로 찾아가는 행사부터 부모님과 함께하는 행사까지.</p>
-        </div>
-        <a href="events.html">전체 행사 보기 →</a>
-      </div>
-      <div class="shots ev">
-        <a class="shot tile rv" href="parent-education.html#join" style="--c:#ef6b4f"><img src="assets/img/gen-ev-parentjoin.jpg" alt="부모와 아이가 함께 만들기" loading="lazy"><b>부모참여행사</b><span class="go">↗</span></a>
-        <a class="shot tile rv" href="events.html#play" style="--c:#1f8a6f"><img src="assets/img/gen-ev-play.jpg" alt="낙하산 놀이를 하는 아이들" loading="lazy"><b>원내놀이행사</b><span class="go">↗</span></a>
-        <a class="shot tile rv" href="parent-education.html#edu" style="--c:#7a5ad1"><img src="assets/img/gen-ev-parentedu.jpg" alt="부모교육 강의" loading="lazy"><b>부모교육</b><span class="go">↗</span></a>
-        <a class="shot tile rv" href="parent-education.html#invite" style="--c:#2f80ed"><img src="assets/img/gen-ev-parentinvite.jpg" alt="아이들 발표회를 보는 부모님" loading="lazy"><b>부모초청행사</b><span class="go">↗</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 요약 숫자 -->
-  <div class="stats">
-    <div class="wrap grid">
-      <div class="stat rv"><b data-program-count>28종</b><span><span data-group-count>12개 영역</span> 교육 프로그램</span></div>
-      <div class="stat rv"><b>원내·부모</b><span>찾아가는 교육행사</span></div>
-      <div class="stat rv"><b>원복·가방</b><span>교재·교구까지 한 번에</span></div>
-      <div class="stat rv"><b>광주·전남</b><span>유치원·어린이집 방문 상담</span></div>
-    </div>
-  </div>
-
-  <div class="ticker" aria-hidden="true">
-    <div class="track" data-program-ticker></div>
-  </div>
-
-  <!-- 도와드리는 일 -->
-  <section id="services">
-    <div class="wrap">
-      <div class="panel">
-        <div class="eyebrow">WHAT WE DO</div>
-        <h2 class="rv">동광주동심이 도와드리는 일</h2>
-        <p class="lead">원하는 메뉴를 누르면 자세한 안내 페이지로 이동합니다.</p>
-        <div class="menu">
-          <a class="mcard c2 rv" href="programs.html"><span class="ico">🎓</span><span class="txt"><small>영아 · 유아</small><h3>교육 프로그램</h3><p>연령과 영역에 맞는 프로그램을 비교해 보세요</p></span><span class="btn">프로그램 보기</span></a>
-          <a class="mcard c3 rv" href="events.html"><span class="ico">🎈</span><span class="txt"><small>놀이 · 안전 · 계절</small><h3>원내행사</h3><p>원으로 찾아가는 테마 행사와 의상 대여</p></span><span class="btn">행사 보기</span></a>
-          <a class="mcard c4 rv" href="parent-education.html"><span class="ico">👨‍👩‍👧</span><span class="txt"><small>학부모와 함께</small><h3>부모교육행사</h3><p>부모교육, 부모참여·초청 행사</p></span><span class="btn">자세히 보기</span></a>
-          <a class="mcard c5 rv" href="support.html"><span class="ico">🎁</span><span class="txt"><small>원복 · 가방 · 교재교구</small><h3>원운영상품</h3><p>원 일정에 맞춰 필요한 물품을 준비해 드려요</p></span><span class="btn">상품 보기</span></a>
-          <a class="mcard c7 rv" href="contact.html"><span class="ico">☎️</span><span class="txt"><small>전화 · 카카오톡 · 방문</small><h3>소통 · 상담</h3><p>프로그램 도입부터 행사 준비까지 편하게 물어보세요</p></span><span class="btn">상담하기</span></a>
-        </div>
+      <div class="head"><div><p class="eye">PROGRAMS</p><h2>교육 프로그램 바로가기</h2><p>독서부터 코딩·요리까지, 영역을 누르면 교재 안내로 이동합니다.</p></div><a class="btn dark" href="programs.html">전체 프로그램 보기</a></div>
+      <div class="grid4">
+      <a class="prog" href="programs.html#reading">
+        <h3>독서</h3><p>이야기모자 · 책보플러스 · 책톡톡</p><svg class="arw" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff"/><path d="M16.5 27.5 27 17M18.5 16.5H27.5V25.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <img src="img/prog-reading.webp" width="520" height="323" style="--w:73.2%" alt="" loading="lazy">
+      </a>
+      <a class="prog" href="programs.html#humanities">
+        <h3>인문학</h3><p>맵프렌즈</p><svg class="arw" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff"/><path d="M16.5 27.5 27 17M18.5 16.5H27.5V25.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <img src="img/prog-humanities.webp" width="520" height="716" style="--w:42.1%" alt="" loading="lazy">
+      </a>
+      <a class="prog" href="programs.html#english">
+        <h3>영어</h3><p>레디셋잉글리쉬 · 잉글리쉬 크레용</p><svg class="arw" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff"/><path d="M16.5 27.5 27 17M18.5 16.5H27.5V25.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <img src="img/prog-english.webp" width="520" height="466" style="--w:68.1%" alt="" loading="lazy">
+      </a>
+      <a class="prog" href="programs.html#science">
+        <h3>과학</h3><p>도대체 과학연구소 · 엉뚱한 과학이야기 · 프랭크 사이언스 2.0</p><svg class="arw" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff"/><path d="M16.5 27.5 27 17M18.5 16.5H27.5V25.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <img src="img/prog-science.webp" width="520" height="569" style="--w:56.5%" alt="" loading="lazy">
+      </a>
+      <a class="prog" href="programs.html#art">
+        <h3>미술</h3><p>컬러미</p><svg class="arw" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff"/><path d="M16.5 27.5 27 17M18.5 16.5H27.5V25.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <img src="img/prog-art.webp" width="520" height="431" style="--w:73.2%" alt="" loading="lazy">
+      </a>
+      <a class="prog" href="programs.html#hangul">
+        <h3>한글·수</h3><p>한글어드벤처 · AI수학어드벤처 · 매쓰캥거루 외</p><svg class="arw" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff"/><path d="M16.5 27.5 27 17M18.5 16.5H27.5V25.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <img src="img/prog-hangul.webp" width="520" height="521" style="--w:60.2%" alt="" loading="lazy">
+      </a>
+      <a class="prog" href="programs.html#standard">
+        <h3>표준보육과정</h3><p>플레이콩 · 울랄라 · 리틀루트</p><svg class="arw" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff"/><path d="M16.5 27.5 27 17M18.5 16.5H27.5V25.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <img src="img/prog-standard.webp" width="520" height="642" style="--w:49.7%" alt="" loading="lazy">
+      </a>
+      <a class="prog" href="programs.html#character">
+        <h3>인성</h3><p>마음빛깔 · 다정다감공감학교</p><svg class="arw" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff"/><path d="M16.5 27.5 27 17M18.5 16.5H27.5V25.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <img src="img/prog-character.webp" width="520" height="479" style="--w:66.5%" alt="" loading="lazy">
+      </a>
+      <a class="prog" href="programs.html#nuri">
+        <h3>누리과정</h3><p>누리나래</p><svg class="arw" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff"/><path d="M16.5 27.5 27 17M18.5 16.5H27.5V25.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <img src="img/prog-nuri.webp" width="520" height="407" style="--w:73.9%" alt="" loading="lazy">
+      </a>
+      <a class="prog" href="programs.html#multi">
+        <h3>멀티콘텐츠·코딩</h3><p>젤리아이 · 테비박스 · 메타코딩</p><svg class="arw" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff"/><path d="M16.5 27.5 27 17M18.5 16.5H27.5V25.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <img src="img/prog-multi.webp" width="520" height="722" style="--w:43.9%" alt="" loading="lazy">
+      </a>
+      <a class="prog" href="programs.html#cooking">
+        <h3>요리</h3><p>아이쿡</p><svg class="arw" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff"/><path d="M16.5 27.5 27 17M18.5 16.5H27.5V25.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <img src="img/prog-cooking.webp" width="520" height="459" style="--w:69.3%" alt="" loading="lazy">
+      </a>
+      <a class="prog" href="programs.html#block">
+        <h3>블럭</h3><p>기어블럭 · 럭스블럭 · 뚝딱블럭</p><svg class="arw" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff"/><path d="M16.5 27.5 27 17M18.5 16.5H27.5V25.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <img src="img/prog-block.webp" width="520" height="582" style="--w:53.3%" alt="" loading="lazy">
+      </a>
       </div>
     </div>
   </section>
 
-  <!-- 공식 채널 & 함께하는 곳 -->
-  <section id="channels" style="padding-top:20px">
+  <!-- 03 교육행사 -->
+  <section class="sec gray-bg">
     <div class="wrap">
-      <div class="center">
-        <div class="eyebrow" style="color:var(--coral)">OFFICIAL CHANNELS</div>
-        <h2>동광주동심 공식 채널</h2>
-        <p class="lead">상담은 담당자에게 카카오톡이나 전화로 편하게 연락 주세요.</p>
+      <div class="head"><div><p class="eye">EVENTS</p><h2>교육행사 바로가기</h2><p>원으로 찾아가는 행사부터 부모님과 함께하는 행사까지.</p></div><a class="btn dark" href="events.html">전체 행사 보기</a></div>
+      <div class="grid2">
+      <a class="event coral" href="parent-education.html#join">
+        <img src="img/char-cube.webp" style="left:25.56%;top:34.19%;width:29.38%;height:47.67%" alt="" loading="lazy">
+        <img src="img/char-ball.webp" style="left:59.46%;top:43.02%;width:22.32%;height:36.05%" alt="" loading="lazy">
+        <img src="img/ev-table.webp" style="left:10.03%;top:51.51%;width:82.75%;height:59.65%" alt="" loading="lazy">
+        <h3>부모참여행사</h3><svg class="arw" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff"/><path d="M16.5 27.5 27 17M18.5 16.5H27.5V25.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="event blue" href="events.html#play">
+        <img src="img/ev-garland.webp" style="left:27.54%;top:3.49%;width:59.32%;height:32.56%" alt="" loading="lazy">
+        <img src="img/ev-pool-back.webp" style="left:14.41%;top:58.14%;width:84.75%;height:41.86%" alt="" loading="lazy">
+        <img src="img/char-tri.webp" style="left:23.87%;top:49.07%;width:21.47%;height:33.72%" alt="" loading="lazy">
+        <img src="img/char-house-play.webp" style="left:47.60%;top:51.40%;width:20.62%;height:31.40%" alt="" loading="lazy">
+        <img src="img/char-half-play.webp" style="left:70.90%;top:47.91%;width:18.64%;height:34.88%" alt="" loading="lazy">
+        <img src="img/ev-pool-front.webp" style="left:14.41%;top:58.14%;width:84.75%;height:41.86%" alt="" loading="lazy">
+        <h3>원내놀이행사</h3><svg class="arw" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff"/><path d="M16.5 27.5 27 17M18.5 16.5H27.5V25.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="event yellow" href="parent-education.html#edu">
+        <img src="img/ev-board.webp" style="left:32.82%;top:17.33%;width:54.39%;height:56.63%" alt="" loading="lazy">
+        <img src="img/char-tri.webp" style="left:8.47%;top:50.70%;width:27.68%;height:43.26%" alt="" loading="lazy">
+        <img src="img/char-house-edu.webp" style="left:47.88%;top:66.74%;width:18.64%;height:29.07%" alt="" loading="lazy">
+        <img src="img/char-cube.webp" style="left:69.77%;top:65.58%;width:18.64%;height:30.23%" alt="" loading="lazy">
+        <h3>부모교육</h3><svg class="arw" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff"/><path d="M16.5 27.5 27 17M18.5 16.5H27.5V25.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="event green" href="parent-education.html#invite">
+        <img src="img/ev-stage.webp" style="left:12.20%;top:23.07%;width:82.37%;height:77.40%" alt="" loading="lazy">
+        <img src="img/char-ball.webp" style="left:33.05%;top:56.98%;width:18.64%;height:30.00%" alt="" loading="lazy">
+        <img src="img/char-tri.webp" style="left:53.25%;top:55.58%;width:20.62%;height:31.86%" alt="" loading="lazy">
+        <img src="img/ev-gift.webp" style="left:78.04%;top:70.21%;width:16.81%;height:27.00%" alt="" loading="lazy">
+        <h3>부모초청행사</h3><svg class="arw" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff"/><path d="M16.5 27.5 27 17M18.5 16.5H27.5V25.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
       </div>
-      <div class="chcards">
-        <a class="chcard rv" data-kakao href="#"><span class="lg" style="background:#fee500">💬</span><h3>담당자 상담</h3><em style="color:#8a6d00">카톡 · 전화 · 문자</em><p>영업 담당자가 직접 안내</p><span class="go">담당자 연락처 보기 →</span></a>
-        <a class="chcard rv" data-office href="#"><span class="lg" style="background:#e7f5ef">📞</span><h3>사무실 전화</h3><em style="color:var(--teal)">062-673-2187</em><p>평일 상담 · 주문 문의</p><span class="go">전화 걸기 →</span></a>
-        <a class="chcard rv" href="https://web.kizmedu.co.kr/" target="_blank" rel="noopener"><span class="lg" style="background:#eef8e6">📗</span><h3>키즈엠 에듀</h3><em style="color:#3c7a3a">KIZ·M Education</em><p>키즈엠 교재 홈페이지</p><span class="go">바로가기 →</span></a>
-        <a class="chcard rv" href="https://remonedu.com/main/index.html" target="_blank" rel="noopener"><span class="lg" style="background:#fff6d6">🍋</span><h3>레몬에듀</h3><em style="color:#b8860b">REMON EDU</em><p>레몬에듀 교재 홈페이지</p><span class="go">바로가기 →</span></a>
+    </div>
+  </section>
+
+  <!-- 04 숫자 소개 -->
+  <section class="facts">
+    <dl class="wrap">
+      <div><dt>29종</dt><dd>12개 영역 교육 프로그램</dd></div>
+      <div><dt>원내·부모</dt><dd>찾아가는 교육행사</dd></div>
+      <div><dt>원복·가방</dt><dd>교재·교구까지 한 번에</dd></div>
+      <div><dt>광주·전남</dt><dd>유치원·어린이집 방문 상담</dd></div>
+    </dl>
+    <div class="track a"><ul><li>이야기모자</li><li>책보플러스</li><li>책톡톡</li><li>맵프렌즈</li><li>레디셋잉글리쉬</li><li>잉글리쉬 크레용</li><li>도대체 과학연구소</li><li>엉뚱한 과학이야기</li><li>프랭크 사이언스 2.0</li><li>컬러미</li><li>한글어드벤처</li><li>AI수학어드벤처</li></ul><ul aria-hidden="true"><li>이야기모자</li><li>책보플러스</li><li>책톡톡</li><li>맵프렌즈</li><li>레디셋잉글리쉬</li><li>잉글리쉬 크레용</li><li>도대체 과학연구소</li><li>엉뚱한 과학이야기</li><li>프랭크 사이언스 2.0</li><li>컬러미</li><li>한글어드벤처</li><li>AI수학어드벤처</li></ul></div>
+    <div class="track b"><ul><li>매쓰캥거루</li><li>에반이즈</li><li>위대한영재발견</li><li>플레이콩</li><li>울랄라</li><li>리틀루트</li><li>마음빛깔</li><li>다정다감공감학교</li><li>누리나래</li><li>젤리아이</li><li>테비박스</li><li>메타코딩</li><li>아이쿡</li><li>기어블럭</li><li>럭스블럭</li><li>뚝딱블럭</li></ul><ul aria-hidden="true"><li>매쓰캥거루</li><li>에반이즈</li><li>위대한영재발견</li><li>플레이콩</li><li>울랄라</li><li>리틀루트</li><li>마음빛깔</li><li>다정다감공감학교</li><li>누리나래</li><li>젤리아이</li><li>테비박스</li><li>메타코딩</li><li>아이쿡</li><li>기어블럭</li><li>럭스블럭</li><li>뚝딱블럭</li></ul></div>
+  </section>
+
+  <!-- 05 도와드리는 일 -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><div><p class="eye">WHAT WE DO</p><h2>동광주동심이 도와드리는 일</h2><p>원하는 메뉴를 누르면 자세한 안내 페이지로 이동합니다.</p></div></div>
+      <div class="works">
+      <a class="work blue wide" href="programs.html">
+        <small>영아 · 유아</small><h3>교육 프로그램</h3><p>연령과 영역에 맞는 프로그램을<br>비교해 보세요</p><span class="pill">프로그램 보기</span>
+        <img src="img/do-program.webp" width="520" height="417" style="--w:230.8px" alt="" loading="lazy">
+      </a>
+      <a class="work coral wide" href="events.html">
+        <small>놀이 · 안전 · 계절</small><h3>원내행사</h3><p>원으로 찾아가는 테마 행사와<br>의상 대여</p><span class="pill">행사 보기</span>
+        <img src="img/do-event.webp" width="520" height="624" style="--w:187.1px" alt="" loading="lazy">
+      </a>
+      <a class="work green" href="parent-education.html">
+        <small>학부모와 함께</small><h3>부모교육행사</h3><p>부모교육, 부모참여·초청 행사</p><span class="pill">자세히 보기</span>
+        <img src="img/do-parent.webp" width="520" height="593" style="--w:147.5px" alt="" loading="lazy">
+      </a>
+      <a class="work yellow" href="support.html">
+        <small>원복 · 가방 · 교재교구</small><h3>원운영상품</h3><p>원 일정에 맞춰 필요한<br>물품을 준비해 드려요</p><span class="pill">상품 보기</span>
+        <img src="img/do-goods.webp" width="512" height="602" style="--w:143.7px" alt="" loading="lazy">
+      </a>
+      <a class="work gray" href="contact.html">
+        <small>전화 · 카카오톡 · 방문</small><h3>소통 · 상담</h3><p>프로그램 도입부터 행사<br>준비까지 편하게 물어보세요</p><span class="pill">상담하기</span>
+        <img src="img/do-talk.webp" width="482" height="639" style="--w:127.9px" alt="" loading="lazy">
+      </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 공식 채널 -->
+  <section class="sec gray-bg">
+    <div class="wrap">
+      <div class="head"><div><p class="eye">OFFICIAL CHANNELS</p><h2>동광주동심 공식 채널</h2><p>상담은 담당자에게 카카오톡이나 전화로 편하게 연락 주세요.</p></div></div>
+      <div class="grid4">
+      <a class="chan" href="#contact">
+        <img src="img/ch-staff.webp" width="300" height="267" style="--w:99.7px" alt="" loading="lazy">
+        <h3>담당자 상담</h3><strong>카톡 · 전화 · 문자</strong><p>영업 담당자가 직접 안내</p><b>담당자 연락처 보기 →</b>
+      </a>
+      <a class="chan" href="tel:0626732187">
+        <img src="img/ch-tel.webp" width="300" height="253" style="--w:108px" alt="" loading="lazy">
+        <h3>사무실 전화</h3><strong>062-673-2187</strong><p>평일 상담 · 주문 문의</p><b>전화 걸기 →</b>
+      </a>
+      <a class="chan" href="https://web.kizmedu.co.kr/">
+        <img src="img/ch-kizm.webp" width="300" height="383" style="--w:74.9px" alt="" loading="lazy">
+        <h3>키즈엠 에듀</h3><strong>KIZ·M Education</strong><p>키즈엠 교재 홈페이지</p><b>바로가기 →</b>
+      </a>
+      <a class="chan" href="https://remonedu.com/main/index.html">
+        <img src="img/ch-remon.webp" width="300" height="269" style="--w:102.2px" alt="" loading="lazy">
+        <h3>레몬에듀</h3><strong>REMON EDU</strong><p>레몬에듀 교재 홈페이지</p><b>바로가기 →</b>
+      </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 상담 문의 -->
+  <section class="contact wrap" id="contact">
+    <div class="box">
+      <div>
+        <p class="eye">CONTACT</p>
+        <h2>필요한 교육,<br>동광주동심과 함께 준비하세요</h2>
+        <p>프로그램 도입, 원내·부모 행사, 원복·가방·교재교구까지 편하게 물어보세요.</p>
+        <p class="cta"><a class="btn dark" href="contact.html">상담 안내 보기</a><a class="btn white" href="https://pf.kakao.com/_sYnYj">담당자 카톡·전화 상담</a></p>
+      </div>
+      <div class="staff">
+        <img src="img/char-ball.webp" alt="" loading="lazy">
+        <ul>
+        <li><span>대표</span><b>박창욱</b><a href="tel:01036320935">010-3632-0935</a></li>
+        <li><span>부장</span><b>김용석</b><a href="tel:01093380730">010-9338-0730</a></li>
+        <li><span>과장</span><b>박성혁</b><a href="tel:01099282187">010-9928-2187</a></li>
+        <li><span>실장</span><b>이선희</b><a href="tel:01035420200">010-3542-0200</a></li>
+        <li><span>사무실</span><b></b><a href="tel:0626732187">062-673-2187</a></li>
+        </ul>
       </div>
     </div>
   </section>
 </main>
 
-<div data-contact-band></div>
-<div data-footer></div>
-<script src="assets/js/programs-data.js"></script>
-<script src="assets/js/site.js"></script>
+<!-- 08 하단 -->
+<footer>
+  <div class="wrap">
+    <div class="f1">
+      <img src="img/logo-white.svg" width="340" height="72" alt="동광주동심 × 써니북스">
+      <p>아이들의 배움부터 원 운영까지,<br>1999년부터 광주·전남 유치원·어린이집과 함께해 온 유아교육 파트너</p>
+      <a href="https://pf.kakao.com/_sYnYj"><b>동광주동심 채널</b></a>
+    </div>
+    <dl>
+      <dt>대표자</dt><dd>박창욱</dd>
+      <dt>사무실</dt><dd><a href="tel:0626732187">062-673-2187</a></dd>
+      <dt>이메일</dt><dd><a href="mailto:edpia114@hanmail.net">edpia114@hanmail.net</a></dd>
+      <dt>주소</dt><dd>광주광역시 남구 대남대로 99</dd>
+    </dl>
+    <dl>
+      <dt>사업자</dt><dd>동광주동심 410-04-69688<br>써니북스 385-22-01353</dd>
+      <dt>영업담당</dt><dd>김용석 부장 <a href="tel:01093380730">010-9338-0730</a><br>박성혁 과장 <a href="tel:01099282187">010-9928-2187</a><br>이선희 실장 <a href="tel:01035420200">010-3542-0200</a></dd>
+    </dl>
+    <p class="copyr">© 1999–2026 동광주동심 · 써니북스(키즈엠 동광주지사). All rights reserved. · 각 프로그램의 이름과 자료는 해당 공급사의 자산입니다.<br>사이트의 일부 그림은 AI로 만든 이미지입니다.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const b = document.querySelector('.burger'), top = document.querySelector('.top');
+  const set = on => { top.classList.toggle('open', on); b.setAttribute('aria-expanded', on); b.setAttribute('aria-label', on ? '메뉴 닫기' : '메뉴 열기'); };
+  b.addEventListener('click', () => set(!top.classList.contains('open')));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+}
+</script>
+<script src="assets/js/site.js?v=20261219"></script>
 </body>
 </html>
