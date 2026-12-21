@@ -459,20 +459,20 @@ function bindToolOrder() {
   }, true);
 }
 /* ---------- 첫 화면 팝업: 이번 달 아이쿡 주문 안내 ----------
-   '일주일간 보지 않기'를 누르면 7일 동안 안 뜹니다.
+   '하루 동안 보지 않기'를 누르면 24시간 동안 안 뜹니다. (DAYS 숫자로 날 수 조정)
    다음 달 안내로 바뀌면(ICOOK_ORDERS) 다시 뜹니다. */
 function icookPopup() {
   if (here !== 'index.html') return;
   const io = icookOrderNow(); if (!io) return;
-  const key = 'ds-pop-icook-' + io.from, DAYS = 7;
-  try { if (Date.now() < +(localStorage.getItem(key) || 0)) return; } catch (e) {}
+  const key = 'ds-pop-icook-' + io.from, DAYS = 1;
+  try { const until = +(localStorage.getItem(key) || 0), left = until - Date.now(); if (left > 0 && left <= DAYS * 864e5) return; } catch (e) {} // 예전에 일주일로 눌러 둔 것은 다시 뜸
   const w = document.createElement('div');
   w.className = 'ds-pop';
   w.innerHTML = `<div class="ds-pop-box" role="dialog" aria-label="${esc(io.m)} 아이쿡 주문 안내">
       <div class="ds-pop-head"><span>${esc(io.m)} 요리활동</span><b>아이쿡 주문 안내</b></div>
       <button class="ds-pop-img" data-zoom="${io.img}" data-cap="${esc(io.m)} 아이쿡 주문 안내"><img src="${io.img}" alt="${esc(io.m)} 아이쿡 주문 안내표"></button>
       <div class="ds-pop-act"><p>그림을 누르면 크게 볼 수 있어요</p><a href="programs.html#cooking">아이쿡 자세히 보기 →</a></div>
-      <div class="ds-pop-foot"><button data-pop-week>일주일간 보지 않기</button><button data-pop-x>닫기 ✕</button></div>
+      <div class="ds-pop-foot"><button data-pop-week>하루 동안 보지 않기</button><button data-pop-x>닫기 ✕</button></div>
     </div>`;
   const close = () => { w.classList.remove('on'); setTimeout(() => w.remove(), 250); };
   w.addEventListener('click', e => {
