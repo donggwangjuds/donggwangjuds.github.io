@@ -939,3 +939,17 @@ section:not(.bg-warm) .mt-group{background:#f5f5f6}
 .ds-pop-head{padding:26px 24px 16px}.ds-pop-head span{font-size:16px;color:#666}.ds-pop-head b{font-size:26px;color:#111}
 .ds-pop-img{padding:0 22px}.ds-pop-img img{border-radius:20px}.ds-pop-act{padding:14px 22px 20px}.ds-pop-act a{background:#111;border-radius:99px;padding:15px;font-size:17px}
 .ds-pop-foot{background:#f5f5f6;border:0}.ds-pop-foot button{padding:16px 10px;font-size:15px;color:#555}
+
+/* 맨 위 소식 띠 (다음 아이쿡 주문일) */
+.news-bar{background:#fff6f2;border-bottom:1px solid #f6e3dc;font-family:inherit}
+.news-bar .nb-in{width:min(1240px,100% - 40px);margin:auto;display:flex;align-items:center;gap:12px;padding:9px 0;font-size:15px;color:#333;line-height:1.4}
+.news-bar img{width:26px;height:26px;object-fit:contain;flex:none;animation:nbHop 2.4s ease-in-out infinite}
+.news-bar .nb-tag{flex:none;font-weight:800;font-size:13px;color:#fff;background:#e8685f;border-radius:99px;padding:3px 10px}
+.news-bar.now .nb-tag{background:#111}
+.news-bar .nb-msg{flex:1;min-width:0}
+.news-bar .nb-msg b{font-weight:800;color:#111}
+.news-bar .nb-go{flex:none;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:#d2554b;cursor:pointer;padding:4px 2px}
+.news-bar .nb-x{flex:none;border:0;background:none;font-size:20px;line-height:1;color:#999;cursor:pointer;padding:2px 4px}
+@keyframes nbHop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-5px)}90%{transform:translateY(0)}}
+@media(max-width:760px){.news-bar .nb-in{width:100%;padding:8px 14px;gap:8px;font-size:13px;flex-wrap:wrap}.news-bar img{display:none}.news-bar .nb-msg{flex-basis:calc(100% - 110px)}.news-bar .nb-go{font-size:13px;margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.news-bar img{animation:none}}

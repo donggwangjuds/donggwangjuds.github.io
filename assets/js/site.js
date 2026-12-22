@@ -19,7 +19,8 @@ const SITE = {
   // 배경음악: file 에 mp3 경로를 넣으면 그 노래를 틀고, 비워 두면 동광주동심 창작곡을 연주합니다.
   //   예) music: { on: true, file: 'assets/audio/brand-song.mp3', volume: 0.5 }
   //   음악을 아예 끄려면 on: false
-  music: { on: false, file: '', volume: 0.5 },
+  //   지금 곡: 「Kids Loop」 The_Mountain 작곡, Pixabay 무료 음원(홈페이지 사용 가능, 출처 표시 의무 없음)
+  music: { on: true, file: 'assets/audio/bgm-kids-loop.mp3', volume: 0.3 },
   mapNaver: 'https://map.naver.com/p/search/' + encodeURIComponent('광주광역시 남구 대남대로 99'),
   mapKakao: 'https://map.kakao.com/link/search/' + encodeURIComponent('광주광역시 남구 대남대로 99'),
   staff: [
@@ -223,8 +224,11 @@ const TODAY = (() => {
    from: 이 날부터 첫 화면·아이쿡 카드에 이 달 안내가 보입니다 (다음 달 줄의 from 전날까지)
    to  : 이 날이 지나면 안내를 숨깁니다 (다음 달 안내가 아직 없을 때 대비) */
 const ICOOK_ORDERS = [
-  { m: '1월', from: '2026-12-01', to: '2027-01-31', img: 'assets/docs/icook/icook-2027-01-order.jpg', menu: '버섯 잡채 밀전병, 꿀떡 당고, 스틱 강정, 부엉이 라이스 칩' },
-  { m: '2월', from: '2027-01-13', to: '2027-02-28', img: 'assets/docs/icook/icook-2027-02-order.jpg', menu: '동글 찹떡 경단, 약과 샌드, 라이스페이퍼 만두, 프레첼 초콜릿' },
+  { m: '1월', from: '2026-12-01', to: '2027-01-31', img: 'assets/docs/icook/icook-2027-01-order.jpg', menu: '버섯 잡채 밀전병, 꿀떡 당고, 스틱 강정, 부엉이 라이스 칩',
+    // 주문일(월·화)과 그 주문으로 하는 요리활동 날(수·목·금). 맨 위 소식 띠의 남은 날 계산에 씁니다.
+    orders: [['2026-12-21', '2026-12-22', '1월 6~8일'], ['2026-12-28', '2026-12-29', '1월 13~15일'], ['2027-01-04', '2027-01-05', '1월 20~22일'], ['2027-01-11', '2027-01-12', '1월 27~29일']] },
+  { m: '2월', from: '2027-01-13', to: '2027-02-28', img: 'assets/docs/icook/icook-2027-02-order.jpg', menu: '동글 찹떡 경단, 약과 샌드, 라이스페이퍼 만두, 프레첼 초콜릿',
+    orders: [['2027-01-18', '2027-01-19', '2월 3~5일'], ['2027-01-25', '2027-01-26', '2월 10~12일'], ['2027-02-01', '2027-02-02', '2월 17~19일·24~26일']] },
 ];
 function icookOrderNow() {
   const t = `${TODAY.getFullYear()}-${String(TODAY.getMonth() + 1).padStart(2, '0')}-${String(TODAY.getDate()).padStart(2, '0')}`;
@@ -458,7 +462,43 @@ function bindToolOrder() {
     openToolOrder();
   }, true);
 }
-/* ---------- 첫 화면 팝업: 이번 달 아이쿡 주문 안내 ----------
+/* ---------- 맨 위 소식 띠: 다음 아이쿡 주문일까지 남은 날 ----------
+   ICOOK_ORDERS 의 orders(주문 시작일, 주문 마지막 날, 요리활동 날)를 보고 날마다 저절로 바뀝니다.
+   주문일이 남아 있지 않으면 띠가 나오지 않습니다. × 를 누르면 그날 하루 숨깁니다. */
+function newsBar() {
+  const top = document.querySelector('header.top'); if (!top) return;
+  const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const today = ymd(TODAY);
+  try { if (localStorage.getItem('ds-news-x') === today) return; } catch (e) {}
+  const all = ICOOK_ORDERS.flatMap(o => (o.orders || []).map(([s, e, ev]) => ({ s, e, ev, img: o.img, m: o.m })));
+  const nx = all.filter(x => x.e >= today).sort((a, b) => a.s < b.s ? -1 : 1)[0]; if (!nx) return;
+  const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const wk = '일월화수목금토', md = s => { const d = day(s); return `${d.getMonth() + 1}월 ${d.getDate()}일(${wk[d.getDay()]})`; };
+  const left = Math.round((day(nx.s) - day(today)) / 864e5);
+  let tag, msg;
+  if (left > 0) { tag = `D-${left}`; msg = `다음 아이쿡 주문일은 <b>${md(nx.s)}~${md(nx.e).replace(/^\d+월 /, '')}</b>이에요 · ${nx.ev} 요리활동분`; }
+  else if (today < nx.e) { tag = '주문 중'; msg = `<b>${nx.ev}</b> 요리활동 아이쿡 주문을 받고 있어요 · ${md(nx.e)}까지`; }
+  else { tag = '오늘 마감'; msg = `<b>${nx.ev}</b> 요리활동 아이쿡 주문은 오늘까지예요`; }
+  const bar = document.createElement('div'); bar.className = 'news-bar' + (left <= 0 ? ' now' : '');
+  bar.innerHTML = `<div class="nb-in"><img src="img/char-ball.webp" alt=""><span class="nb-tag">${tag}</span><span class="nb-msg">${msg}</span><button type="button" class="nb-go" data-zoom="${nx.img}" data-cap="${esc(nx.m)} 아이쿡 주문 안내">주문표 보기 →</button><button type="button" class="nb-x" aria-label="오늘 하루 소식 숨기기">×</button></div>`;
+  top.insertAdjacentElement('afterend', bar);
+  bar.querySelector('.nb-x').onclick = () => { try { localStorage.setItem('ds-news-x', today); } catch (e) {} bar.remove(); };
+}
+/* ---------- 첫 화면 캐릭터: 마우스를 올리거나 누르면 통 튀고, 가끔 혼자 뛰기도 합니다 ---------- */
+function castPlay() {
+  const cast = document.querySelector('.hero .cast'); if (!cast) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const kids = [...cast.children], groups = [];
+  kids.forEach((el, i) => { if (el.tagName !== 'IMG' || el.classList.contains('season-item')) return;
+    const g = [el]; const sh = kids[i - 1]; if (sh && sh.tagName === 'I') g.push(sh);
+    for (let j = i + 1; j < kids.length && kids[j].classList.contains('season-item'); j++) g.push(kids[j]);
+    groups.push(g); });
+  const hop = g => { if (g[0].classList.contains('hop')) return; g.forEach(el => el.classList.add('hop'));
+    setTimeout(() => g.forEach(el => el.classList.remove('hop')), 750); };
+  cast.style.pointerEvents = 'auto';
+  groups.forEach(g => { g[0].style.cursor = 'pointer'; g[0].addEventListener('pointerenter', () => hop(g)); g[0].addEventListener('click', () => hop(g)); });
+  setInterval(() => { if (document.hidden) return; hop(groups[Math.floor(Math.random() * groups.length)]); }, 4200);
+}/* ---------- 첫 화면 팝업: 이번 달 아이쿡 주문 안내 ----------
    '하루 동안 보지 않기'를 누르면 24시간 동안 안 뜹니다. (DAYS 숫자로 날 수 조정)
    다음 달 안내로 바뀌면(ICOOK_ORDERS) 다시 뜹니다. */
 function icookPopup() {
@@ -1000,6 +1040,8 @@ bindAsk();
 bindMaterials();
 bindToolOrder();
 icookPopup();
+try { newsBar(); } catch (e) {}
+try { castPlay(); } catch (e) {}
 try { initMusic(); } catch (e) {} // 저장 공간을 막은 브라우저에서도 멈추지 않게
 // 주소 끝 #이름 으로 들어오면, 나중에 그려지는 칸(예: events.html#igloo)으로 이동
 // 위에 붙어 따라오는 메뉴·배너(상단 메뉴, 프로그램 영역 배너, 행사 바로가기 줄)의 높이를 재서 그만큼 아래에 멈춤
