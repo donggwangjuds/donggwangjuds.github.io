@@ -222,12 +222,13 @@ const TODAY = (() => {
 /* ---------- 아이쿡 월별 주문 안내 ----------
    매달 새 주문 안내표가 나오면 한 줄 추가하세요.
    from: 이 날부터 첫 화면·아이쿡 카드에 이 달 안내가 보입니다 (다음 달 줄의 from 전날까지)
-   to  : 이 날이 지나면 안내를 숨깁니다 (다음 달 안내가 아직 없을 때 대비) */
+   to  : 이 날이 지나면 안내를 숨깁니다 (다음 달 안내가 아직 없을 때 대비)
+   pop : 첫 화면 팝업에 이 날부터 미리 같이 보여 줍니다 (앞 달 주문이 끝나지 않았으면 두 달을 함께 보여 줌) */
 const ICOOK_ORDERS = [
   { m: '1월', from: '2026-12-01', to: '2027-01-31', img: 'assets/docs/icook/icook-2027-01-order.jpg', menu: '버섯 잡채 밀전병, 꿀떡 당고, 스틱 강정, 부엉이 라이스 칩',
     // 주문일(월·화)과 그 주문으로 하는 요리활동 날(수·목·금). 맨 위 소식 띠의 남은 날 계산에 씁니다.
     orders: [['2026-12-21', '2026-12-22', '1월 6~8일'], ['2026-12-28', '2026-12-29', '1월 13~15일'], ['2027-01-04', '2027-01-05', '1월 20~22일'], ['2027-01-11', '2027-01-12', '1월 27~29일']] },
-  { m: '2월', from: '2027-01-13', to: '2027-02-28', img: 'assets/docs/icook/icook-2027-02-order.jpg', menu: '동글 찹떡 경단, 약과 샌드, 라이스페이퍼 만두, 프레첼 초콜릿',
+  { m: '2월', from: '2027-01-13', pop: '2027-01-01', to: '2027-02-28', img: 'assets/docs/icook/icook-2027-02-order-v2.jpg', menu: '동글 찹떡 경단, 약과 샌드, 라이스페이퍼 만두, 프레첼 초콜릿',
     orders: [['2027-01-18', '2027-01-19', '2월 3~5일'], ['2027-01-25', '2027-01-26', '2월 10~12일'], ['2027-02-01', '2027-02-02', '2월 17~19일·24~26일']] },
 ];
 function icookOrderNow() {
@@ -504,19 +505,34 @@ function castPlay() {
    다음 달 안내로 바뀌면(ICOOK_ORDERS) 다시 뜹니다. */
 function icookPopup() {
   if (here !== 'index.html') return;
-  const io = icookOrderNow(); if (!io) return;
-  const key = 'ds-pop-icook-' + io.from, DAYS = 1;
+  const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, t = ymd(TODAY);
+  // 지금 주문할 수 있는 달: 안내 기간 안이고, 그 달 주문 마감이 아직 남은 것 (1월 1일부터는 1월분·2월분 함께)
+  let list = ICOOK_ORDERS.filter(o => (o.pop || o.from) <= t && t <= o.to && (!o.orders || o.orders.some(x => x[1] >= t)));
+  if (!list.length) { const one = icookOrderNow(); if (!one) return; list = [one]; }
+  const key = 'ds-pop-icook-' + list.map(o => o.from).join('+'), DAYS = 1;
   try { const until = +(localStorage.getItem(key) || 0), left = until - Date.now(); if (left > 0 && left <= DAYS * 864e5) return; } catch (e) {} // 예전에 일주일로 눌러 둔 것은 다시 뜸
+  const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const wk = '일월화수목금토', md = s => { const d = day(s); return `${d.getMonth() + 1}월 ${d.getDate()}일(${wk[d.getDay()]})`; };
+  const due = o => { const x = (o.orders || []).find(r => r[1] >= t); if (!x) return '';
+    const when = x[1] === t ? '오늘' : x[0] <= t ? `${md(x[1])}까지` : `${md(x[0])}~${md(x[1]).replace(/^\d+월 /, '')}`;
+    return `<b>${esc(x[2])} 요리활동분</b> 마감 ${when}`; };
+  const two = list.length > 1, names = list.map(o => o.m).join('·');
   const w = document.createElement('div');
   w.className = 'ds-pop';
-  w.innerHTML = `<div class="ds-pop-box" role="dialog" aria-label="${esc(io.m)} 아이쿡 주문 안내">
-      <div class="ds-pop-head"><span>${esc(io.m)} 요리활동</span><b>아이쿡 주문 안내</b></div>
-      <button class="ds-pop-img" data-zoom="${io.img}" data-cap="${esc(io.m)} 아이쿡 주문 안내"><img src="${io.img}" alt="${esc(io.m)} 아이쿡 주문 안내표"></button>
+  w.innerHTML = `<div class="ds-pop-box" role="dialog" aria-label="${esc(names)} 아이쿡 주문 안내">
+      <div class="ds-pop-head"><span>${esc(names)} 요리활동</span><b>아이쿡 주문 안내</b>${two ? `<em>${esc(list[1].m)}분도 지금 미리 주문할 수 있어요</em>` : ''}</div>
+      ${two ? `<div class="ds-pop-tabs" role="tablist">${list.map((o, i) => `<button type="button" role="tab" data-pop-tab="${i}" class="${i ? '' : 'on'}" aria-selected="${!i}">${esc(o.m)}분</button>`).join('')}</div>` : ''}
+      ${list.map((o, i) => `<div class="ds-pop-pane" data-pop-pane="${i}"${i ? ' hidden' : ''}>
+        ${due(o) ? `<p class="ds-pop-due">${due(o)}</p>` : ''}
+        <button class="ds-pop-img" data-zoom="${o.img}" data-cap="${esc(o.m)} 아이쿡 주문 안내"><img src="${o.img}" alt="${esc(o.m)} 아이쿡 주문 안내표"></button></div>`).join('')}
       <div class="ds-pop-act"><p>그림을 누르면 크게 볼 수 있어요</p><a href="programs.html#cooking">아이쿡 자세히 보기 →</a></div>
       <div class="ds-pop-foot"><button data-pop-week>하루 동안 보지 않기</button><button data-pop-x>닫기 ✕</button></div>
     </div>`;
   const close = () => { w.classList.remove('on'); setTimeout(() => w.remove(), 250); };
   w.addEventListener('click', e => {
+    const tb = e.target.closest('[data-pop-tab]');
+    if (tb) { w.querySelectorAll('[data-pop-tab]').forEach(b => { const on = b === tb; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+      w.querySelectorAll('[data-pop-pane]').forEach(p => { p.hidden = p.dataset.popPane !== tb.dataset.popTab; }); return; }
     if (e.target === w || e.target.closest('[data-pop-x]')) close();
     else if (e.target.closest('[data-pop-week]')) { try { localStorage.setItem(key, String(Date.now() + DAYS * 864e5)); } catch (x) {} close(); }
     else if (e.target.closest('[data-zoom]')) setTimeout(close, 50);
