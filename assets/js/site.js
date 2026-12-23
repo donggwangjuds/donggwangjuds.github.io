@@ -276,6 +276,7 @@ const SEASON = (() => {
     garden: between(301, 731) && { label: '봄·여름 추천 행사', c: 'spring', hot: true },
     sea: between(601, 831) && { label: '여름 추천 행사', c: 'summer', hot: true },
     camping: { label: '사계절 추천 행사', c: 'all', hot: season === 'autumn' },
+    glamping: TODAY < new Date(2027, 3, 1) ? { label: '2027년 4월 새 행사', c: 'spring', hot: false } : { label: '새 행사', c: 'spring', hot: between(401, 1031) },
     market: { label: rush ? `${rush.name} 전 빠른 예약` : '명절 전 예약 필수', c: 'holiday', hot: !!rush },
   };
   return { season, snow: season === 'winter', greetEn, greetKo, bg, schoolYear, rush, picks: PICKS, between, md, y };
@@ -601,6 +602,7 @@ function eventCard(it, g) {
   let media = '';
   if (it.yt) media = `<button class="ev-media vid" data-yt="${it.yt}" data-title="${esc(it.title)}" aria-label="${esc(it.title)} 영상 보기"><img src="https://i.ytimg.com/vi/${it.yt}/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></button>`;
   else if (it.img) media = `<button class="ev-media pic" data-zoom="${it.img}" data-cap="${esc(it.title)}"><img src="${it.img}" alt="${esc(it.title)}" loading="lazy"></button>`;
+  else if (it.gallery && it.lead) { const G = it.gallery, more = G.length - 5; media = `<div class="ev-gal lead">${G.map((s, k) => `<button data-zoom="${s}" data-group="${esc(it.title)}" data-cap="${esc(it.title)}"${k > 4 ? ' hidden data-keep' : ''}${k === 4 && more > 0 ? ` data-more="+${more}"` : ''}><img src="${s}" alt="${k ? '' : esc(it.title) + ' 행사 모습'}" loading="lazy"></button>`).join('')}</div>`; }
   else if (it.gallery) media = `<div class="ev-gal">${it.gallery.map(s => `<button data-zoom="${s}" data-group="${esc(it.title)}" data-cap="${esc(it.title)}"><img src="${s}" alt="" loading="lazy"></button>`).join('')}</div>`;
   const pk = (it.anchor && SEASON.picks[it.anchor]) || (it.pick ? { label: it.pick, c: 'winter', hot: true } : null);
   return `
@@ -814,7 +816,7 @@ function bindViewer() {
     const vd = e.target.closest('[data-video]');
     if (vd) { e.preventDefault(); window.dsViewer.video(vd.dataset.video, vd.dataset.title || ''); return; }
     const z = e.target.closest('[data-zoom]');
-    if (z) { e.preventDefault(); const gname = z.dataset.group; list = gname ? [...document.querySelectorAll(`[data-zoom][data-group="${gname}"]`)].filter(x => x.offsetParent !== null) : [z]; idx = Math.max(0, list.indexOf(z)); show(); v.classList.add('open'); }
+    if (z) { e.preventDefault(); const gname = z.dataset.group; list = gname ? [...document.querySelectorAll(`[data-zoom][data-group="${gname}"]`)].filter(x => x.offsetParent !== null || x.dataset.keep !== undefined) : [z]; idx = Math.max(0, list.indexOf(z)); show(); v.classList.add('open'); }
   });
   v.querySelector('.vx').onclick = close;
   v.addEventListener('click', e => { if (e.target === v) close(); });

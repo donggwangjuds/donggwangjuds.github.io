@@ -445,6 +445,27 @@ const EVENT_GROUPS = [
     "anchor": "camping"
    },
    {
+    "title": "숲속 글램핑",
+    "sub": "",
+    "age": "",
+    "tag": "",
+    "desc": "원 안이 별빛 가득한 숲속 캠핑장으로 바뀌어요.\n꼬마전구가 반짝이는 텐트에서 쉬어 보고\n모닥불 앞에서 바비큐 굽기 놀이까지!\n멀리 가지 않아도 캠핑 온 듯한 하루를 선물해 보세요.",
+    "materials": "텐트 · 꼬마전구와 깃발 장식 · 숲과 밤하늘 배경 · 모닥불과 랜턴 소품 · 바비큐 놀이 재료 · 통나무 방석",
+    "note": "2027년 4월부터 진행할 수 있어요",
+    "info": [],
+    "lead": true,
+    "gallery": [
+     "assets/img/events/glamping/1.jpg",
+     "assets/img/events/glamping/2.jpg",
+     "assets/img/events/glamping/3.jpg",
+     "assets/img/events/glamping/4.jpg",
+     "assets/img/events/glamping/5.jpg",
+     "assets/img/events/glamping/6.jpg",
+     "assets/img/events/glamping/7.jpg"
+    ],
+    "anchor": "glamping"
+   },
+   {
     "title": "옛~ 장터",
     "sub": "",
     "age": "",
