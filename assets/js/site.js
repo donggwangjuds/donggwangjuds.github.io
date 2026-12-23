@@ -476,9 +476,9 @@ function newsBar() {
   const wk = '일월화수목금토', md = s => { const d = day(s); return `${d.getMonth() + 1}월 ${d.getDate()}일(${wk[d.getDay()]})`; };
   const left = Math.round((day(nx.s) - day(today)) / 864e5);
   let tag, msg;
-  if (left > 0) { tag = `D-${left}`; msg = `다음 아이쿡 주문일은 <b>${md(nx.s)}~${md(nx.e).replace(/^\d+월 /, '')}</b>이에요 · ${nx.ev} 요리활동분`; }
-  else if (today < nx.e) { tag = '주문 중'; msg = `<b>${nx.ev}</b> 요리활동 아이쿡 주문을 받고 있어요 · ${md(nx.e)}까지`; }
-  else { tag = '오늘 마감'; msg = `<b>${nx.ev}</b> 요리활동 아이쿡 주문은 오늘까지예요`; }
+  if (left > 0) { tag = `D-${left}`; msg = `<b>${nx.ev} 요리활동분</b> 아이쿡 마감이 <b>${md(nx.s)}~${md(nx.e).replace(/^\d+월 /, '')}</b>이에요`; }
+  else if (today < nx.e) { tag = '주문 중'; msg = `<b>${nx.ev} 요리활동분</b> 아이쿡 마감이 <b>${md(nx.e)}</b>까지예요`; }
+  else { tag = '오늘 마감'; msg = `<b>${nx.ev} 요리활동분</b> 아이쿡 마감이 <b>오늘</b>이에요`; }
   const bar = document.createElement('div'); bar.className = 'news-bar' + (left <= 0 ? ' now' : '');
   bar.innerHTML = `<div class="nb-in"><img src="img/char-ball.webp" alt=""><span class="nb-tag">${tag}</span><span class="nb-msg">${msg}</span><button type="button" class="nb-go" data-zoom="${nx.img}" data-cap="${esc(nx.m)} 아이쿡 주문 안내">주문표 보기 →</button><button type="button" class="nb-x" aria-label="오늘 하루 소식 숨기기">×</button></div>`;
   top.insertAdjacentElement('afterend', bar);
