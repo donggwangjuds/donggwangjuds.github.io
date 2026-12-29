@@ -1008,3 +1008,40 @@ section:not(.bg-warm) .mt-group{background:#f5f5f6}
 .ice-season-tx em.sp{background:#4aa86a}.ice-season-tx em.su{background:#2fa3c4}.ice-season-tx em.wi{background:#5a8fd0}
 @media (max-width:860px){.ice-season{grid-template-columns:1fr;gap:18px;padding-top:22px}}
 @media (max-width:860px){.ice-box{grid-template-columns:1fr;gap:22px;padding:18px;border-radius:24px}.ice-price .now b{font-size:30px}}
+/* 원운영상품·자료실 바로가기 배너 (프로그램 영역 배너와 같은 모양, 페이지 전체에서 따라옴) */
+.sub-bar{margin:18px 0 0;padding:12px 0 4px}
+.sub-bar .pg-cats{padding-bottom:8px}
+.sub-bar + section,.sub-bar + .ice-sale{padding-top:40px}
+
+/* 자료실: 제철콘텐츠 설날편 */
+.seol-box{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px;align-items:start}
+.seol-card{display:flex;flex-direction:column;gap:10px;position:sticky;top:calc(var(--top-h,98px) + 90px)}
+.seol-cover{all:unset;cursor:zoom-in;position:relative;display:block;border-radius:22px;overflow:hidden;background:#fff;border:1px solid #ededef;box-shadow:var(--shadow)}
+.seol-cover img{display:block;width:100%;aspect-ratio:1414/2000;object-fit:cover}
+.seol-cover span{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.7);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+.seol-pages{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seol-pages button{all:unset;cursor:zoom-in;border-radius:14px;overflow:hidden;background:#fff;border:1px solid #ededef;display:flex;flex-direction:column}
+.seol-pages img{width:100%;aspect-ratio:1414/900;object-fit:cover;object-position:top}
+.seol-pages span{font-size:13px;font-weight:600;text-align:center;padding:6px 0;background:#f5f5f6}
+.seol-tx > small{color:#666;font-weight:600;font-size:13px}
+.seol-tx h3{margin:2px 0 8px;font-size:24px;color:var(--navy)}
+.seol-tx > p{margin:0;color:#555;line-height:1.75}
+.seol-cons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.seol-con{background:#fff;border:1.5px solid #ededef;border-radius:20px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px}
+.seol-con em{align-self:flex-start;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;border-radius:999px;padding:3px 10px}
+.seol-con.c1 em{background:#d9534a}.seol-con.c2 em{background:#3b4a8a}
+.seol-con h4{margin:4px 0 0;font-size:18.5px;color:var(--navy)}
+.seol-con .seol-meta{margin:0;font-size:13.5px;font-weight:700;color:#4f8f6a}
+.seol-con p{margin:0;font-size:14.5px;color:#555;line-height:1.65}
+.seol-con ul{margin:4px 0 6px;padding-left:18px;font-size:14px;color:#444;line-height:1.6}
+.seol-con .btn{margin-top:auto;justify-content:center;background:#14365c!important;color:#fff!important;border-color:#14365c!important}.seol-con .btn:hover{background:#0d2742!important}
+.seol-con .btn small{font-weight:500;color:#c9d6e6;margin-left:6px;font-size:12px}
+.seol-inc{margin-top:16px;background:#f5f8f4;border-radius:18px;padding:16px 18px}
+.seol-inc b{color:var(--navy)}.seol-inc > span{font-size:13px;color:#777}
+.seol-inc ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:7px}
+.seol-inc li{display:flex;gap:10px;align-items:baseline;font-size:14.5px;color:#444;line-height:1.5}
+.seol-inc i{flex:none;min-width:84px;font-style:normal;font-weight:700;font-size:13px;color:#2f6b4c;background:#fff;border-radius:8px;padding:2px 8px;text-align:center}
+.seol-pw{margin:14px 0 0;font-weight:700;color:#d6402f;font-size:14.5px}
+.seol-note{margin:6px 0 0;font-size:13.5px;color:#777;line-height:1.6}
+@media (max-width:900px){.seol-box{grid-template-columns:1fr;gap:22px}.seol-card{position:static;max-width:460px;margin:0 auto;width:100%}}
+@media (max-width:640px){.seol-card{max-width:300px}.seol-cons{grid-template-columns:1fr}.seol-inc li{flex-direction:column;gap:3px}.sub-bar{margin-top:10px}}
