@@ -966,3 +966,45 @@ section:not(.bg-warm) .mt-group{background:#f5f5f6}
 
 .mc-event{background:#fff4e4;border-color:#f3c991;color:#a2531c}.mc-event:hover{background:#ffe8c8}
 
+
+/* 한정 특가: 얼음 블럭 (원운영상품) */
+.ice-sale{padding-bottom:0}
+.ice-box{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;background:linear-gradient(160deg,#e6f1fc,#f6fafe 60%,#fff);border-radius:32px;padding:36px}
+.ice-pics{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ice-main{all:unset;cursor:zoom-in;position:relative;display:block;border-radius:24px;overflow:hidden;background:#fff;aspect-ratio:16/10}
+.ice-main img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.ice-main:hover img{transform:scale(1.04)}
+.ice-flag{position:absolute;left:14px;top:14px;background:#d6402f;color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px}
+.ice-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ice-thumbs button{all:unset;cursor:zoom-in;background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;align-items:center;border:1.5px solid #d9e7f5}
+.ice-thumbs img{width:100%;aspect-ratio:1/1;object-fit:contain;padding:8px;box-sizing:border-box}
+.ice-thumbs .cover img{object-fit:cover;padding:0}
+.ice-thumbs span{width:100%;text-align:center;font-size:13px;font-weight:600;color:#14365c;background:#eef5fc;padding:6px 0}
+.ice-tx .eyebrow{color:#2c7be0}
+.ice-tx h2{margin:4px 0 10px;color:#14365c}
+.ice-tx h2 small{font-size:.6em;color:#2c7be0;margin-left:4px}
+.ice-lead{color:#4a5a6b;font-size:16px;margin:0}
+.ice-feat{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ice-feat li{background:#fff;border:1.5px solid #d9e7f5;border-radius:14px;padding:10px 14px;font-size:13.5px;color:#5a6b7d}
+.ice-feat b{display:block;font-size:15.5px;color:#14365c}
+.ice-comp{margin:12px 0 0;font-size:14.5px;color:#3c4c5d}.ice-comp b{color:#14365c;margin-right:6px}
+.ice-price{margin-top:16px;background:#14365c;color:#fff;border-radius:20px;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ice-price .was{color:#b9cde3;font-size:15px}.ice-price .was s{color:#e3ecf6;font-weight:700}.ice-price .was small{display:block;font-size:12px;opacity:.8}
+.ice-price .now{text-align:right}.ice-price .now span{display:block;font-size:14px;font-weight:700;color:#ffd36b}
+.ice-price .now b{font-size:36px;font-weight:800;letter-spacing:-1px;line-height:1.1}.ice-price .now b small{font-size:18px;margin-left:2px}
+.ice-limit{margin:10px 0 0;font-size:14px;font-weight:700;color:#d6402f}
+.ice-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.ice-act .ice-ask{background:#14365c;color:#fff;border-color:#14365c}
+.ice-season{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;border-top:1.5px solid #d9e7f5;padding-top:30px}
+.ice-sum{all:unset;cursor:zoom-in;position:relative;display:block;border-radius:24px;overflow:hidden;background:#fff}
+.ice-sum img{width:100%;display:block;transition:transform .4s}
+.ice-sum:hover img{transform:scale(1.03)}
+.ice-sum span{position:absolute;right:12px;bottom:12px;background:rgba(20,54,92,.8);color:#fff;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px}
+.ice-season-tx h3{margin:0 0 8px;color:#14365c;font-size:24px}
+.ice-season-tx p{margin:0;color:#4a5a6b;font-size:15.5px}
+.ice-season-tx ul{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:10px}
+.ice-season-tx li{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #d9e7f5;border-radius:14px;padding:10px 14px;font-size:15px;color:#3c4c5d;font-weight:600}
+.ice-season-tx em{font-style:normal;flex:none;min-width:58px;text-align:center;color:#fff;font-size:13px;font-weight:700;border-radius:8px;padding:3px 8px}
+.ice-season-tx em.sp{background:#4aa86a}.ice-season-tx em.su{background:#2fa3c4}.ice-season-tx em.wi{background:#5a8fd0}
+@media (max-width:860px){.ice-season{grid-template-columns:1fr;gap:18px;padding-top:22px}}
+@media (max-width:860px){.ice-box{grid-template-columns:1fr;gap:22px;padding:18px;border-radius:24px}.ice-price .now b{font-size:30px}}

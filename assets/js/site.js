@@ -333,6 +333,9 @@ function seasonNotices() {
   // 아이쿡 월별 주문 안내: 아래 ICOOK_ORDERS 에서 오늘 날짜에 맞는 달이 자동으로 나옵니다
   const io = icookOrderNow();
   if (io) add(88, { c: 'cook', tag: '아이쿡 주문 안내', title: `${io.m} 아이쿡 요리 주문 안내`, text: `${io.menu}. 행사일 2주 전 월·화에 주문해 주세요.`, href: 'programs.html#cooking', zoom: io.img, go: `${io.m} 요리활동 아이쿡 주문 안내 알아보러 가기`, more: '주문 안내 보기' });
+  // 한정 특가 (얼음 블럭): 판매가 끝나면 on 을 false 로 바꾸면 첫 화면 칸이 사라져요
+  const ICE_SALE = { on: true, from: '2026-12-29', to: '2027-12-31' };
+  add(ICE_SALE.on && inRange(ICE_SALE.from, ICE_SALE.to) && 86, { c: 'winter', tag: '한정 수량 특가', title: '얼음 블럭 40P 한정 특가', text: '얼음처럼 투명하게 반짝이는 쌓기 블럭 40개. 여름엔 냇가, 겨울엔 이글루로 사계절 활용해요. 동광주동심 특가 260,000원.', href: 'support.html#iceblock', go: '얼음 블럭 한정 특가 보러 가기', more: '특가 보기' });
   // 교구 주문 (두손아이 쇼핑몰, 새 창)
   add(87, { c: 'tools', tag: '교구 주문', title: '한 해 마무리·새 학기 준비, 교구 주문', text: '한 해 마무리부터 새 학기 교실 준비까지, 두손아이 쇼핑몰에서 교재·교구를 한 번에 주문하세요.', href: 'support.html#dooson', order: true, go: '한 해 마무리·새 학기 준비, 교구 주문하기', more: '두손아이 바로가기' });
   add(b(101, 310) ? 82 : b(1201, 1231) ? 70 : 0, { c: '', tag: '새 학기 준비', title: '원복·가방·교재교구 주문', text: '3월 입학 일정에 맞춰 원복과 가방, 교재교구를 미리 준비하세요.', href: 'support.html', more: '원운영상품 보기' });
@@ -348,8 +351,8 @@ function quickText(n) {
   const S = SEASON, io = icookOrderNow();
   if (n.zoom) return [`${io.m} 요리활동 아이쿡`, '주문 안내 보기'];
   if (n.order) return [...(S.between(1101, 310) ? ['새 학기 준비', '교구 주문하기'] : ['교재·교구 주문', '주문 요청하기'])];
-  const T = { 'programs.html#reading': '2027 신규 프로그램', 'programs.html': `${S.schoolYear}학년도 프로그램`, 'events.html#market': '옛장터 시장놀이', 'events.html#igloo': '이글루 겨울놀이', 'events.html#garden': '가드닝 꽃심기', 'events.html#sea': '바다여행 물놀이', 'events.html#camping': '룰루랄라 감성 캠핑', 'support.html': '원복·가방 준비', 'parent-education.html': '부모참여·초청 행사', 'contact.html': '프로그램 상담' };
-  return [T[n.href] || n.tag, n.href === 'contact.html' ? '상담 문의하기' : '알아보러 가기'];
+  const T = { 'programs.html#reading': '2027 신규 프로그램', 'programs.html': `${S.schoolYear}학년도 프로그램`, 'events.html#market': '옛장터 시장놀이', 'events.html#igloo': '이글루 겨울놀이', 'events.html#garden': '가드닝 꽃심기', 'events.html#sea': '바다여행 물놀이', 'events.html#camping': '룰루랄라 감성 캠핑', 'support.html': '원복·가방 준비', 'parent-education.html': '부모참여·초청 행사', 'contact.html': '프로그램 상담', 'support.html#iceblock': '얼음 블럭 한정 특가' };
+  return [T[n.href] || n.tag, n.href === 'contact.html' ? '상담 문의하기' : n.href === 'support.html#iceblock' ? '특가 보러 가기' : '알아보러 가기'];
 }
 function renderQuickCards(box) {
   const look = [['#e3f4db', 'half', 93], ['#ffe3de', 'ball', 112], ['#e1eaff', 'cube', 112], ['#fff1c4', 'tri', 112]];
