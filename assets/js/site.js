@@ -432,7 +432,10 @@ function renderResources() {
 const DOOSON_URL = 'https://dooson-i.com/';
 function openToolOrder() {
   const touch = window.matchMedia('(pointer:coarse)').matches;
-  const opts = (SITE.staff || []).map((s, i) => `<option value="${i}">${esc(s.name)} ${esc(s.role)} (${esc(s.tel)})</option>`).join('');
+  // 받을 담당자: 이선희 실장 대신 사무실 (문자는 휴대폰 담당자에게만 보낼 수 있어요)
+  const OFFICE = { name: '사무실', role: '', tel: '062-673-2187', tel2: '061-802-2187', office: true };
+  const toWho = [...(SITE.staff || []).filter(s => s.name !== '이선희'), OFFICE];
+  const opts = toWho.map((s, i) => `<option value="${i}">${s.office ? `사무실 ${esc(s.tel)} (${esc(s.tel2)})` : `${esc(s.name)} ${esc(s.role)} (${esc(s.tel)})`}</option>`).join('');
   window.dsViewer.panel(`<div class="to-pop"><h4>교구 주문 요청</h4>
     <p class="vp-note">교구 주문은 <b>동광주동심 담당자를 통해</b> 진행돼요. 두손아이 쇼핑몰에서 품목을 골라 보내 주시면, 확인 후 주문을 도와드립니다.</p>
     <ol class="to-steps">
@@ -463,20 +466,20 @@ function openToolOrder() {
       const b = e.target.closest('[data-send]'); if (!b) return;
       err.hidden = true; ok.hidden = true;
       if (!f.elements.items.value.trim()) { err.textContent = '품목을 적어 주세요.'; err.hidden = false; f.elements.items.focus(); return; }
-      const s = (SITE.staff || [])[f.elements.who.value];
+      const s = toWho[f.elements.who.value];
       const kind = b.dataset.send, body = msg();
       if (kind === 'sms') {
         if (!s) { err.textContent = '받을 담당자를 골라 주세요.'; err.hidden = false; f.elements.who.focus(); return; }
-        location.href = `sms:${s.tel.replace(/[^0-9]/g, '')}?&body=${encodeURIComponent(body)}`;
+        if (s.office) { err.textContent = '사무실 전화로는 문자를 받을 수 없어요. 담당자를 고르시거나 "내용 복사"나 "메일로 보내기"를 이용해 주세요.'; err.hidden = false; return; }
       } else if (kind === 'copy') {
-        const done = () => { ok.textContent = `복사했어요. ${s ? s.name + ' ' + s.role + '님' : '담당자'} 카카오톡 대화창에 붙여 넣어 보내 주세요.`; ok.hidden = false; };
+        const done = () => { if (s && s.office) ok.innerHTML = `복사했어요. <a href="${SITE.kakao}" target="_blank" rel="noopener">동광주동심 카카오톡 채널</a> 대화창에 붙여 넣어 보내 주세요.`; else ok.textContent = `복사했어요. ${s ? s.name + ' ' + s.role + '님' : '담당자'} 카카오톡 대화창에 붙여 넣어 보내 주세요.`; ok.hidden = false; };
         (navigator.clipboard ? navigator.clipboard.writeText(body) : Promise.reject()).then(done).catch(() => {
           const ta = document.createElement('textarea'); ta.value = body; document.body.appendChild(ta); ta.select();
           try { document.execCommand('copy'); done(); } catch (x) { err.textContent = '복사가 안 돼요. 문자나 메일로 보내 주세요.'; err.hidden = false; }
           ta.remove();
         });
       } else {
-        const subj = `[교구 주문 요청] ${f.elements.org.value.trim()}${s ? ' (' + s.name + ' ' + s.role + ' 담당)' : ''}`;
+        const subj = `[교구 주문 요청] ${f.elements.org.value.trim()}${s ? (s.office ? ' (사무실)' : ' (' + s.name + ' ' + s.role + ' 담당)') : ''}`;
         location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
       }
     });
