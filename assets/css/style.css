@@ -963,3 +963,6 @@ section:not(.bg-warm) .mt-group{background:#f5f5f6}
 
 /* 카드 제목 아래 작은 설명 */
 .card h3 .h3-sub{display:block;margin-top:4px;font-size:16px;font-weight:600;color:#666;letter-spacing:-.2px}
+
+.mc-event{background:#fff4e4;border-color:#f3c991;color:#a2531c}.mc-event:hover{background:#ffe8c8}
+

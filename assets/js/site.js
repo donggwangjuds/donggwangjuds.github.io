@@ -256,6 +256,15 @@ const ICOOK_ORDERS = [
   { m: '2월', from: '2028-01-13', pop: '2028-01-01', to: '2028-02-29', img: 'assets/docs/icook/icook-2028-02-order.jpg', menu: '찹쌀 부꾸미, 라이스페이퍼 딤섬, 블루베리 초코팝, 어묵 꽃다발',
     orders: [['2028-01-17', '2028-01-18', '2월 2~4일'], ['2028-01-24', '2028-01-25', '2월 9~11일'], ['2028-01-31', '2028-02-01', '2월 16~18일'], ['2028-02-07', '2028-02-08', '2월 23~25일']] },
 ];
+/* ---------- 아이쿡 상시 이벤트: 월별 메뉴와 상관없이 언제든 신청하는 수업 (항목을 고치면 팝업·아이쿡 카드에 함께 반영) ---------- */
+const ICOOK_EVENT = {
+  items: [{ name: '핫도그', price: '9,000원' }, { name: '레인보우 미니케이크', price: '12,000원' }],
+  pics: [
+    { src: 'assets/docs/icook/icook-event.jpg', cap: '아이쿡 상시 이벤트 안내' },
+    { src: 'assets/docs/icook/icook-event-hotdog.jpg', cap: '핫도그 활동 순서도' },
+    { src: 'assets/docs/icook/icook-event-cake.jpg', cap: '레인보우 미니케이크 활동 순서도' },
+  ],
+};
 function icookOrderNow() {
   const t = `${TODAY.getFullYear()}-${String(TODAY.getMonth() + 1).padStart(2, '0')}-${String(TODAY.getDate()).padStart(2, '0')}`;
   return ICOOK_ORDERS.filter(o => o.from <= t && t <= o.to).pop() || null;
@@ -553,6 +562,7 @@ function icookPopup() {
       ${list.map((o, i) => `<div class="ds-pop-pane" data-pop-pane="${i}"${i ? ' hidden' : ''}>
         ${due(o) ? `<p class="ds-pop-due">${due(o)}</p>` : ''}
         <button class="ds-pop-img" data-zoom="${o.img}" data-cap="${esc(o.m)} 아이쿡 주문 안내"><img src="${o.img}" alt="${esc(o.m)} 아이쿡 주문 안내표"></button></div>`).join('')}
+      ${typeof ICOOK_EVENT !== 'undefined' ? `<button type="button" class="ds-pop-ev" data-pop-ev><span class="t">상시 이벤트</span><span class="m">${ICOOK_EVENT.items.map(x => `${esc(x.name)} <b>${esc(x.price)}</b>`).join(' · ')}</span><span class="g">보기 →</span></button>` : ''}
       <div class="ds-pop-act"><p>그림을 누르면 크게 볼 수 있어요</p><a href="programs.html#cooking">아이쿡 자세히 보기 →</a></div>
       <div class="ds-pop-foot"><button data-pop-week>하루 동안 보지 않기</button><button data-pop-x>닫기 ✕</button></div>
     </div>`;
@@ -561,6 +571,7 @@ function icookPopup() {
     const tb = e.target.closest('[data-pop-tab]');
     if (tb) { w.querySelectorAll('[data-pop-tab]').forEach(b => { const on = b === tb; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
       w.querySelectorAll('[data-pop-pane]').forEach(p => { p.hidden = p.dataset.popPane !== tb.dataset.popTab; }); return; }
+    if (e.target.closest('[data-pop-ev]')) { close(); window.dsViewer.gallery(ICOOK_EVENT.pics, 0); return; }
     if (e.target === w || e.target.closest('[data-pop-x]')) close();
     else if (e.target.closest('[data-pop-week]')) { try { localStorage.setItem(key, String(Date.now() + DAYS * 864e5)); } catch (x) {} close(); }
     else if (e.target.closest('[data-zoom]')) setTimeout(close, 50);
@@ -715,7 +726,7 @@ function renderCostume() {
 
 /* ---------- 프로그램 자료 (카탈로그 · 리플렛 · 연간계획안 · 영상 · 사이트) ---------- */
 const MAT_TYPES = [
-  ['order', '', '주문 안내'], ['catalog', '', '카탈로그'], ['leaflet', '', '리플렛'], ['plan', '', '연간계획안'], ['video', '▶', '홍보영상'],
+  ['order', '', '주문 안내'], ['event', '', '상시 이벤트'], ['catalog', '', '카탈로그'], ['leaflet', '', '리플렛'], ['plan', '', '연간계획안'], ['video', '▶', '홍보영상'],
 ];
 // 아이쿡 카드에 이번 달 주문 안내 버튼을 따로 붙임
 (function () {
@@ -724,6 +735,7 @@ const MAT_TYPES = [
   const m = PROGRAM_MATERIALS['아이쿡'];
   m.order = [{ t: `${o.m} 아이쿡 주문 안내 (요리활동 일정)`, pages: [o.img] }];
   m.labels = Object.assign({}, m.labels, { order: `${o.m} 주문 안내` });
+  if (typeof ICOOK_EVENT !== 'undefined') { m.event = ICOOK_EVENT.pics.map(x => ({ t: x.cap, img: x.src })); m.labels.event = '상시 이벤트 (' + ICOOK_EVENT.items.map(x => x.name).join('·') + ')'; }
 })();function matOf(name) { return (typeof PROGRAM_MATERIALS !== 'undefined' && PROGRAM_MATERIALS[name]) || null; }
 function matChips(name, withSite = true) {
   const m = matOf(name); if (!m) return '';
