@@ -260,7 +260,7 @@ const ICOOK_ORDERS = [
 const ICOOK_EVENT = {
   items: [{ name: '핫도그', price: '9,000원' }, { name: '레인보우 미니케이크', price: '12,000원' }],
   pics: [
-    { src: 'assets/docs/icook/icook-event.jpg', cap: '아이쿡 상시 이벤트 안내' },
+    { src: 'assets/docs/icook/icook-event-v2.jpg', cap: '아이쿡 상시 이벤트 안내' },
     { src: 'assets/docs/icook/icook-event-hotdog.jpg', cap: '핫도그 활동 순서도' },
     { src: 'assets/docs/icook/icook-event-cake.jpg', cap: '레인보우 미니케이크 활동 순서도' },
   ],
