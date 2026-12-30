@@ -856,11 +856,12 @@ function bindViewer() {
   let list = [], idx = 0;
   const show = () => { const el = list[idx]; const src = el.src || el.dataset.zoom; stage.innerHTML = `<img src="${src}" alt="">`; cap.innerHTML = esc((el.cap ?? el.dataset.cap) || '') + (list.length > 1 ? `  (${idx + 1}/${list.length})` : '') + (el.src ? ` · <a href="${src}" target="_blank" rel="noopener">원본 크게 보기</a>` : '') + (el.pdf ? ` · <a href="${el.pdf}" target="_blank" rel="noopener" download>PDF 내려받기</a>` : ''); v.classList.toggle('multi', list.length > 1);
     /* 다음 쪽 미리 불러오기 */ if (el.pdf) [1, 2].forEach(k => { const nx = list[idx + k]; if (nx && nx.src) (new Image()).src = nx.src; }); v.querySelector('.vb-n').textContent = list.length > 1 ? `${idx + 1} / ${list.length}` : ''; };
-  const close = () => { v.classList.remove('open', 'pane'); stage.innerHTML = ''; };
-  const openYt = (id, title) => { list = []; v.classList.remove('multi', 'pane'); stage.innerHTML = `<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="${esc(title || '')}"></iframe></div>`; cap.innerHTML = `${esc(title || '')} · <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">유튜브에서 보기</a>`; v.classList.add('open'); };
+  const close = () => { v.classList.remove('open', 'pane'); stage.innerHTML = ''; window.dsMusic && window.dsMusic.release(); };
+  const hold = () => { window.dsMusic && window.dsMusic.hold(); };
+  const openYt = (id, title) => { hold(); list = []; v.classList.remove('multi', 'pane'); stage.innerHTML = `<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="${esc(title || '')}"></iframe></div>`; cap.innerHTML = `${esc(title || '')} · <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">유튜브에서 보기</a>`; v.classList.add('open'); };
   window.dsViewer = {
     gallery(items, i = 0) { list = items; idx = i; v.classList.remove('pane'); show(); v.classList.add('open'); },
-    video(src, title) { list = []; v.classList.remove('multi', 'pane'); stage.innerHTML = `<div class="vframe"><video src="${src}" controls autoplay playsinline preload="metadata"></video></div>`; cap.innerHTML = `${esc(title || '')} · <a href="${src}" target="_blank" rel="noopener">새 창에서 보기</a>`; v.classList.add('open'); },
+    video(src, title) { hold(); list = []; v.classList.remove('multi', 'pane'); stage.innerHTML = `<div class="vframe"><video src="${src}" controls autoplay playsinline preload="metadata"></video></div>`; cap.innerHTML = `${esc(title || '')} · <a href="${src}" target="_blank" rel="noopener">새 창에서 보기</a>`; v.classList.add('open'); },
     youtube: openYt,
     panel(html, init) { list = []; v.classList.remove('multi'); v.classList.add('pane'); stage.innerHTML = `<div class="vpanel">${html}</div>`; cap.textContent = ''; v.classList.add('open'); init && init(stage.querySelector('.vpanel')); },
   };
@@ -868,7 +869,7 @@ function bindViewer() {
     const y = e.target.closest('[data-yt]');
     if (y) { e.preventDefault();
       if (location.protocol === 'file:') { window.open('https://www.youtube.com/watch?v=' + y.dataset.yt, '_blank', 'noopener'); return; }
-      list = []; v.classList.remove('multi'); stage.innerHTML = `<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="${y.dataset.title || ''}"></iframe></div>`; cap.innerHTML = `${esc(y.dataset.title || '')} · <a href="https://www.youtube.com/watch?v=${y.dataset.yt}" target="_blank" rel="noopener">유튜브에서 보기</a>`; v.classList.add('open'); return; }
+      hold(); list = []; v.classList.remove('multi'); stage.innerHTML = `<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="${y.dataset.title || ''}"></iframe></div>`; cap.innerHTML = `${esc(y.dataset.title || '')} · <a href="https://www.youtube.com/watch?v=${y.dataset.yt}" target="_blank" rel="noopener">유튜브에서 보기</a>`; v.classList.add('open'); return; }
     const pa = e.target.closest('a[href$=".pdf"]:not([download])');
     if (pa) { const t = [...pa.childNodes].filter(n => !(n.nodeType === 1 && (n.matches('small, .pdf')))).map(n => n.textContent).join('').replace(/카탈로그 PDF 보기/, '').trim();
       const pg = pdfGallery(pa.getAttribute('href'), pa.dataset.title || t || '카탈로그'); if (pg) { e.preventDefault(); window.dsViewer.gallery(pg, 0); return; } }
@@ -1042,6 +1043,9 @@ function initMusic() {
   };
   ['pointerdown', 'keydown', 'touchstart'].forEach(k => document.addEventListener(k, firstTouch, true));
   label();
+  // 영상 창이 열리면 배경음악을 잠시 멈췄다가, 창을 닫으면 다시 재생
+  let held = false;
+  window.dsMusic = { hold() { if (playing) { held = true; stop(); } }, release() { if (held) { held = false; if (wanted) start(); } } };
   if (wanted) start(); // 소리를 허용한 브라우저에서는 바로 재생
 }
 function musicPlaylist() {
