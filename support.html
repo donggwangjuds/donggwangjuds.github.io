@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://donggwangjuds.co.kr/assets/img/og-share-v2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /검색·공유용 정보 -->
-<link rel="stylesheet" href="assets/css/style.css?v=20270104">
+<link rel="stylesheet" href="assets/css/style.css?v=20270105">
 </head>
 <body data-page="support.html">
 <div data-header></div>
@@ -38,17 +38,18 @@
   <!-- 원운영상품 바로가기 배너 (원내행사·부모교육행사와 같은 큰 배너) -->
   <nav class="jump-bar" aria-label="원운영상품 바로가기">
     <div class="wrap">
-      <a href="#iceblock" class="j1"><span class="ic"><img src="img/char-cube.webp" alt=""></span><span><b>신상품</b><small>얼음 블럭 한정 특가</small></span></a>
+      <a href="#iceblock" class="j1"><span class="ic"><img src="img/char-cube.webp" alt=""></span><span><b>특가 교구</b><small>얼음 블럭 · 마그넷 아지트 · 럭스블럭</small></span></a>
       <a href="#wear" class="j2"><span class="ic"><img src="img/do-goods.webp" alt=""></span><span><b>원복 · 가방</b><small>2027 카탈로그</small></span></a>
       <a href="#goods" class="j3"><span class="ic"><img src="img/ev-gift.webp" alt=""></span><span><b>교재 · 교구 · 선물류</b><small>두손아이 주문 · 추천 선물</small></span></a>
     </div>
   </nav>
 
-  <!-- 한정 특가: 얼음 블럭 (판매가 끝나면 이 section 을 지우고, site.js 의 ICE_SALE.on 을 false 로) -->
+  <!-- 특가 교구: 얼음 블럭 / 마그넷 아지트 / 럭스블럭 (얼음 블럭 판매가 끝나면 #iceblock-item 상자를 지우고, site.js 의 ICE_SALE.on 을 false 로) -->
   <section class="ice-sale" id="iceblock">
     <div class="wrap">
-      <div class="sec-intro"><div><div class="eyebrow">NEW</div><h2>신상품</h2><p class="lead">동광주동심이 새로 준비한 상품이에요.</p></div></div>
-      <div class="ice-box rv">
+      <div class="sec-intro"><div><div class="eyebrow">SPECIAL</div><h2>특가 교구</h2><p class="lead">원에서 바로 활용하기 좋은 교구를 특별한 가격으로 준비했어요. 가격과 수량은 편하게 문의해 주세요.</p></div></div>
+      <div class="sp-tabs"><a href="#iceblock-item">얼음 블럭 <em>신제품</em></a><a href="#magnet">마그넷 아지트</a><a href="#luxblock">럭스블럭</a></div>
+      <div class="ice-box rv" id="iceblock-item">
         <div class="ice-pics">
           <button class="ice-main" data-zoom="assets/img/iceblock/wet.jpg" data-group="iceblock" data-cap="얼음 블럭 40P"><img src="assets/img/iceblock/wet.jpg" alt="투명한 화이트 블럭과 파란 블럭" loading="lazy"><span class="ice-flag">한정 수량 특가</span></button>
           <div class="ice-thumbs">
@@ -60,13 +61,13 @@
         </div>
         <div class="ice-tx">
           <div class="eyebrow">LIMITED</div>
-          <h2>얼음 블럭 <small>40P</small></h2>
+          <h2>얼음 블럭 <small>40P</small> <span class="new-badge">신제품</span></h2>
           <p class="ice-lead">얼음처럼 투명하게 반짝이는 쌓기 블럭이에요. 봄·가을엔 집과 다리, 여름엔 시원한 냇가와 징검다리, 겨울엔 이글루와 눈 나라까지 사계절 내내 쌓기 영역에서 활용해요.</p>
           <ul class="ice-feat"><li><b>가벼운 무게</b>아이 혼자서도 번쩍</li><li><b>둥근 모서리</b>손에 닿아도 안심</li><li><b>물결 무늬</b>빛을 받으면 반짝</li><li><b>간편한 관리</b>물로 씻어 말리면 끝</li></ul>
           <p class="ice-comp"><b>구성</b> 블루 20개 + 화이트 20개 · 총 40개 · KC 인증</p>
           <div class="ice-price"><div class="was">쿠팡 판매가 <s>280,000원</s><small>2026년 12월 29일 기준</small></div><div class="now"><span>동광주동심 특가</span><b>260,000<small>원</small></b></div></div>
           <p class="ice-limit">한정 수량으로 준비했어요 · 수량이 다 나가면 마감돼요</p>
-          <div class="ice-act"><a class="btn ice-ask" data-ask href="contact.html">주문 문의하기</a><button class="btn btn-line" data-zoom="assets/img/iceblock/iceblock-sale-a4-v2.jpg" data-cap="얼음 블럭 한정 특가 안내">안내 이미지 크게 보기</button></div>
+          <div class="ice-act"><a class="btn ice-ask" data-ask data-ask-title="얼음 블럭 주문 문의" href="contact.html">주문 문의하기</a><button class="btn btn-line" data-zoom="assets/img/iceblock/iceblock-sale-a4-v2.jpg" data-cap="얼음 블럭 한정 특가 안내">안내 이미지 크게 보기</button></div>
         </div>
         <div class="ice-season">
           <div class="ice-season-tx">
@@ -78,6 +79,55 @@
             <button class="ice-sum" data-zoom="assets/img/iceblock/summer.jpg" data-group="iceblock" data-cap="얼음 블럭 · 여름엔 시원한 냇가 놀이 공간 (활용 예시)"><img src="assets/img/iceblock/summer.jpg" alt="얼음 블럭으로 꾸민 여름 냇가 놀이 공간" loading="lazy"><span>여름 · 시원한 냇가 (활용 예시)</span></button>
             <button class="ice-sum" data-zoom="assets/img/iceblock/winter.jpg" data-group="iceblock" data-cap="얼음 블럭 · 겨울엔 반짝반짝 얼음마을 (활용 예시)"><img src="assets/img/iceblock/winter.jpg" alt="얼음 블럭으로 꾸민 겨울 얼음마을 놀이 공간" loading="lazy"><span>겨울 · 반짝반짝 얼음마을 (활용 예시)</span></button>
           </div>
+        </div>
+      </div>
+
+      <!-- 마그넷 아지트: 가격은 문의로 안내 (그림은 이해를 돕기 위한 예시 그림) -->
+      <div class="ice-box sp-box mg rv" id="magnet">
+        <div class="ice-pics">
+          <div class="mg-art"><img src="assets/img/magnet/azit.svg" alt="자석 판을 이어 만든 아지트 예시 그림"><span class="mg-note">이해를 돕기 위한 예시 그림이에요</span></div>
+          <div class="ice-thumbs mg-thumbs">
+            <div><img src="assets/img/magnet/train.svg" alt=""><span>기차</span></div>
+            <div><img src="assets/img/magnet/tunnel.svg" alt=""><span>터널</span></div>
+            <div><img src="assets/img/magnet/animal.svg" alt=""><span>동물</span></div>
+            <div><img src="assets/img/magnet/star.svg" alt=""><span>별 모양</span></div>
+          </div>
+        </div>
+        <div class="ice-tx">
+          <div class="eyebrow">MAGNET</div>
+          <h2>마그넷 아지트 <small>74pcs</small></h2>
+          <p class="ice-lead">자석으로 붙는 큼직한 판을 이어 아이 키만 한 집과 아지트를 직접 짓는 구조 놀이 교구예요. 다 지은 뒤엔 안으로 들어가 역할놀이와 숨바꼭질 공간으로 놀 수 있어요.</p>
+          <ul class="ice-feat"><li><b>큰 구조 놀이</b>들어가 노는 아지트 크기</li><li><b>자석 연결</b>대기만 하면 착, 단단하게</li><li><b>공간 감각</b>평면 판이 입체 집으로</li><li><b>함께 놀이</b>친구와 힘을 모아 완성</li></ul>
+          <p class="ice-comp"><b>구성</b> 삼각판 · 사각판 · 창문판 · 바퀴 받침 · 원판 · 막대 · 연결 끈 · 보관 가방 등 74pcs</p>
+          <p class="ice-comp"><b>관리</b> 물로 씻을 수 있고, 부딪혀도 소리가 크지 않아 교실에서 쓰기 좋아요</p>
+          <div class="ice-price sp-ask"><div class="was">원 규모와 수량에 맞춰<br>가격을 안내해 드려요</div><div class="now"><span>동광주동심 특가</span><b>가격 문의</b></div></div>
+          <div class="ice-act"><a class="btn ice-ask" data-ask data-ask-title="마그넷 아지트 가격 문의" href="contact.html">가격 문의하기</a></div>
+        </div>
+      </div>
+
+      <!-- 럭스블럭: 카탈로그 정상가 + 할인 문의 (카탈로그는 assets/docs/catalog/luxblock-catalog.pdf, 쪽 그림은 같은 이름 폴더) -->
+      <div class="ice-box sp-box lx rv" id="luxblock">
+        <div class="ice-pics">
+          <button class="ice-main" data-zoom="assets/img/luxblock/crane.jpg" data-group="luxblock" data-cap="럭스블럭 · 집과 굴착기 만들기"><img src="assets/img/luxblock/crane.jpg" alt="럭스블럭으로 만든 집과 굴착기" loading="lazy"><span class="ice-flag lx-flag">국내 생산 · 특허 블럭</span></button>
+          <div class="ice-thumbs">
+            <button data-zoom="assets/img/luxblock/dino.jpg" data-group="luxblock" data-cap="럭스블럭 · 공룡 만들기"><img src="assets/img/luxblock/dino.jpg" alt="" loading="lazy" class="cv"><span>공룡</span></button>
+            <button data-zoom="assets/img/luxblock/set-a.jpg" data-group="luxblock" data-cap="럭스블럭 창의 사고력 · 베이스 세트 102pcs, 에이스 세트 314pcs"><img src="assets/img/luxblock/set-a-th.jpg" alt="" loading="lazy" class="cv"><span>사고력 세트</span></button>
+            <button data-zoom="assets/img/luxblock/set-b.jpg" data-group="luxblock" data-cap="럭스블럭 창의 논리력 · 나이스 세트 406pcs, 스쿨 세트 713pcs"><img src="assets/img/luxblock/set-b-th.jpg" alt="" loading="lazy" class="cv"><span>논리력 세트</span></button>
+            <a class="lx-cat-th" href="assets/docs/catalog/luxblock-catalog.pdf" data-title="럭스블럭 카탈로그" target="_blank" rel="noopener"><img src="assets/docs/catalog/luxblock-catalog/3.jpg" alt="" loading="lazy"><span>카탈로그</span></a>
+          </div>
+        </div>
+        <div class="ice-tx">
+          <div class="eyebrow">LUXBLOCK</div>
+          <h2>럭스블럭 <small>창의 블럭 세트</small></h2>
+          <p class="ice-lead">H블럭, A블럭 같은 7가지 기본 블럭이 서로 배수·약수 크기로 맞물리도록 만들어져, 생각한 모양을 실제처럼 크게 만들어 볼 수 있어요. 공룡, 자동차, 집, 로켓까지 아이의 상상이 그대로 작품이 돼요.</p>
+          <ul class="ice-feat"><li><b>창의적 사고</b>정답 없이 자유롭게 만들기</li><li><b>논리적 사고</b>위·아래·옆으로 이어 조립</li><li><b>공간 감각</b>평면과 입체를 오가며 놀이</li><li><b>안심 소재</b>무독성 ABS · KC 안전인증</li></ul>
+          <div class="lx-price">
+            <div class="lx-grp"><h4>창의 사고력 <small>영유아</small></h4><ul><li><span>베이스 세트 <em>102pcs</em></span><b>180,000원</b></li><li><span>에이스 세트 <em>314pcs</em></span><b>550,000원</b></li></ul></div>
+            <div class="lx-grp"><h4>창의 논리력 <small>유초등</small></h4><ul><li><span>나이스 세트 <em>406pcs</em></span><b>350,000원</b></li><li><span>스쿨 세트 <em>713pcs</em></span><b>750,000원</b></li></ul></div>
+            <p class="lx-dc"><b>할인해 드려요!</b> 위 가격은 정상가예요. 동광주동심 할인 가격은 편하게 문의 주세요.</p>
+          </div>
+          <p class="ice-comp"><b>제품</b> 제조국 대한민국 · ABS 무독성 수지 · KC 안전인증 · 특허 등록</p>
+          <div class="ice-act"><a class="btn ice-ask" data-ask data-ask-title="럭스블럭 할인 가격 문의" href="contact.html">할인 가격 문의하기</a><a class="btn btn-line" href="assets/docs/catalog/luxblock-catalog.pdf" data-title="럭스블럭 카탈로그" target="_blank" rel="noopener">카탈로그 보기</a></div>
         </div>
       </div>
     </div>
@@ -197,7 +247,7 @@
 </main>
 <div data-contact-band></div>
 <div data-footer></div>
-<script src="assets/js/pdf-pages.js?v=20261220"></script>
-<script src="assets/js/site.js?v=20270103"></script>
+<script src="assets/js/pdf-pages.js?v=20270105"></script>
+<script src="assets/js/site.js?v=20270105"></script>
 </body>
 </html>

@@ -797,7 +797,7 @@ function bindAsk() {
     // 어떤 항목의 문의인지 제목에 보여 주기
     const item = a.closest('.pg-item, .gift-card, .ev-card, .card');
     const name = item && item.querySelector('b, h4, h3');
-    const title = name && !a.classList.contains('chcard') ? `${clean(name.textContent)} 문의` : (label.includes('문의') && label.length <= 12 ? label : '담당자 상담');
+    const title = a.dataset.askTitle ? a.dataset.askTitle : name && !a.classList.contains('chcard') ? `${clean(name.textContent)} 문의` : (label.includes('문의') && label.length <= 12 ? label : '담당자 상담');
     document.querySelector('[data-close-menu]')?.click();
     openAsk(title);
   }, true);

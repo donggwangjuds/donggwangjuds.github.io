@@ -9,6 +9,7 @@ const PDF_PAGES = {
   'assets/docs/catalog/2027-bag-seoul.pdf': 2,
   'assets/docs/catalog/2027-bag-seyoung.pdf': 5,
   'assets/docs/catalog/2027-uniform-seoul.pdf': 33,
+  'assets/docs/catalog/luxblock-catalog.pdf': 8,
   'assets/docs/catalog/2027-uniform-seyoung-intercrew.pdf': 40,
   'assets/docs/catalog/2027-uniform-seyoung-prauzen.pdf': 104,
   'assets/docs/catalog/2027-uniform-seyoung-tinykids.pdf': 74,
