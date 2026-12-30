@@ -1058,3 +1058,12 @@ section:not(.bg-warm) .mt-group{background:#f5f5f6}
 @media (max-width:760px){#wear .cards.two,#goods .cards.two{grid-template-columns:1fr}}
 #goods{padding-bottom:20px}
 #goods ~ #gifts{padding-top:50px}
+
+/* 얼음 블럭: 사계절 활용 사진 두 장 (여름·겨울) */
+.ice-season{grid-template-columns:1fr!important;gap:20px!important}
+.ice-season-tx{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.ice-season-tx ul{margin:0!important}
+.ice-sums{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ice-sum img{aspect-ratio:5/4;object-fit:cover}
+@media (max-width:860px){.ice-season-tx{grid-template-columns:1fr;gap:12px}}
+@media (max-width:640px){.ice-sums{grid-template-columns:1fr}}
