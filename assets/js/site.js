@@ -1145,7 +1145,7 @@ document.addEventListener('click', e => {
   const links = [...bar.querySelectorAll('a[href^="#"]')];
   const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const mark = () => {
-    const y = bar.getBoundingClientRect().bottom + 40; let cur = null;
+    const y = bar.getBoundingClientRect().bottom + 120; let cur = null;
     secs.forEach(s => { if (s.getBoundingClientRect().top <= y) cur = s; });
     links.forEach(a => a.classList.toggle('on', !!cur && a.getAttribute('href') === '#' + cur.id));
   };

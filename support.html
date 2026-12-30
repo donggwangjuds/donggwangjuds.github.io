@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://donggwangjuds.co.kr/assets/img/og-share-v2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /검색·공유용 정보 -->
-<link rel="stylesheet" href="assets/css/style.css?v=20270102">
+<link rel="stylesheet" href="assets/css/style.css?v=20270103">
 </head>
 <body data-page="support.html">
 <div data-header></div>
@@ -35,22 +35,19 @@
     </div>
   </section>
 
-  <!-- 원운영상품 바로가기 배너 (교육 프로그램 페이지의 영역 배너와 같은 모양) -->
-  <nav class="pg-bar sub-bar" aria-label="원운영상품 바로가기">
-    <div class="wrap"><div class="pg-cats">
-      <a href="#iceblock"><img src="img/char-cube.webp" alt="">얼음 블럭 특가</a>
-      <a href="#uniform"><img src="img/season-scarf.webp" alt="">원복·체육복</a>
-      <a href="#bag"><img src="img/do-goods.webp" alt="">가방</a>
-      <a href="#tools"><img src="img/prog-block.webp" alt="">교재·교구</a>
-      <a href="#dooson"><img src="img/char-tri.webp" alt="">교구 주문 (두손아이)</a>
-      <a href="#gifts"><img src="img/ev-gift.webp" alt="">추천 선물</a>
-      <a href="#order"><img src="img/ch-tel.webp" alt="">주문 방법</a>
-    </div></div>
+  <!-- 원운영상품 바로가기 배너 (원내행사·부모교육행사와 같은 큰 배너) -->
+  <nav class="jump-bar" aria-label="원운영상품 바로가기">
+    <div class="wrap">
+      <a href="#iceblock" class="j1"><span class="ic"><img src="img/char-cube.webp" alt=""></span><span><b>신상품</b><small>얼음 블럭 한정 특가</small></span></a>
+      <a href="#wear" class="j2"><span class="ic"><img src="img/do-goods.webp" alt=""></span><span><b>원복 · 가방</b><small>2027 카탈로그</small></span></a>
+      <a href="#goods" class="j3"><span class="ic"><img src="img/ev-gift.webp" alt=""></span><span><b>교재 · 교구 · 선물류</b><small>두손아이 주문 · 추천 선물</small></span></a>
+    </div>
   </nav>
 
   <!-- 한정 특가: 얼음 블럭 (판매가 끝나면 이 section 을 지우고, site.js 의 ICE_SALE.on 을 false 로) -->
   <section class="ice-sale" id="iceblock">
     <div class="wrap">
+      <div class="sec-intro"><div><div class="eyebrow">NEW</div><h2>신상품</h2><p class="lead">동광주동심이 새로 준비한 상품이에요.</p></div></div>
       <div class="ice-box rv">
         <div class="ice-pics">
           <button class="ice-main" data-zoom="assets/img/iceblock/wet.jpg" data-group="iceblock" data-cap="얼음 블럭 40P"><img src="assets/img/iceblock/wet.jpg" alt="투명한 화이트 블럭과 파란 블럭" loading="lazy"><span class="ice-flag">한정 수량 특가</span></button>
@@ -82,22 +79,24 @@
       </div>
     </div>
   </section>
-  <section>
+  <section id="wear" class="bg-warm">
     <div class="wrap">
-      <div class="sec-head"><div><div class="eyebrow">PRODUCTS</div><h2>원에 필요한 물품</h2></div></div>
-      <div class="cards">
+      <div class="sec-intro"><div><div class="eyebrow">UNIFORM · BAG</div><h2>원복 · 가방</h2><p class="lead">원 로고와 색상에 맞춰 준비해요. 2027 카탈로그를 누르면 바로 볼 수 있어요.</p></div></div>
+      <div class="cards two">
         <article class="card rv" id="uniform"><div class="ph"><img src="assets/img/gen-sup-uniform.jpg" alt="원복과 체육복" loading="lazy"></div><div class="bd"><div class="tags"><span>원복</span></div><h3>원복 · 체육복</h3><p>계절별 원복과 체육복을 원 로고와 색상에 맞춰 제작해 드립니다.</p><div class="cat-list"><b>2027 카탈로그 보기</b><a href="assets/docs/catalog/2027-uniform-seyoung-intercrew.pdf" target="_blank" rel="noopener"><span class="pdf">PDF</span>세영 · 인터크루<small>40쪽</small></a><a href="assets/docs/catalog/2027-uniform-seyoung-tinykids.pdf" target="_blank" rel="noopener"><span class="pdf">PDF</span>세영 · 티니키즈<small>74쪽</small></a><a href="assets/docs/catalog/2027-uniform-seyoung-prauzen.pdf" target="_blank" rel="noopener"><span class="pdf">PDF</span>세영 · 프라우젠<small>104쪽</small></a><a href="assets/docs/catalog/2027-uniform-seoul.pdf" target="_blank" rel="noopener"><span class="pdf">PDF</span>서울아동복<small>33쪽</small></a></div><div class="act"><a class="btn btn-kakao" data-kakao href="#">상품 문의</a></div></div></article>
         <article class="card rv" id="bag"><div class="ph"><img src="assets/img/gen-sup-bag.jpg" alt="원 가방" loading="lazy"></div><div class="bd"><div class="tags"><span>가방</span></div><h3>가방</h3><p>아이 체형에 맞는 가볍고 튼튼한 원 가방을 다양한 색상으로 준비합니다.</p><div class="cat-list"><b>2027 카탈로그 보기</b><a href="assets/docs/catalog/2027-bag-daeyu.pdf" target="_blank" rel="noopener"><span class="pdf">PDF</span>대유가방<small>28쪽</small></a><a href="assets/docs/catalog/2027-bag-samsam.pdf" target="_blank" rel="noopener"><span class="pdf">PDF</span>삼삼가방<small>25쪽</small></a><a href="assets/docs/catalog/2027-bag-seyoung.pdf" target="_blank" rel="noopener"><span class="pdf">PDF</span>세영 가방<small>5쪽</small></a><a href="assets/docs/catalog/2027-bag-seoul.pdf" target="_blank" rel="noopener"><span class="pdf">PDF</span>서울아동복 가방<small>2쪽</small></a></div><div class="act"><a class="btn btn-kakao" data-kakao href="#">상품 문의</a></div></div></article>
-        <article class="card rv" id="tools"><div class="ph"><img src="assets/img/gen-sup-tools.jpg" alt="교재와 교구" loading="lazy"></div><div class="bd"><div class="tags"><span>교재·교구</span></div><h3>교재 · 교구<small class="h3-sub">(유아교육용품 종합쇼핑몰)</small></h3><p>키즈엠 교재와 영역별 교구, 교구장까지 원 환경에 맞게 구성해 드립니다. 두손아이 쇼핑몰에서 품목을 골라 보내 주시면 확인 후 주문해 드려요.</p><a class="dooson-cta" href="#dooson" data-tool-order><span class="lg"><img src="assets/img/dooson-logo.png" alt="두손아이 로고"></span><span class="tx"><b>두손아이 교구 주문 요청</b><small>품목 고르기 → 담당자에게 보내기</small></span><span class="ar">→</span></a><div class="act"><a class="btn btn-kakao" data-kakao href="#">상품 문의</a></div></div></article>
-        <article class="card rv"><div class="bd"><span class="em"><img src="img/do-program.webp" alt=""></span><h3>수료 · 졸업 선물</h3><p>졸업 앨범, 기념품, 선물 세트 등 수료·졸업 시즌 물품을 함께 준비합니다.</p><div class="act"><a class="btn btn-teal" href="#gifts">추천 선물 보기</a></div></div></article>
-        <article class="card rv"><div class="bd"><span class="em"><img src="img/ev-gift.webp" alt=""></span><h3>계절 · 행사 용품</h3><p>크리스마스, 어린이날 등 계절 행사에 필요한 용품을 안내해 드려요.</p><div class="act"><a class="btn btn-teal" href="#gifts">추천 선물 보기</a></div></div></article>
-        <article class="card rv"><div class="bd"><span class="em"><img src="img/prog-science.webp" alt=""></span><h3>필요한 품목이 따로 있나요?</h3><p>목록에 없는 물품도 편하게 물어보세요. 찾아서 안내해 드립니다.</p><div class="act"><a class="btn btn-teal" href="contact.html">상담하기</a></div></div></article>
       </div>
-      <div class="dooson rv" id="dooson">
+    </div>
+  </section>
+
+  <section id="goods">
+    <div class="wrap">
+      <div class="sec-intro"><div><div class="eyebrow">GOODS · GIFTS</div><h2>교재 · 교구 · 선물류</h2><p class="lead">키즈엠 교재와 영역별 교구, 교구장은 두손아이 쇼핑몰에서 골라 주문하시고, 수료·졸업과 계절 행사 선물은 아래 동광주동심 추천 선물에서 골라 보세요.</p></div></div>
+      <div class="dooson rv" id="dooson" style="margin-top:0">
         <a class="dooson-logo" href="#dooson" data-tool-order><img src="assets/img/dooson-logo.png" alt="두손아이 DOOSON 로고" loading="lazy"></a>
         <div class="dooson-txt">
           <div class="eyebrow">PARTNER MALL</div>
-          <h3>두손아이</h3>
+          <h3>두손아이 <small class="h3-sub">(유아교육용품 종합쇼핑몰)</small></h3>
           <p>유아 놀이 중심 교구·교재와 원 용품을 전문으로 다루는 쇼핑몰이에요. 헝겊 교구, 소프트 교구, 자석 블록, 그림책, 특수학급 교구까지 원에 필요한 물품을 한곳에서 둘러보실 수 있어요.</p>
           <p class="dooson-how">주문은 <b>동광주동심 담당자를 통해</b> 진행돼요. 쇼핑몰에서 품목을 고르신 뒤 담당자에게 보내 주시면, 확인 후 주문해 드립니다.</p>
           <div class="dooson-tags"><span>헝겊 교구</span><span>소프트 교구</span><span>자석 블록</span><span>그림책</span><span>특수학급 교구</span></div>
@@ -113,7 +112,7 @@
       <div class="center">
         <div class="eyebrow">GIFTS</div>
         <h2>동광주동심 추천 선물</h2>
-        <p class="lead">크리스마스, 생일, 졸업·수료 등 어떤 날에도 좋은 선물이에요.<br>가격과 수량, 일정은 편하게 문의해 주세요.</p>
+        <p class="lead">수료·졸업 선물부터 크리스마스, 어린이날, 생일 같은 계절 행사 선물까지 골라 보세요.<br>가격과 수량, 일정은 편하게 문의해 주세요.</p>
       </div>
 
       <div class="gift-grid">
@@ -196,6 +195,6 @@
 <div data-contact-band></div>
 <div data-footer></div>
 <script src="assets/js/pdf-pages.js?v=20261220"></script>
-<script src="assets/js/site.js?v=20270101"></script>
+<script src="assets/js/site.js?v=20270103"></script>
 </body>
 </html>
