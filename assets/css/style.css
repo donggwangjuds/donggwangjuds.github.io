@@ -1109,3 +1109,15 @@ section:not(.bg-warm) .mt-group{background:#f5f5f6}
 /* 얼음 블럭 활용 예시 사진: 컴퓨터 화면에서 조금 작게 */
 @media (min-width:861px){.ice-sums{max-width:760px;margin:0 auto;width:100%}.ice-sum img{aspect-ratio:4/3}}
 .ice-thumbs [hidden],.ice-act [hidden]{display:none!important}
+/* 설날편 압축파일 비밀번호 안내 강조 */
+.seol-lock{margin-top:18px;display:flex;align-items:center;gap:14px;background:#fff4ef;border:2px solid #e2583e;border-radius:20px;padding:16px 18px}
+.seol-lock .sl-ic{flex:none;width:48px;height:48px;border-radius:14px;background:#e2583e;color:#fff;display:flex;align-items:center;justify-content:center}
+.seol-lock .sl-ic svg{width:28px;height:28px}
+.seol-lock .sl-tx{flex:1;min-width:0}
+.seol-lock .sl-tx b{display:block;font-size:19px;color:#c23a22;line-height:1.35}
+.seol-lock .sl-tx p{margin:4px 0 0;font-size:14.5px;color:#5a3a32;line-height:1.55}
+.seol-lock .sl-btn{flex:none;background:#c23a22!important;color:#fff!important;border-color:#c23a22!important}
+.seol-need{margin:6px 0 0!important;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13.5px!important;font-weight:700;color:#c23a22!important}
+.seol-need svg,.seol-pw svg{width:15px;height:15px;flex:none}
+.seol-pw{display:flex;align-items:flex-start;gap:6px}.seol-pw svg{margin-top:3px}
+@media (max-width:640px){.seol-lock{flex-wrap:wrap}.seol-lock .sl-btn{width:100%;justify-content:center}.seol-lock .sl-tx b{font-size:17px}}
